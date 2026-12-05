@@ -1,7 +1,7 @@
 import { createHash } from "crypto";
 import { supabaseAdmin } from "./supabase";
 import { getActivePackages, getOwnedPackageIds, getPackageBySlug, getPackageIncludes, getUserActiveEnrollments, type Package } from "./packages";
-import { planVideoNumbers, SECTION_SUBSETS, SUBSET_COURSES } from "./course-subsets";
+import { inSectionSubset, planVideoNumbers, SECTION_SUBSETS, SUBSET_COURSES } from "./course-subsets";
 import { lessonVideoNumber, sortLessonsByVideoNumber } from "./lesson-order";
 
 export { lessonVideoNumber };
@@ -198,7 +198,7 @@ export async function getCourseLessons(
       viewer ? canAccessPackage(viewer, pkg.id) : Promise.resolve(false),
       viewer ? canAccessPackage(viewer, source.id) : Promise.resolve(false),
     ]);
-    const lessons = all.filter((l) => !!l.section && sectionSubset.sections.includes(l.section));
+    const lessons = all.filter((l) => inSectionSubset(l, sectionSubset));
     return { pkg, lessons, canWatch: ownsPkg || ownsSource };
   }
   const subset = SUBSET_COURSES[slug];
@@ -223,7 +223,7 @@ export async function getCourseLessons(
 export async function canAccessLesson(user: { id: string; role: string }, lesson: Lesson): Promise<boolean> {
   if (await canAccessPackage(user, lesson.package_id)) return true;
   for (const [slug, subset] of Object.entries(SECTION_SUBSETS)) {
-    if (!lesson.section || !subset.sections.includes(lesson.section)) continue;
+    if (!inSectionSubset(lesson, subset)) continue;
     const [pkg, source] = await Promise.all([getPackageBySlug(slug), getPackageBySlug(subset.source)]);
     if (pkg && source?.id === lesson.package_id && (await canAccessPackage(user, pkg.id))) return true;
   }

@@ -178,15 +178,16 @@ export default async function LowerPcsPage() {
               <Sparkles className="h-5 w-5 text-saffron-400" /> Already bought an Upper PCS course?
             </p>
             <p className="mt-1.5 text-sm text-graphite-300">
-              If you have the Upper PCS Crash Course, Premium Test Series or Complete Prelims Pack, you already have the GS videos and
-              most tests. Add only:
+              If you have the Upper PCS Complete Prelims Pack or Premium Test Series, you already have the GS videos and most
+              tests. Add only what Lower PCS needs extra:
             </p>
             <ul className="mt-2 space-y-1 text-sm text-graphite-200">
               <li>
-                <Link href="/courses/lower-pcs-csat" className="text-saffron-300 underline underline-offset-2">
-                  CSAT for Lower PCS / RO-ARO
+                <Link href="/courses/lower-pcs-topics-pack" className="text-saffron-300 underline underline-offset-2">
+                  Lower PCS Special Topics Pack
                 </Link>{" "}
-                at ₹499 for you (the price shows at checkout when you are logged in)
+                at ₹999 for you: 10 Full Length Tests, CSAT classes &amp; tests, CA 2026 videos, land revenue &amp; computer
+                (the price shows at checkout when you are logged in)
               </li>
               <li>
                 <Link href="/courses/tri-addon" className="text-saffron-300 underline underline-offset-2">

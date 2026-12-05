@@ -52,10 +52,25 @@ export function planLiveSessionDates(variant: PlanVariant | null): Set<string> {
  * to the Lower PCS Crash Course, and appear in the Solo Packs too.
  * Owning the source course also opens them.
  */
-export const SECTION_SUBSETS: Record<string, { source: string; sections: string[] }> = {
+export type SectionSubset = { source: string; sections: string[]; titleMatch?: RegExp };
+
+export const SECTION_SUBSETS: Record<string, SectionSubset> = {
   "lower-pcs-csat-classes": { source: "lower-pcs-crash-course", sections: ["Part E: General Aptitude (CSAT)"] },
   "ca-2026-videos": { source: "lower-pcs-crash-course", sections: ["Part D: Current Affairs"] },
+  // Lower PCS-only classes (schema-phase49): orientation, land revenue, computer.
+  // Picked by title so they stay in their place in the Lower PCS Crash Course.
+  "lower-pcs-special-videos": {
+    source: "lower-pcs-crash-course",
+    sections: [],
+    titleMatch: /orientation|land revenue|computer operation/i,
+  },
 };
+
+/** Whether a lesson of the source course belongs to a section subset. */
+export function inSectionSubset(lesson: { section?: string | null; title: string }, subset: SectionSubset): boolean {
+  if (lesson.section && subset.sections.includes(lesson.section)) return true;
+  return !!subset.titleMatch && subset.titleMatch.test(lesson.title);
+}
 
 /** Courses whose lesson list follows the Crash Course release calendar (content/crashCoursePlan.json). */
 export function followsCrashCoursePlan(slug: string | null | undefined): boolean {

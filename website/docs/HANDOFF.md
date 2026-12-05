@@ -4,6 +4,19 @@ Written at the end of the cloud Claude Code sessions, so work can continue in
 the owner's local terminal. Keep this file current: add to "Done" and trim
 "Open" as things land.
 
+## Lower PCS FLT pack, Special Topics Pack, June 2027 validity (5 Dec 2026, branch `lower-pcs-upgrade-pack`)
+- **SQL:** `supabase/schema-phase49-lower-pcs-flt-topics-pack-june-validity.sql` (run BEFORE merging).
+  New `lower-pcs-flt` (10 FLT, ₹549 offer / ₹799 till 27 Dec), `lower-pcs-topics-pack`
+  (10 FLT + CSAT + CA 2026 videos + special classes, ₹1,499 offer / ₹1,999), unlisted
+  `lower-pcs-special-videos`. The phase-48 combo is now "Lower PCS Full Upgrade" at ₹999 with
+  CA 2026 videos + special classes added. Premium (Upper 2027 TS) gets CSAT Sectionals 1-12.
+  Every product and enrollment valid till 30 April 2027 now runs till 30 June 2027.
+- **Phase 49b** (owner's call, 5 Dec): the Special Topics Pack is the one add-on: ₹1,400 offer for all, ₹999 for Upper Complete/Premium/Mentorship owners (My Courses offer). The `lower-pcs-tests-csat-upgrade` combo lost its upgrade price and is no longer offered.
+- **Phase 49c** (owner: fewer products): Lower PCS page shows only Complete, Test Series ₹1,299 and 10 FLT ₹549. Crash Course and Special Topics Pack are unlisted (link still works); the pack is the single ₹999 upgrade for Upper Complete/Premium/Mentorship owners (My Courses + box on /lower-pcs).
+- **Code:** `SECTION_SUBSETS` entries can pick lessons by title (`titleMatch`);
+  `lower-pcs-special-videos` shows Lower PCS Crash Course lessons whose title has
+  orientation / land revenue / computer operation.
+
 ## Lower PCS upgrades for Upper PCS buyers (24 Nov 2026, branch `claude/project-thread-om9o8r`)
 - **SQL:** `supabase/schema-phase48-upper-buyer-lower-pcs-upgrades.sql` (run BEFORE merging).
   Premium / Complete Prelims Pack / Mentorship owners pay ₹499 for the Lower PCS & RO/ARO
