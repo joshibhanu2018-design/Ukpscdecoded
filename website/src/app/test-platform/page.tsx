@@ -65,11 +65,11 @@ const UPGRADE_OFFERS: UpgradeOffer[] = [
     was: "₹799",
   },
   {
-    slug: "lower-pcs-tests-csat-upgrade",
-    title: "Lower PCS Full Upgrade",
-    detail: "Both of the above + Current Affairs 2026 videos + land revenue, computer & orientation classes",
-    was: "₹2,797",
-    parts: ["lower-pcs-test-series", "lower-pcs-csat"],
+    slug: "lower-pcs-topics-pack",
+    title: "Lower PCS Special Topics Pack",
+    detail: "10 Full Length Tests + CSAT classes & tests + CA 2026 videos + land revenue & computer classes",
+    was: "₹1,400",
+    parts: ["lower-pcs-csat"],
   },
 ];
 
