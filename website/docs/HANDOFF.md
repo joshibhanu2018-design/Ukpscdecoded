@@ -1,8 +1,20 @@
-# Handoff — state of UKPSC Decoded (18 Nov 2026)
+# Handoff — state of UKPSC Decoded (5 Dec 2026)
 
 Written at the end of the cloud Claude Code sessions, so work can continue in
 the owner's local terminal. Keep this file current: add to "Done" and trim
 "Open" as things land.
+
+## Land revenue class + 2 bank flags (5 Dec 2026, branch `handoff-land-revenue-flags`)
+- **Class built** (git-ignored, `lower-pcs-build/classes/v2-land-revenue/`): notes-en/hi PDF, slides-en/hi PDF + teacher
+  copies, `sources.md`, `to-verify.md`. Owner-confirmed facts are marked "source: owner" in `sources.md`.
+- **Review_Flag added** in `MERGED_QUESTION_BANK_v2.xlsx` (backup `MERGED_QUESTION_BANK_v2.backup-20261205-204159.xlsx`):
+  `UKPCS-UKGK-CH00-0090` (says ZALR Act came in 2021; it is 1950, 2021 was an amendment) and
+  `UKPCS-UKGK-CH04-0004` (says revenue police still runs widely; HC ordered it ended Jan 2018, regular police after 2022).
+  `CH04-0285` and `CH09-0178` were already flagged.
+- **Loader `--apply` DONE** (5 Dec): 6616 questions, 57 tests, none below target. Full Mock 6: `CH04-0004` -> `CH04-0116`
+  (owner approved the swap).
+- **Owner still to do:** run `supabase/fix-phase50-land-revenue-flags.sql` in the Supabase SQL Editor. It makes the same swap
+  in the Warm-up Mock (free), a copy the loader does not touch, and sets both flagged questions inactive so Telegram cannot post them.
 
 ## Lower PCS FLT pack, Special Topics Pack, June 2027 validity (5 Dec 2026, branch `lower-pcs-upgrade-pack`)
 - **SQL:** `supabase/schema-phase49-lower-pcs-flt-topics-pack-june-validity.sql` (run BEFORE merging).
