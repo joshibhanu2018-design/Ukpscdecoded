@@ -13,6 +13,7 @@ the owner's local terminal. Keep this file current: add to "Done" and trim
   Every product and enrollment valid till 30 April 2027 now runs till 30 June 2027.
 - **Phase 49b** (owner's call, 5 Dec): the Special Topics Pack is the one add-on: ₹1,400 offer for all, ₹999 for Upper Complete/Premium/Mentorship owners (My Courses offer). The `lower-pcs-tests-csat-upgrade` combo lost its upgrade price and is no longer offered.
 - **Phase 49c** (owner: fewer products): Lower PCS page shows only Complete, Test Series ₹1,299 and 10 FLT ₹549. Crash Course and Special Topics Pack are unlisted (link still works); the pack is the single ₹999 upgrade for Upper Complete/Premium/Mentorship owners (My Courses + box on /lower-pcs).
+- **Phase 49d:** every product/enrollment ending before 30 June 2027 now ends 30 June 2027 (Upper 2027 = 31 Dec 2027 kept); Revision TS + Mock Mahasangram unlisted; 3-Exam Complete only on /tri.
 - **Code:** `SECTION_SUBSETS` entries can pick lessons by title (`titleMatch`);
   `lower-pcs-special-videos` shows Lower PCS Crash Course lessons whose title has
   orientation / land revenue / computer operation.
