@@ -4,6 +4,16 @@ Written at the end of the cloud Claude Code sessions, so work can continue in
 the owner's local terminal. Keep this file current: add to "Done" and trim
 "Open" as things land.
 
+## Lower PCS CSAT Sectional 5 figures (6 Dec 2026, branch `csat5-figures`)
+- **What:** 64 PNG figures for "Lower PCS CSAT Sectional 5: Non-Verbal Reasoning" (counting figures, dice and nets,
+  mirror/water images, paper folding, figure series, odd figure out), in `public/practice-figures/csat5/`. Questions show
+  them with a line `[[img:/practice-figures/csat5/qNN.png]]` (and `qNN-options.png` for picture options), the same
+  mechanism as the free mock (`QuestionText.tsx`). No code change.
+- **Order:** merge this PR first (so the pictures are live), then run the test's SQL in the Supabase SQL Editor.
+  The SQL and question data stay in git-ignored `lower-pcs-build/tests/csat-5/` (`upload.sql`, INSERTs only, test id
+  `fc0da7e0-…`, linked to `lower-pcs-test-series` and `lower-pcs-csat-tests`).
+- CSAT Sectionals 1–4 (`tests/csat-1` … `csat-4`) are text only and need no files here.
+
 ## Land revenue class + 2 bank flags (5 Dec 2026, branch `handoff-land-revenue-flags`)
 - **Class built** (git-ignored, `lower-pcs-build/classes/v2-land-revenue/`): notes-en/hi PDF, slides-en/hi PDF + teacher
   copies, `sources.md`, `to-verify.md`. Owner-confirmed facts are marked "source: owner" in `sources.md`.
