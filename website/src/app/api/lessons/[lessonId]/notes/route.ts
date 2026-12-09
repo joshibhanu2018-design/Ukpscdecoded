@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { degrees, PDFDocument, rgb, StandardFonts } from "pdf-lib";
 import { getUserFromSession, SESSION_COOKIE_NAME } from "@/lib/auth-utils";
 import { supabaseAdmin } from "@/lib/supabase";
-import { canAccessLesson, isLessonReleased, isNotesLang, LESSON_COLUMNS, LESSON_NOTES_BUCKET, type Lesson } from "@/lib/lessons";
+import { canAccessLesson, isLessonFileKind, isLessonReleased, isNotesLang, lessonFileColumn, LESSON_COLUMNS, LESSON_NOTES_BUCKET, type Lesson } from "@/lib/lessons";
 
 export const maxDuration = 60;
 
@@ -50,9 +50,12 @@ async function stamp(pdfBytes: ArrayBuffer, label: string, logoPng: ArrayBuffer 
 export async function GET(req: NextRequest, { params }: { params: Promise<{ lessonId: string }> }) {
   const { lessonId } = await params;
   const lang = req.nextUrl.searchParams.get("lang");
+  // ?kind=slides for the slides PDF; notes when absent.
+  const kind = req.nextUrl.searchParams.get("kind") ?? "notes";
   const user = await getUserFromSession((await cookies()).get(SESSION_COOKIE_NAME)?.value);
   if (!user) return NextResponse.redirect(new URL("/student/login", req.url));
   if (!isNotesLang(lang)) return NextResponse.json({ error: "Unknown language" }, { status: 400 });
+  if (!isLessonFileKind(kind)) return NextResponse.json({ error: "Unknown file" }, { status: 400 });
 
   const db = supabaseAdmin();
   const { data } = await db.from("lessons").select(LESSON_COLUMNS).eq("id", lessonId).eq("is_active", true).maybeSingle();
@@ -65,13 +68,13 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ less
     return NextResponse.json({ error: "This lesson isn't released yet" }, { status: 403 });
   }
 
-  const source = lang === "en" ? lesson.pdf_en_path : lesson.pdf_hi_path;
-  if (!source) return NextResponse.json({ error: "No notes for this lesson yet" }, { status: 404 });
+  const source = lesson[lessonFileColumn(kind, lang)] ?? null;
+  if (!source) return NextResponse.json({ error: `No ${kind} for this lesson yet` }, { status: 404 });
 
   const bucket = db.storage.from(LESSON_NOTES_BUCKET);
   // The source path carries its upload time, so replacing a PDF makes new stamped copies.
   const stampedPath = `stamped/${STAMP_VERSION}/${user.id}/${source.replaceAll("/", "_")}`;
-  const fileName = `${lesson.title.replace(/[^\w\s-]/g, "").trim().slice(0, 60) || "notes"} - ${lang === "en" ? "English" : "Hindi"}.pdf`;
+  const fileName = `${lesson.title.replace(/[^\w\s-]/g, "").trim().slice(0, 60) || "notes"} - ${kind === "slides" ? "Slides" : "Notes"} - ${lang === "en" ? "English" : "Hindi"}.pdf`;
   const sign = () => bucket.createSignedUrl(stampedPath, 300, { download: fileName });
 
   let signed = await sign();

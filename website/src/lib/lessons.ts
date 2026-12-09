@@ -15,6 +15,9 @@ export type Lesson = {
   bunny_video_id: string | null;
   pdf_en_path: string | null;
   pdf_hi_path: string | null;
+  /** Slides PDFs (schema-phase51). Crash-course slides are one bilingual file, kept in slides_en_path. */
+  slides_en_path?: string | null;
+  slides_hi_path?: string | null;
   sort_order: number;
   release_at: string | null;
   is_active: boolean;
@@ -44,6 +47,25 @@ export const LESSON_NOTES_BUCKET = "lesson-notes";
 
 export type NotesLang = "en" | "hi";
 export const isNotesLang = (v: unknown): v is NotesLang => v === "en" || v === "hi";
+
+/** The two kinds of lesson PDF: notes (schema-phase27) and slides (schema-phase51). */
+export type LessonFileKind = "notes" | "slides";
+export const isLessonFileKind = (v: unknown): v is LessonFileKind => v === "notes" || v === "slides";
+
+export type LessonFileColumn = "pdf_en_path" | "pdf_hi_path" | "slides_en_path" | "slides_hi_path";
+
+/** The lessons column that holds a PDF of this kind and language. */
+export function lessonFileColumn(kind: LessonFileKind, lang: NotesLang): LessonFileColumn {
+  if (kind === "slides") return lang === "en" ? "slides_en_path" : "slides_hi_path";
+  return lang === "en" ? "pdf_en_path" : "pdf_hi_path";
+}
+
+type LessonFiles = Pick<Lesson, "pdf_en_path" | "pdf_hi_path" | "slides_en_path" | "slides_hi_path">;
+
+/** True when the lesson has any PDF (notes or slides) for students to download. */
+export function lessonHasFiles(l: LessonFiles): boolean {
+  return !!(l.pdf_en_path || l.pdf_hi_path || l.slides_en_path || l.slides_hi_path);
+}
 
 const GUID_RE = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
 

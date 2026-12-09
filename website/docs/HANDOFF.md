@@ -1,8 +1,26 @@
-# Handoff — state of UKPSC Decoded (5 Dec 2026)
+# Handoff — state of UKPSC Decoded (9 Dec 2026)
 
 Written at the end of the cloud Claude Code sessions, so work can continue in
 the owner's local terminal. Keep this file current: add to "Done" and trim
 "Open" as things land.
+
+## Lesson slides + upload many PDFs at once (9 Dec 2026, branch `claude/project-thread-khk8i1`)
+- **SQL:** `supabase/schema-phase51-lesson-slides.sql` (run BEFORE merging): adds `lessons.slides_en_path` /
+  `slides_hi_path` (same private bucket `lesson-notes`) and fills copies (`source_lesson_id`, e.g. Lower PCS Crash
+  Course) that have no notes with their source lesson's notes.
+- **Admin → Lessons:** four buttons per lesson (Notes EN/HI, Slides EN/HI) and an "Upload many PDFs at once" box:
+  pick a folder (e.g. laptop `content-output\crash-course`); `video-NN\notes-en.pdf`, `notes-hi.pdf`, `slides-en.pdf`,
+  `slides-hi.pdf` or `slides.pdf` (bilingual crash-course slides → English slides slot) match "Video NN"; other
+  folders match a lesson whose title has all the folder's words (`v2-land-revenue` → "Land Revenue…"); every row
+  can be changed before Upload. Teacher copies skipped. Existing PDFs kept unless "Replace" is ticked.
+  Matching helpers: `src/app/test-platform/admin/lessons/upload.ts`.
+- A PDF saved on a lesson now also goes to its copies (unless the copy has its own), and a replaced file is
+  deleted only when no lesson links to it any more (before, replacing could break a copy's link).
+- **Students:** lesson page shows "Notes (PDF)" and "Slides (PDF)" buttons (one slides file alone = "Download");
+  `/api/lessons/[id]/notes?lang=en&kind=slides`, stamped like notes. Course outline says "Notes + slides".
+- **What is live check:** `supabase/report-content-inventory.sql` (read only) lists every lesson's video / EN / HI
+  notes and every product's tests with question counts.
+- Inventory of built content vs site and the plan: Claude Doc "Course notes, slides and tests on the website".
 
 ## Lower PCS CSAT Sectional 5 figures (6 Dec 2026, branch `csat5-figures`)
 - **What:** 64 PNG figures for "Lower PCS CSAT Sectional 5: Non-Verbal Reasoning" (counting figures, dice and nets,
