@@ -4,6 +4,15 @@ Written at the end of the cloud Claude Code sessions, so work can continue in
 the owner's local terminal. Keep this file current: add to "Done" and trim
 "Open" as things land.
 
+## Upper PCS keeps only CSAT 1-6; CSAT class folders auto-match (9 Dec 2026, branch `claude/project-thread-khk8i1`)
+- **SQL:** `supabase/schema-phase52-upper-csat-only-six-tests.sql` (owner's decision): takes the 12 CSAT Sectional
+  tests out of `premium-test-series` (Upper PCS 2027 Test Series, and so Upper 2027 Complete), keeps CSAT 1-6
+  (100 Q), fixes total_tests, highlight and card tagline. Removes link rows only (package_tests); the sectionals
+  stay in the Lower PCS products. Undoes part 6 of phase 49.
+- Folder upload: a folder like `c7-mathops-venn` now matches the lesson "C7 …".
+- 9 Dec: CSAT Sectional 6-12 and Lower PCS FLT 3-10 filled (owner ran run-all-1..3.sql from `lower-pcs-build/tests`).
+  TRI Pattern Mock 1-3 still empty.
+
 ## Lesson slides + upload many PDFs at once (9 Dec 2026, branch `claude/project-thread-khk8i1`)
 - **SQL:** `supabase/schema-phase51-lesson-slides.sql` (run BEFORE merging): adds `lessons.slides_en_path` /
   `slides_hi_path` (same private bucket `lesson-notes`) and fills copies (`source_lesson_id`, e.g. Lower PCS Crash
