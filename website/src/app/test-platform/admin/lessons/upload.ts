@@ -90,8 +90,14 @@ export function guessLesson<T extends MatchableLesson>(lessons: T[], folder: str
   const rank = (l: T) => (l.is_active ? 2 : 0) + (l.youtube_id || l.bunny_video_id ? 1 : 0);
   const best = (list: T[]) => [...list].sort((a, b) => rank(b) - rank(a))[0] ?? null;
   if (videoNo !== null) return best(lessons.filter((l) => lessonVideoNumber(l.title) === videoNo));
-  const words = (folder.split("/").pop() ?? "")
-    .toLowerCase()
+  const name = (folder.split("/").pop() ?? "").toLowerCase();
+  // CSAT class folders "c7-mathops-venn" -> lesson "C7 Mathematical Operations ...".
+  const classNo = name.match(/^c(\d{1,2})(?!\d)/)?.[1];
+  if (classNo) {
+    const byNo = best(lessons.filter((l) => new RegExp(`^c${classNo}(?!\\d)`, "i").test(l.title.trim())));
+    if (byNo) return byNo;
+  }
+  const words = name
     .split(/[^a-z0-9]+/)
     .filter((w) => w.length > 2 && !/^v\d+$/.test(w) && !/^\d+$/.test(w));
   if (!words.length) return null;
