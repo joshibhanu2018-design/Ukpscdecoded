@@ -4,6 +4,14 @@ Written at the end of the cloud Claude Code sessions, so work can continue in
 the owner's local terminal. Keep this file current: add to "Done" and trim
 "Open" as things land.
 
+## Video 42 / 49 duplicates, live check 9 Dec (10 Dec 2026, branch `claude/project-thread-khk8i1`)
+- Live check (9 Dec night): every Crash Course + Lower PCS lesson has notes + slides; all tests filled except TRI
+  Pattern Mock 1-3; Upper 2027 Test Series has only CSAT 1-6. Videos 38, 39, 43-46, 48, 50 have no video yet.
+- `supabase/schema-phase53-merge-duplicate-videos-with-slides.sql` = phase 47i plus slides: Video 49 got a new video
+  row next to its notes row; Video 42's video rows were hidden by mistake. Owner presses Show on the Video 42
+  "Defence Budget" row, then runs phase 53 (keeps the video row, moves notes + slides onto it, hides the notes row,
+  repoints Lower PCS / TRI copies and gives them the video).
+
 ## Upper PCS keeps only CSAT 1-6; CSAT class folders auto-match (9 Dec 2026, branch `claude/project-thread-khk8i1`)
 - **SQL:** `supabase/schema-phase52-upper-csat-only-six-tests.sql` (owner's decision): takes the 12 CSAT Sectional
   tests out of `premium-test-series` (Upper PCS 2027 Test Series, and so Upper 2027 Complete), keeps CSAT 1-6
