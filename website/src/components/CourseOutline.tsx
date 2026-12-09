@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { FileText, PlayCircle } from "lucide-react";
-import { getCourseLessons, groupLessonsBySection, isLessonReleased, type Lesson } from "@/lib/lessons";
+import { getCourseLessons, groupLessonsBySection, isLessonReleased, lessonHasFiles, type Lesson } from "@/lib/lessons";
 
 const hasVideo = (l: Lesson) => !!(l.bunny_video_id || l.youtube_id);
 
@@ -49,7 +49,7 @@ export default async function CourseOutline({
               {group.lessons.map((l) => {
                 n += 1;
                 const soon = !hasVideo(l) || !isLessonReleased(l);
-                const notes = !!(l.pdf_en_path || l.pdf_hi_path);
+                const notes = lessonHasFiles(l);
                 const sample = !canWatch && !soon && !!l.is_free;
                 return (
                   <li key={l.id} className="flex items-start gap-3 px-4 py-2.5 text-sm">
@@ -67,8 +67,8 @@ export default async function CourseOutline({
                     </span>
                     <span className="flex flex-shrink-0 items-center gap-2 pt-0.5 text-xs">
                       {notes && (
-                        <span className="flex items-center gap-1 text-graphite-400" title="PDF notes">
-                          <FileText className="h-3.5 w-3.5" /> <span className="hidden sm:inline">Notes</span>
+                        <span className="flex items-center gap-1 text-graphite-400" title="PDF notes / slides">
+                          <FileText className="h-3.5 w-3.5" /> <span className="hidden sm:inline">{l.slides_en_path || l.slides_hi_path ? "Notes + slides" : "Notes"}</span>
                         </span>
                       )}
                       {soon && <span className="rounded-full bg-saffron-400/10 px-2 py-0.5 font-semibold text-saffron-300">Coming soon</span>}

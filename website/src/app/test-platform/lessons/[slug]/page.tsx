@@ -14,6 +14,7 @@ import {
   getWatchedLessonIds,
   groupLessonsBySection,
   isLessonReleased,
+  lessonHasFiles,
   lessonThumbnailUrl,
   lessonVideoNumber,
   recordLessonView,
@@ -118,7 +119,7 @@ export default async function LessonsPage({
               <ProtectedPlayer src={source.src} kind={source.kind} title={current.title} watermark={watermark} />
             ) : !hasVideo(current) ? (
               <p className="rounded-2xl border border-dashed border-saffron-400/40 bg-saffron-400/5 p-6 text-center text-sm text-saffron-200">
-                {current.pdf_en_path || current.pdf_hi_path
+                {lessonHasFiles(current)
                   ? "Video coming soon. The notes for this lesson are ready: download them below."
                   : "Video and notes coming soon."}
               </p>
@@ -131,27 +132,8 @@ export default async function LessonsPage({
             {current.description && (
               <p className="mt-1 whitespace-pre-line text-sm text-graphite-300">{current.description}</p>
             )}
-            {(current.pdf_en_path || current.pdf_hi_path) && (
-              <div className="mt-3 flex flex-wrap items-center gap-2">
-                <span className="text-sm text-graphite-300">Notes (PDF):</span>
-                {current.pdf_en_path && (
-                  <a
-                    href={`/api/lessons/${current.id}/notes?lang=en`}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-saffron-400/50 px-3 py-1.5 text-sm font-medium text-saffron-300 hover:bg-saffron-400/10"
-                  >
-                    <FileDown className="h-4 w-4" /> English
-                  </a>
-                )}
-                {current.pdf_hi_path && (
-                  <a
-                    href={`/api/lessons/${current.id}/notes?lang=hi`}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-saffron-400/50 px-3 py-1.5 text-sm font-medium text-saffron-300 hover:bg-saffron-400/10"
-                  >
-                    <FileDown className="h-4 w-4" /> हिंदी
-                  </a>
-                )}
-              </div>
-            )}
+            <LessonFiles lesson={current} kind="notes" label="Notes (PDF):" />
+            <LessonFiles lesson={current} kind="slides" label="Slides (PDF):" />
           </div>
         )}
 
@@ -208,7 +190,7 @@ export default async function LessonsPage({
                       <span className="text-xs text-success-300">Free sample</span>
                     ) : !hasVideo(l) ? (
                       <span className="text-xs text-saffron-300">
-                        {l.pdf_en_path || l.pdf_hi_path ? "Notes ready · video coming soon" : "Coming soon"}
+                        {lessonHasFiles(l) ? "Notes ready · video coming soon" : "Coming soon"}
                       </span>
                     ) : null}
                   </span>
@@ -249,6 +231,32 @@ export default async function LessonsPage({
           </div>
         )}
       </div>
+    </div>
+  );
+}
+
+/** Download buttons for one kind of lesson PDF. One slides file alone (the bilingual crash-course slides) is just "Download". */
+function LessonFiles({ lesson, kind, label }: { lesson: Lesson; kind: "notes" | "slides"; label: string }) {
+  const en = kind === "notes" ? lesson.pdf_en_path : lesson.slides_en_path;
+  const hi = kind === "notes" ? lesson.pdf_hi_path : lesson.slides_hi_path;
+  if (!en && !hi) return null;
+  const single = kind === "slides" && !(en && hi);
+  const files = [
+    en ? { lang: "en", text: single ? "Download" : "English" } : null,
+    hi ? { lang: "hi", text: single ? "Download" : "हिंदी" } : null,
+  ].filter((f): f is { lang: string; text: string } => f !== null);
+  return (
+    <div className="mt-3 flex flex-wrap items-center gap-2">
+      <span className="text-sm text-graphite-300">{label}</span>
+      {files.map((f) => (
+        <a
+          key={f.lang}
+          href={`/api/lessons/${lesson.id}/notes?lang=${f.lang}${kind === "slides" ? "&kind=slides" : ""}`}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-saffron-400/50 px-3 py-1.5 text-sm font-medium text-saffron-300 hover:bg-saffron-400/10"
+        >
+          <FileDown className="h-4 w-4" /> {f.text}
+        </a>
+      ))}
     </div>
   );
 }
