@@ -170,8 +170,8 @@ export default function RoAroGuidePage() {
         href: "/lower-pcs",
         label: "Lower PCS + RO/ARO course",
         labelHi: "कोर्स देखें",
-        text: "One course, two exams: 65+ video lessons with PDF notes, 67 tests (10 full-length), CSAT classes and 12 CSAT sectional tests, valid till 30 June 2027.",
-        textHi: "एक कोर्स, दो परीक्षाएँ: PDF नोट्स के साथ 65+ वीडियो, 67 टेस्ट (10 फुल लेंथ), CSAT क्लास और 12 CSAT सेक्शनल टेस्ट, 30 जून 2027 तक मान्य।",
+        text: "One course, two exams: 65+ video lessons with PDF notes, 67 tests (10 full-length), CSAT classes, 12 CSAT sectional tests and 3 essay classes for the mains, valid till 30 June 2027.",
+        textHi: "एक कोर्स, दो परीक्षाएँ: PDF नोट्स के साथ 65+ वीडियो, 67 टेस्ट (10 फुल लेंथ), CSAT क्लास, 12 CSAT सेक्शनल टेस्ट और मुख्य परीक्षा के लिए 3 निबंध क्लास, 30 जून 2027 तक मान्य।",
       }}
       related={[
         { href: "/ukpsc-lower-pcs-2026", label: "UKPSC Lower PCS 2026 guide", labelHi: "लोअर पीसीएस 2026 गाइड" },

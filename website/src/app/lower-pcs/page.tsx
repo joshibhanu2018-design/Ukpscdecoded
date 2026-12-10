@@ -35,7 +35,7 @@ const FAQS = [
   },
   {
     q: "What is in the Lower PCS + RO/ARO Complete course?",
-    a: "65+ video lessons with PDF notes, 67 tests including 10 full-length mocks, CSAT classes and 12 CSAT sectional tests, valid till 30 June 2027.",
+    a: "65+ video lessons with PDF notes, 67 tests including 10 full-length mocks, CSAT classes, 12 CSAT sectional tests and 3 essay classes for the RO/ARO mains, valid till 30 June 2027.",
   },
   {
     q: "Is there a free Lower PCS mock test?",

@@ -25,6 +25,8 @@ export type ExamInfo = {
   patternIntro?: string;
   stages: InfoStage[];
   syllabus: InfoItem[];
+  /** What our courses cover for this exam (owner-confirmed). */
+  course: InfoItem[];
 };
 
 export const TRI_INFO: ExamInfo = {
@@ -77,6 +79,13 @@ export const TRI_INFO: ExamInfo = {
       label: "Uttarakhand Special",
       text: "History, Geography, Culture, Economy, and Government Schemes of Uttarakhand.",
     },
+  ],
+  course: [
+    {
+      label: "General Studies & Uttarakhand GK (Paper II)",
+      text: "The Lower PCS course (65+ video lessons with PDF notes, 67 tests) plus the TRI Add-on for the topics Lower PCS doesn’t cover (urbanization, agriculture, statistics & graphs, environment, sports) and 3 mocks on the TRI pattern. The 3-Exam Complete has both.",
+    },
+    { label: "Not included", text: "General Hindi (Paper I)." },
   ],
 };
 
@@ -152,6 +161,16 @@ export const RO_ARO_INFO: ExamInfo = {
     {
       label: "Mains Descriptive (Paper II & III)",
       text: "Official letter writing (Shaskiya/Ardh-Shaskiya Patra), tabular summaries, administrative glossary (Hindi-English/English-Hindi), and structured essay writing on Uttarakhand & national issues.",
+    },
+  ],
+  course: [
+    {
+      label: "Prelims",
+      text: "65+ video lessons with PDF notes, 67 tests including 10 full-length tests, General Aptitude (CSAT) classes and 12 CSAT sectional tests.",
+    },
+    {
+      label: "Mains",
+      text: "The same GS lessons and tests prepare you for Paper I (General Studies), and 3 essay classes cover Paper III (Essay Writing).",
     },
   ],
 };
