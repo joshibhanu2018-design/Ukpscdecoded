@@ -319,8 +319,8 @@ export default function LowerPcsGuidePage() {
         href: "/lower-pcs",
         label: "Lower PCS + RO/ARO course",
         labelHi: "कोर्स देखें",
-        text: "One course for both exams: 65+ video lessons with PDF notes, 67 tests (10 full-length), CSAT classes and 12 CSAT sectional tests, valid till 30 April 2027. Made by Bhanu Joshi, UKPSC Rank 9.",
-        textHi: "दोनों परीक्षाओं के लिए एक कोर्स: PDF नोट्स के साथ 65+ वीडियो, 67 टेस्ट (10 फुल लेंथ), CSAT क्लास और 12 CSAT सेक्शनल टेस्ट, 30 अप्रैल 2027 तक मान्य।",
+        text: "One course for both exams: 65+ video lessons with PDF notes, 67 tests (10 full-length), CSAT classes and 12 CSAT sectional tests, valid till 30 June 2027. Made by Bhanu Joshi, UKPSC Rank 9.",
+        textHi: "दोनों परीक्षाओं के लिए एक कोर्स: PDF नोट्स के साथ 65+ वीडियो, 67 टेस्ट (10 फुल लेंथ), CSAT क्लास और 12 CSAT सेक्शनल टेस्ट, 30 जून 2027 तक मान्य।",
       }}
       related={[
         { href: "/ukpsc-ro-aro", label: "UKPSC RO/ARO exam guide", labelHi: "RO/ARO परीक्षा गाइड" },

@@ -120,8 +120,8 @@ export default function FreePracticePage() {
         href: "/lower-pcs",
         label: "See the Lower PCS + RO/ARO course",
         labelHi: "कोर्स देखें",
-        text: "Ready for full preparation? 65+ video lessons, 67 tests (10 full-length) and CSAT classes, valid till 30 April 2027.",
-        textHi: "पूरी तैयारी चाहिए? 65+ वीडियो, 67 टेस्ट (10 फुल लेंथ) और CSAT क्लास, 30 अप्रैल 2027 तक मान्य।",
+        text: "Ready for full preparation? 65+ video lessons, 67 tests (10 full-length) and CSAT classes, valid till 30 June 2027.",
+        textHi: "पूरी तैयारी चाहिए? 65+ वीडियो, 67 टेस्ट (10 फुल लेंथ) और CSAT क्लास, 30 जून 2027 तक मान्य।",
       }}
       related={[
         { href: "/ukpsc-lower-pcs-2026", label: "Lower PCS 2026 guide", labelHi: "लोअर पीसीएस 2026 गाइड" },

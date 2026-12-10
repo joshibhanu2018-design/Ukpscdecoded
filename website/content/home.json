@@ -27,8 +27,8 @@
   "quickLinks": [
     {
       "title": "Lower PCS & RO/ARO",
-      "label": "One course, two exams: Lower PCS 27 Dec + RO/ARO April",
-      "labelHi": "एक course, दो exams: लोअर PCS 27 दिसंबर + RO/ARO अप्रैल",
+      "label": "One course, two exams: Lower PCS 27 Dec + RO/ARO 30 May",
+      "labelHi": "एक course, दो exams: लोअर PCS 27 दिसंबर + RO/ARO 30 मई",
       "icon": "rocket",
       "href": "/lower-pcs",
       "featured": true,
@@ -37,8 +37,8 @@
     },
     {
       "title": "TRI",
-      "label": "Tax & Revenue Inspector, 15 Jan: TRI Add-on + 3 mocks",
-      "labelHi": "टैक्स एवं रेवेन्यू इंस्पेक्टर, 15 जनवरी: TRI ऐड-ऑन + 3 मॉक",
+      "label": "Tax & Revenue Inspector, 25 Apr: TRI Add-on + 3 mocks",
+      "labelHi": "टैक्स एवं रेवेन्यू इंस्पेक्टर, 25 अप्रैल: TRI ऐड-ऑन + 3 मॉक",
       "icon": "chart",
       "href": "/tri",
       "menu": "tri"

@@ -19,7 +19,7 @@ export default function LowerPcsHero({ pkg }: { pkg: Package }) {
     { en: "65+ video lectures with PDF notes", hi: "65+ वीडियो लेक्चर, PDF नोट्स के साथ" },
     { en: "67 tests incl. 10 Lower PCS full length tests", hi: "67 टेस्ट, 10 लोअर PCS फुल लेंथ टेस्ट सहित" },
     { en: "General Aptitude (CSAT) classes + 12 sectionals", hi: "सामान्य बुद्धि (CSAT) क्लास + 12 सेक्शनल" },
-    { en: "Valid till 30 April 2027", hi: "30 अप्रैल 2027 तक मान्य" },
+    { en: "Valid till 30 June 2027", hi: "30 जून 2027 तक मान्य" },
   ];
 
   return (
@@ -29,7 +29,7 @@ export default function LowerPcsHero({ pkg }: { pkg: Package }) {
           <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-center">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/85">
-                UKPSC Lower PCS · 27 Dec 2026 &nbsp;+&nbsp; RO/ARO Prelims · April 2027
+                UKPSC Lower PCS · 27 Dec 2026 &nbsp;+&nbsp; RO/ARO Prelims · 30 May 2027 (tentative)
               </p>
               <h2 className="mt-2 font-display text-3xl font-extrabold leading-tight sm:text-4xl">एक course, दो exams</h2>
               <p className="mt-2 text-base font-semibold text-white/95 sm:text-lg">
