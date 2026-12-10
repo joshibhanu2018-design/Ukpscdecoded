@@ -1,4 +1,5 @@
 import { supabaseAdmin } from "./supabase";
+import { EXAM_DATES } from "./examInfo";
 
 /**
  * Daily Telegram quiz: 7 question-bank questions that are in no test and were
@@ -95,10 +96,12 @@ export async function pickDailyPolls(count = DAILY_COUNT): Promise<{ polls: Quiz
   return { polls, remaining: Math.max(0, (total ?? rows.length) - polls.length) };
 }
 
-// Exam dates (owner-given). The promo switches on REVISION_PROMO_ENDS.
+// Exam dates (owner-given, src/lib/examInfo.ts). The promo switches on REVISION_PROMO_ENDS.
 const UPPER_PCS_PRELIMS = "2026-11-29";
-const LOWER_PCS_PRELIMS = "2026-12-27";
-const TRI_EXAM = "2027-01-15";
+const LOWER_PCS_PRELIMS = EXAM_DATES.lowerPcsPrelims;
+const TRI_EXAM = EXAM_DATES.tri;
+const RO_ARO_PRELIMS = EXAM_DATES.roAroPrelims;
+const RO_ARO_ACCOUNTS = EXAM_DATES.roAroAccountsPrelims;
 /** Last day (IST) the promo pushes the Revision Test Series; from the next day it is Lower PCS + TRI. */
 const REVISION_PROMO_ENDS = "2026-11-25";
 
@@ -106,6 +109,7 @@ const SITE = "https://www.ukpscdecoded.in";
 const REVISION = `👉 Revision Test Series: ${SITE}/revision`;
 const LOWER_TS = `👉 Lower PCS Test Series: ${SITE}/courses/lower-pcs-test-series`;
 const LOWER = `👉 Lower PCS courses + free mock: ${SITE}/lower-pcs`;
+const RO_ARO = `👉 RO/ARO (same course as Lower PCS): ${SITE}/lower-pcs`;
 const TRI = `👉 TRI courses: ${SITE}/tri`;
 
 /** Today's date in IST, YYYY-MM-DD. */
@@ -120,29 +124,42 @@ function daysTo(exam: string, now = new Date()): number {
 
 const dayWord = (n: number) => (n === 1 ? "1 day" : `${n} days`);
 
-/** The intro line's exam countdown: Upper + Lower PCS until 29 Nov, then Lower PCS + TRI, then TRI. */
+/**
+ * The intro line's exam countdown: Upper + Lower PCS until 29 Nov, then Lower PCS + TRI,
+ * then TRI + RO/ARO, then RO/ARO. TRI and RO/ARO dates are tentative (revised UKPSC calendar).
+ */
 export function countdownLine(now: Date): string {
   const today = istDay(now);
   if (today <= UPPER_PCS_PRELIMS) {
     return `For *Upper PCS Prelims (29 Nov)* & *Lower PCS (27 Dec)* · ${dayWord(daysTo(UPPER_PCS_PRELIMS, now))} to Upper PCS.`;
   }
   if (today <= LOWER_PCS_PRELIMS) {
-    return `For *Lower PCS (27 Dec)* & *TRI (15 Jan)* · ${dayWord(daysTo(LOWER_PCS_PRELIMS, now))} to Lower PCS.`;
+    return `For *Lower PCS (27 Dec)* & *TRI (25 Apr, tentative)* · ${dayWord(daysTo(LOWER_PCS_PRELIMS, now))} to Lower PCS.`;
   }
-  if (today <= TRI_EXAM) return `For *TRI (15 Jan)* & *RO/ARO* · ${dayWord(daysTo(TRI_EXAM, now))} to TRI.`;
+  if (today <= TRI_EXAM) {
+    return `For *TRI (25 Apr)* & *RO/ARO (30 May)*, tentative dates · ${dayWord(daysTo(TRI_EXAM, now))} to TRI.`;
+  }
+  if (today <= RO_ARO_PRELIMS) {
+    return `For *RO/ARO Prelims (30 May, tentative)* · ${dayWord(daysTo(RO_ARO_PRELIMS, now))} to go.`;
+  }
+  if (today <= RO_ARO_ACCOUNTS) {
+    return `For *RO/ARO Accounts Prelims (6 Jun, tentative)* · ${dayWord(daysTo(RO_ARO_ACCOUNTS, now))} to go.`;
+  }
   return "For every UKPSC exam: Upper PCS, Lower PCS, RO/ARO & TRI.";
 }
 
 /**
  * Closing messages after the daily polls, with real countdowns (no invented scarcity).
  * Till REVISION_PROMO_ENDS: Revision Test Series (Upper PCS last-week revision) + Lower PCS Test Series.
- * After it: Lower PCS + TRI. Telegram legacy Markdown: *bold*.
+ * Then Lower PCS + TRI; after Lower PCS: TRI + RO/ARO; after TRI: RO/ARO. Telegram legacy Markdown: *bold*.
  */
 function promos(now: Date): string[] {
   const upper = dayWord(daysTo(UPPER_PCS_PRELIMS, now));
   const lower = dayWord(daysTo(LOWER_PCS_PRELIMS, now));
   const tri = dayWord(daysTo(TRI_EXAM, now));
-  if (istDay(now) <= REVISION_PROMO_ENDS) {
+  const roAro = dayWord(daysTo(RO_ARO_PRELIMS, now));
+  const today = istDay(now);
+  if (today <= REVISION_PROMO_ENDS) {
     return [
       [
         `⏳ *${upper} left for Upper PCS Prelims (29 Nov).* This is revision time, not new-topic time.`,
@@ -171,32 +188,58 @@ function promos(now: Date): string[] {
       ],
     ].map((lines) => lines.join("\n"));
   }
-  if (istDay(now) > LOWER_PCS_PRELIMS) {
-    // After Lower PCS: TRI, and Lower PCS courses stay valid for RO/ARO.
+  if (today > RO_ARO_PRELIMS) {
+    // After RO/ARO prelims: no countdown, just the courses.
     return [
       [
-        `🎯 *TRI exam: 15 Jan (${tri} left).* Courses and tests for TRI:`,
-        TRI,
-        "",
-        "📅 Preparing for *RO/ARO*? Its prelims syllabus is the same as Lower PCS, and our Lower PCS courses stay valid for it:",
+        "🤔 *Got some of today's questions wrong?* Practise on the real pattern before the exam, not in it.",
+        "📚 Courses and tests for every UKPSC exam:",
         LOWER,
+        TRI,
+      ],
+    ].map((lines) => lines.join("\n"));
+  }
+  if (today > TRI_EXAM) {
+    // After TRI: RO/ARO only (prelims 30 May, Accounts 6 Jun).
+    return [
+      [
+        `🎯 *RO/ARO Prelims: 30 May (${roAro} left, tentative).* RO/ARO Accounts Prelims: 6 June.`,
+        "The prelims is 150 questions in 2 hours, the same syllabus as Lower PCS, so our Lower PCS courses cover it:",
+        RO_ARO,
       ],
       [
         "🤔 *Got some of today's questions wrong?* Practise on the real pattern before the exam, not in it.",
-        `TRI is on *15 Jan* (${tri} left):`,
+        `RO/ARO Prelims is on *30 May* (${roAro} left, tentative): full mocks + CSAT sectionals:`,
+        RO_ARO,
+      ],
+    ].map((lines) => lines.join("\n"));
+  }
+  if (today > LOWER_PCS_PRELIMS) {
+    // After Lower PCS: TRI, and Lower PCS courses stay valid for RO/ARO.
+    return [
+      [
+        `🎯 *TRI exam: 25 April (${tri} left, tentative).* Courses and tests for TRI:`,
         TRI,
         "",
-        "📚 RO/ARO next? Lower PCS courses + free mock:",
-        LOWER,
+        `📅 Preparing for *RO/ARO* (prelims 30 May, ${roAro} left, tentative)? Its prelims syllabus is the same as Lower PCS, and our Lower PCS courses stay valid for it:`,
+        RO_ARO,
+      ],
+      [
+        "🤔 *Got some of today's questions wrong?* Practise on the real pattern before the exam, not in it.",
+        `TRI is on *25 April* (${tri} left, tentative):`,
+        TRI,
+        "",
+        `📚 RO/ARO Prelims on *30 May* (tentative)? Lower PCS courses + free mock:`,
+        RO_ARO,
       ],
     ].map((lines) => lines.join("\n"));
   }
   return [
     [
-      `📅 *Lower PCS: 27 Dec (${lower} left). TRI: 15 Jan (${tri} left).*`,
+      `📅 *Lower PCS: 27 Dec (${lower} left). TRI: 25 Apr (${tri} left, tentative).*`,
       "Lower PCS is one paper: 100 GS + 50 aptitude. Uttarakhand GK and aptitude decide the merit.",
       "",
-      "📚 Lower PCS Crash Course, Test Series and Complete Pack (valid for RO/ARO too), plus a *free Lower PCS mock*:",
+      "📚 Lower PCS Crash Course, Test Series and Complete Pack (valid for RO/ARO too, prelims 30 May tentative), plus a *free Lower PCS mock*:",
       LOWER,
       "🎯 Writing TRI as well? TRI courses and tests:",
       TRI,
@@ -206,7 +249,7 @@ function promos(now: Date): string[] {
       `With *${lower} left* for Lower PCS, practise on the real pattern: 10 full-length tests + CSAT sectionals.`,
       LOWER_TS,
       "",
-      `🎯 TRI on *15 Jan* (${tri} left):`,
+      `🎯 TRI on *25 April* (${tri} left, tentative):`,
       TRI,
     ],
     [
@@ -215,7 +258,7 @@ function promos(now: Date): string[] {
       "Start with the *free Lower PCS mock* (150 Q, 2 h) and see your level:",
       LOWER,
       "",
-      `📝 TRI (15 Jan, ${tri} left):`,
+      `📝 TRI (25 April, ${tri} left, tentative):`,
       TRI,
     ],
   ].map((lines) => lines.join("\n"));

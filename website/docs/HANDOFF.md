@@ -1,8 +1,19 @@
-# Handoff — state of UKPSC Decoded (9 Dec 2026)
+# Handoff — state of UKPSC Decoded (10 Dec 2026)
 
 Written at the end of the cloud Claude Code sessions, so work can continue in
 the owner's local terminal. Keep this file current: add to "Done" and trim
 "Open" as things land.
+
+## TRI and RO/ARO exam details + new dates (10 Dec 2026, branch `claude/project-thread-t15yjf`)
+- No SQL. Owner-given exam info (revised UKPSC calendar, tentative): TRI 25 Apr 2027; RO/ARO prelims 30 May 2027,
+  RO/ARO Accounts prelims 6 Jun 2027. All in `src/lib/examInfo.ts` (dates + the text); change dates there.
+- `src/components/ExamDetails.tsx` shows highlights, eligibility, pattern table, syllabus: TRI under the products on
+  `/tri` (`#tri-exam`), RO/ARO on `/lower-pcs` above the TRI link (`#ro-aro-exam`). English only (owner's text).
+- `/ukpsc-ro-aro` guide: new date, mains, skill test, pay, eligibility. Old "15 Jan" TRI / "April" RO/ARO dates replaced
+  everywhere (catalog, home.json, hero, lower-pcs). Stale "valid till 30 April 2027" / revision "15 Jan" texts now say
+  30 June 2027 (phase 49d already set that); login minimum now 30 June 2027 (`auth-utils.ts`).
+- Telegram (`telegramMcq.ts`): Lower PCS + TRI till 27 Dec, TRI + RO/ARO till 25 Apr, RO/ARO till 30 May
+  (Accounts countdown to 6 Jun), then no countdown.
 
 ## Lower PCS 10 FLT: one a day + live rank lists (10 Dec 2026, branch `claude/project-thread-5btwfk`)
 - **SQL:** `supabase/schema-phase54-lower-pcs-flt-daily-ranks.sql` (run BEFORE merging). Sets `live_series = 'lower-flt'`

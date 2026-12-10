@@ -12,13 +12,13 @@ export const EXAM_PAGES: Record<ExamTab, { href: string; label: string; hi: stri
     href: "/lower-pcs",
     label: "Lower PCS & RO/ARO",
     hi: "लोअर PCS और RO/ARO",
-    sub: "UKPSC Lower PCS (27 Dec 2026) and RO/ARO Prelims (April 2027): same syllabus, one course",
+    sub: "UKPSC Lower PCS (27 Dec 2026) and RO/ARO Prelims (30 May 2027, tentative): same syllabus, one course",
   },
   tri: {
     href: "/tri",
     label: "TRI",
     hi: "TRI",
-    sub: "Tax & Revenue Inspector (15 Jan 2027): the extra GS topics on top of the Lower PCS course",
+    sub: "Tax & Revenue Inspector (25 Apr 2027, tentative): the extra GS topics on top of the Lower PCS course",
   },
   upper: {
     href: "/upper-pcs",

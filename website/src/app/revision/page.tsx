@@ -39,8 +39,8 @@ const BASE_FAQ = [
   {
     q: "What if I miss a date?",
     qHi: "अगर किसी दिन का टेस्ट छूट जाए तो?",
-    aHi: "हर टेस्ट 15 जनवरी 2027 तक खुला रहेगा, इसलिए लोअर PCS के लिए भी काम आएगा। लाइव रैंक सिर्फ फुल मॉक में उसी दिन मिलती है; बाद में देने पर भी आपको दिखेगा कि उस दिन आपकी रैंक क्या होती।",
-    a: "Every test stays open till 15 January 2027, so it also helps for Lower PCS. Only the full mocks have a live rank on their day; you still see the rank you would have had if you take one later.",
+    aHi: "हर टेस्ट 30 जून 2027 तक खुला रहेगा, इसलिए लोअर PCS के लिए भी काम आएगा। लाइव रैंक सिर्फ फुल मॉक में उसी दिन मिलती है; बाद में देने पर भी आपको दिखेगा कि उस दिन आपकी रैंक क्या होती।",
+    a: "Every test stays open till 30 June 2027, so it also helps for Lower PCS. Only the full mocks have a live rank on their day; you still see the rank you would have had if you take one later.",
   },
 ];
 
@@ -97,7 +97,7 @@ export default async function RevisionPage() {
           </div>
           <div className="rounded-2xl border border-saffron-400/40 bg-graphite-900 p-5 shadow-2xl shadow-black/40 sm:p-6">
             {!revision.owned && <div className="mb-4"><PriceCutNote /></div>}
-            <p className="text-sm font-semibold text-graphite-300"><T en="22 tests · 2,500 questions · valid till 15 Jan" hi="22 टेस्ट · 2,500 प्रश्न · 15 जनवरी तक मान्य" /></p>
+            <p className="text-sm font-semibold text-graphite-300"><T en="22 tests · 2,500 questions · valid till 30 June 2027" hi="22 टेस्ट · 2,500 प्रश्न · 30 जून 2027 तक मान्य" /></p>
             <div className="mt-3">
               <BuyBox
                 state={revision}
