@@ -16,6 +16,7 @@ import { supabaseAdmin } from "@/lib/supabase";
 import { attemptsLeft, getUserTestSummaries, isTestReleased } from "@/lib/tests";
 import { groupTestsByTab, testTabOf } from "@/lib/course-display";
 import TestTabs from "@/components/TestTabs";
+import { FLT_PAGE, FLT_SERIES, rankListHref } from "@/lib/liveMock";
 
 export const metadata: Metadata = {
   title: "My Tests",
@@ -30,6 +31,7 @@ type Row = {
   duration_minutes: number | null;
   release_at: string | null;
   question_ids: string[] | null;
+  live_series: string | null;
 };
 
 export default async function MyCourseTestsPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -54,7 +56,7 @@ export default async function MyCourseTestsPage({ params }: { params: Promise<{ 
   const { data: testRows } = orderOf.size
     ? await db
         .from("tests")
-        .select("id, test_name, subject, total_questions, duration_minutes, release_at, question_ids")
+        .select("id, test_name, subject, total_questions, duration_minutes, release_at, question_ids, live_series")
         .in("id", [...orderOf.keys()])
     : { data: [] as Row[] };
   const tests = ((testRows ?? []) as Row[]).sort((a, b) => (orderOf.get(a.id) ?? 0) - (orderOf.get(b.id) ?? 0));
@@ -85,6 +87,16 @@ export default async function MyCourseTestsPage({ params }: { params: Promise<{ 
         <p className="mt-1 text-sm text-graphite-300">
           {done} / {tests.length} tests completed
         </p>
+
+        {tests.some((t) => t.live_series === FLT_SERIES) && (
+          <Link
+            href={FLT_PAGE}
+            className="mt-4 block rounded-xl border border-graphite-800 bg-graphite-900/60 px-4 py-3 text-sm text-graphite-200 hover:border-saffron-400/60"
+          >
+            Full Length Tests: one opens every day, each with a live rank list.{" "}
+            <span className="font-semibold text-saffron-300">See the timetable and ranks →</span>
+          </Link>
+        )}
 
         {nextUp && (
           <Link
@@ -183,6 +195,14 @@ export default async function MyCourseTestsPage({ params }: { params: Promise<{ 
                                   className="rounded-lg border border-graphite-700 px-3 py-1.5 text-xs font-semibold text-graphite-200 hover:border-saffron-400/60"
                                 >
                                   All {s.attempts} attempts
+                                </Link>
+                              )}
+                              {t.live_series === FLT_SERIES && (
+                                <Link
+                                  href={rankListHref(t.id)}
+                                  className="rounded-lg border border-saffron-400/50 px-3 py-1.5 text-xs font-semibold text-saffron-300 hover:bg-saffron-400/10"
+                                >
+                                  Rank list
                                 </Link>
                               )}
                               {left > 0 && (

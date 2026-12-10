@@ -8,7 +8,7 @@ import { formatDateLabel } from "@/lib/packages";
 import { parseUtcTimestamp } from "@/lib/timestamps";
 import { attemptsLeft, getTestAccess, getUserAttemptsForTest, isPastGrace, MAX_ATTEMPTS_PER_TEST } from "@/lib/tests";
 import StartTestButton from "@/components/StartTestButton";
-import { formatIst, getLiveTest, isResultHidden } from "@/lib/liveMock";
+import { FLT_PAGE, formatIst, getLiveTest, isResultHidden } from "@/lib/liveMock";
 
 export const metadata: Metadata = {
   title: "Test Instructions",
@@ -25,10 +25,14 @@ export default async function TestInstructionsPage({ params }: { params: Promise
   if (!access.ok) {
     if (access.reason === "not_found") notFound();
     const message = {
-      not_released: live
+      not_released: live?.flt
+        ? `This Full Length Test opens on ${formatIst(live.release_at)}. After that it stays open, and your first attempt enters the live rank list.`
+        : live
         ? `This Rank Challenge mock opens on ${formatIst(live.release_at)}. Start any time until ${formatIst(live.rank_until)} to be ranked.`
         : "This test isn't released yet.",
-      not_owned: live
+      not_owned: live?.flt
+        ? "This test is part of the Lower PCS 10 Full Length Tests, the Lower PCS Test Series and Lower PCS Complete."
+        : live
         ? "This mock is part of Mock Mahasangram (₹499) and the Revision Test Series."
         : "This test isn't in any package you own.",
       no_questions: "Questions haven't been added to this test yet.",
@@ -39,10 +43,10 @@ export default async function TestInstructionsPage({ params }: { params: Promise
           <Lock className="mx-auto mb-3 h-8 w-8 text-saffron-400" />
           <p className="text-graphite-300">{message}</p>
           <Link
-            href={live ? "/mahasangram" : access.reason === "not_owned" ? "/test-platform/packages" : "/test-platform"}
+            href={live?.flt ? FLT_PAGE : live ? "/mahasangram" : access.reason === "not_owned" ? "/test-platform/packages" : "/test-platform"}
             className="mt-5 inline-block rounded-lg bg-saffron-400 px-5 py-2.5 text-sm font-semibold text-graphite-900 hover:bg-saffron-300"
           >
-            {live ? "All Uttarakhand Rank Challenge" : access.reason === "not_owned" ? "Browse the Package Store" : "Back to Dashboard"}
+            {live?.flt ? "Full Length Tests timetable" : live ? "All Uttarakhand Rank Challenge" : access.reason === "not_owned" ? "Browse the Package Store" : "Back to Dashboard"}
           </Link>
         </div>
       </div>
@@ -66,6 +70,13 @@ export default async function TestInstructionsPage({ params }: { params: Promise
           {
             en: `Warm-up rank: only your first attempt counts. You see your rank straight after submitting; it changes as more students take this mock, till ${formatIst(live.rank_until)}.`,
             hi: `वार्म-अप रैंक: केवल आपका पहला प्रयास गिना जाएगा। जमा करते ही रैंक दिखेगी; ${formatIst(live.rank_until)} तक और छात्रों के टेस्ट देने पर यह बदलती रहेगी।`,
+          },
+        ]
+      : live?.flt
+      ? [
+          {
+            en: "Live rank: only your first attempt counts. You see your rank straight after submitting; it changes as more students take this test. Retests are for practice and don't change your rank.",
+            hi: "लाइव रैंक: केवल आपका पहला प्रयास गिना जाएगा। जमा करते ही रैंक दिखेगी; और छात्रों के टेस्ट देने पर यह बदलती रहेगी। दोबारा दिया गया टेस्ट केवल अभ्यास है, उससे रैंक नहीं बदलेगी।",
           },
         ]
       : live

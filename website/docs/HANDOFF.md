@@ -4,6 +4,18 @@ Written at the end of the cloud Claude Code sessions, so work can continue in
 the owner's local terminal. Keep this file current: add to "Done" and trim
 "Open" as things land.
 
+## Lower PCS 10 FLT: one a day + live rank lists (10 Dec 2026, branch `claude/project-thread-5btwfk`)
+- **SQL:** `supabase/schema-phase54-lower-pcs-flt-daily-ranks.sql` (run BEFORE merging). Sets `live_series = 'lower-flt'`
+  on Lower PCS FLT 1-10: FLT 1 opens 10 Dec 8 am IST, one more daily, FLT 10 on 19 Dec; open till 30 June 2027
+  (`rank_until`), result straight away (`result_at` null). A test someone already attempted keeps an opening time
+  before that attempt (never re-locked). Also rewrites the `lower-pcs-flt` description/FAQ. Move a date: edit and re-run.
+- Ranking (owner's choice, 10 Dec): every student's FIRST attempt at any time is ranked; rank shows after submitting and
+  changes as more students take the test; retests are practice. Code reuses `src/lib/liveMock.ts` (FLT_SERIES).
+- New public page `/lower-pcs/full-length-tests`: timetable, ranked count + top score per test, top 10 of the latest
+  test, buy box (DB price). Rank lists at `/mahasangram/<testId>/ranks` (back link goes to the FLT page for FLTs).
+  Course page in My Courses shows a "Rank list" button on taken FLTs and a timetable link; `/lower-pcs` has a link box.
+- Telegram image + caption: project files `promo/flt-launch/`.
+
 ## Video 42 / 49 duplicates, live check 9 Dec (10 Dec 2026, branch `claude/project-thread-khk8i1`)
 - Live check (9 Dec night): every Crash Course + Lower PCS lesson has notes + slides; all tests filled except TRI
   Pattern Mock 1-3; Upper 2027 Test Series has only CSAT 1-6. Videos 38, 39, 43-46, 48, 50 have no video yet.
