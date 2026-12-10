@@ -18,6 +18,7 @@ export const metadata: Metadata = {
 };
 
 const TOP = 10;
+const TEST_SERIES_SLUG = "lower-pcs-test-series";
 
 function openDay(value: string | null): string {
   if (!value) return "";
@@ -42,6 +43,8 @@ export default async function FullLengthTestsPage() {
   );
 
   const pkg = all.find((p) => p.slug === FLT_PACKAGE_SLUG);
+  const series = all.find((p) => p.slug === TEST_SERIES_SLUG);
+  const seriesPrice = series ? getPriceInfo(series) : null;
   const price = pkg ? getPriceInfo(pkg) : null;
   const was = price && price.isFounding && price.regularPrice && price.regularPrice > price.amount ? price.regularPrice : null;
   const latestOpen = [...rows].reverse().find((r) => r.open && r.ranks.length > 0);
@@ -66,6 +69,13 @@ export default async function FullLengthTestsPage() {
             />
           </p>
         </div>
+
+        <p className="mx-auto max-w-2xl rounded-xl border border-saffron-400/50 bg-saffron-400/10 px-4 py-3 text-center text-sm font-semibold text-white sm:text-base">
+          <T
+            en="Built on the latest pattern: the Lower PCS 2025 and Upper PCS 2026 papers."
+            hi="नवीनतम पैटर्न पर आधारित: लोअर PCS 2025 और अपर PCS 2026 के पेपर।"
+          />
+        </p>
 
         <div className="grid gap-4 sm:grid-cols-3">
           {[
@@ -180,6 +190,26 @@ export default async function FullLengthTestsPage() {
             </div>
             <Link href={rankListHref(latestOpen.test.id)} className="mt-2 inline-block text-sm text-saffron-300 hover:underline">
               Full rank list ({latestOpen.ranks.length} students) →
+            </Link>
+          </section>
+        )}
+
+        {series && seriesPrice && (
+          <section className="rounded-2xl border border-graphite-800 bg-graphite-900/60 p-5">
+            <p className="font-display text-lg font-bold text-white">
+              <T en="Want every test, not only the full mocks?" hi="सिर्फ फुल मॉक नहीं, सारे टेस्ट चाहिए?" />
+            </p>
+            <p className="mt-1 text-sm text-graphite-300">
+              <T
+                en={<>{series.package_name}: these 10 Full Length Tests plus Uttarakhand, subject-wise, current affairs and CSAT (General Aptitude) sectional tests and the Lower PCS 2025 actual paper.</>}
+                hi={<>{series.package_name}: ये 10 फुल लेंथ टेस्ट + उत्तराखंड, विषयवार, करेंट अफेयर्स और CSAT (सामान्य बुद्धि) सेक्शनल टेस्ट और लोअर PCS 2025 का असली पेपर।</>}
+              />
+            </p>
+            <Link
+              href={`/courses/${TEST_SERIES_SLUG}`}
+              className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-saffron-400 px-5 text-sm font-bold text-saffron-300 hover:bg-saffron-400/10"
+            >
+              <T en="See the full Test Series" hi="पूरी टेस्ट सीरीज़ देखें" /> · {formatINR(seriesPrice.amount)} <ArrowRight className="h-4 w-4" />
             </Link>
           </section>
         )}

@@ -150,8 +150,8 @@ export default async function LowerPcsPage() {
             </span>
             <span className="mt-1 block text-sm text-graphite-300">
               <T
-                en="FLT 1 opens 10 Dec, FLT 10 on 19 Dec. See your rank among all students. Timetable and toppers →"
-                hi="FLT 1 10 दिसंबर को, FLT 10 19 दिसंबर को। सभी छात्रों में अपनी रैंक देखें। समय सारणी और टॉपर्स →"
+                en="Built on the latest pattern (Lower PCS 2025 + Upper PCS 2026 papers). FLT 1 opens 10 Dec, FLT 10 on 19 Dec. See your rank among all students. Timetable and toppers →"
+                hi="नवीनतम पैटर्न (लोअर PCS 2025 + अपर PCS 2026 पेपर) पर आधारित। FLT 1 10 दिसंबर को, FLT 10 19 दिसंबर को। सभी छात्रों में अपनी रैंक देखें। समय सारणी और टॉपर्स →"
               />
             </span>
           </span>

@@ -50,17 +50,26 @@ where t.id = v.id::uuid;
 -- Package wording (Lower PCS 10 Full Length Tests): timetable + rank list.
 update packages set
   description = 'Lower PCS 10 Full Length Tests (FLT), on the exact UKPSC Lower PCS pattern (exam 27 Dec), also for RO/ARO Prelims
+Built on the latest pattern: the Lower PCS 2025 and Upper PCS 2026 papers
 One new test opens every day: FLT 1 on 10 Dec ... FLT 10 on 19 Dec (8 am). Once open, a test stays open
 Live rank list for every test: see your rank, score and the toppers among all students
 150 questions, 2 hours, 1/4 negative marking: 100 General Studies + 50 General Aptitude
 English + Hindi, with explanations and analysis after every test
 Valid till 30 June 2027',
-  highlights = '["10 Full Length Tests (150 Q, 2 hours)", "One new test every day, 10-19 Dec", "Live rank list: your rank among all students", "Exact Lower PCS pattern: 100 GS + 50 Aptitude", "English + Hindi with explanations", "Valid till 30 June 2027"]'::jsonb,
+  highlights = '["10 Full Length Tests (150 Q, 2 hours)", "Latest pattern: Lower PCS 2025 + Upper PCS 2026 papers", "One new test every day, 10-19 Dec", "Live rank list: your rank among all students", "Exact Lower PCS pattern: 100 GS + 50 Aptitude", "English + Hindi with explanations", "Valid till 30 June 2027"]'::jsonb,
   faq = '[{"question":"When do the tests open?","answer":"FLT 1 opens on 10 December and one more opens every day at 8 am, so FLT 10 opens on 19 December. Once a test opens it stays open, so if you join late you can take all the tests that have opened."},{"question":"How does the rank list work?","answer":"Your first attempt at each test is ranked against every student who took that test. You see your rank right after submitting, and it changes as more students take the test. Retests are for practice and do not change your rank."},{"question":"How is this different from the Lower PCS & RO/ARO Test Series?","answer":"This pack has only the 10 Full Length Tests. The full Test Series has these 10 plus Uttarakhand, subject-wise, current affairs and CSAT sectional tests, so you can fix weak topics one by one."}]'::jsonb,
   metadata = coalesce(metadata, '{}'::jsonb) || jsonb_build_object(
     'card_tagline', '10 full mocks, one a day from 10 Dec, with a live rank list'),
   updated_at = now()
 where slug = 'lower-pcs-flt';
+
+-- Lower PCS & RO/ARO Test Series: the same "latest pattern" line at the top (added once).
+update packages set
+  description = 'Built on the latest pattern: the Lower PCS 2025 and Upper PCS 2026 papers' || chr(10) || coalesce(description, ''),
+  highlights = '["Latest pattern: Lower PCS 2025 + Upper PCS 2026 papers"]'::jsonb || coalesce(highlights, '[]'::jsonb),
+  updated_at = now()
+where slug = 'lower-pcs-test-series'
+  and coalesce(description, '') not like '%Upper PCS 2026 papers%';
 
 -- ========== Check ==========
 -- select test_name, live_series, release_at at time zone 'Asia/Kolkata' as opens_ist,
