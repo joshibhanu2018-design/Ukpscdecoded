@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CalendarDays, FileText, Flame, Sparkles } from "lucide-react";
+import { ArrowRight, CalendarDays, FileText, Flame, Sparkles, Trophy } from "lucide-react";
 import CourseCard from "@/components/CourseCard";
 import { EXAM_BADGES } from "@/components/ExamCatalog";
 import { LOWER_COMPLETE_SLUG, THREE_EXAM_SLUG, FREE_MOCK_TEST_ID, examProducts } from "@/lib/catalog";
@@ -138,6 +138,25 @@ export default async function LowerPcsPage() {
         {complete && (
           <CourseCard pkg={complete} size="lg" wide badge={EXAM_BADGES[LOWER_COMPLETE_SLUG]} />
         )}
+
+        <Link
+          href="/lower-pcs/full-length-tests"
+          className="web-only flex items-center justify-between gap-3 rounded-2xl border border-saffron-400/50 bg-saffron-400/10 p-4 hover:bg-saffron-400/15 sm:p-5"
+        >
+          <span>
+            <span className="flex items-center gap-2 font-display text-lg font-bold text-white">
+              <Trophy className="h-5 w-5 flex-shrink-0 text-saffron-400" aria-hidden />
+              <T en="10 Full Length Tests: one a day, live rank list" hi="10 फुल लेंथ टेस्ट: रोज़ एक, लाइव रैंक लिस्ट" />
+            </span>
+            <span className="mt-1 block text-sm text-graphite-300">
+              <T
+                en="FLT 1 opens 10 Dec, FLT 10 on 19 Dec. See your rank among all students. Timetable and toppers →"
+                hi="FLT 1 10 दिसंबर को, FLT 10 19 दिसंबर को। सभी छात्रों में अपनी रैंक देखें। समय सारणी और टॉपर्स →"
+              />
+            </span>
+          </span>
+          <ArrowRight className="h-5 w-5 flex-shrink-0 text-saffron-400" aria-hidden />
+        </Link>
 
         {others.length > 0 && (
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">

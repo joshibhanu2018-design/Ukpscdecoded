@@ -27,7 +27,7 @@ import { supabaseAdmin } from "@/lib/supabase";
 import { xpForAttempt } from "@/lib/gamification";
 import { parseUtcTimestamp } from "@/lib/timestamps";
 import { getActivePackages, getOwnedPackageIds, getPackageIncludes, getUserActiveEnrollments } from "@/lib/packages";
-import { formatIst, getLiveTest, isResultHidden, rankForAttempt } from "@/lib/liveMock";
+import { formatIst, getLiveTest, isResultHidden, rankForAttempt, rankListHref } from "@/lib/liveMock";
 
 export const metadata: Metadata = {
   title: "Test Result",
@@ -184,7 +184,12 @@ export default async function ResultPage({ params }: { params: Promise<{ attempt
           )}
           {liveRank && liveRank.total > 0 && (
             <p className="mt-3 text-base font-semibold text-white">
-              {liveRank.official ? (live?.warmup ? "Your rank right now" : "Your rank") : "Your rank would have been"}: {liveRank.rank} of {liveRank.total}
+              {liveRank.official ? (live?.warmup || live?.flt ? "Your rank right now" : "Your rank") : live?.flt ? "This attempt would rank" : "Your rank would have been"}: {liveRank.rank} of {liveRank.total}
+              {live?.flt && liveRank.official && (
+                <span className="block text-xs font-normal text-graphite-300">
+                  Live rank among all students who took this test. It changes as more students take it.
+                </span>
+              )}
               {live?.warmup && liveRank.official && (
                 <span className="block text-xs font-normal text-graphite-300">
                   Warm-up rank: it changes as more students take this mock, till {formatIst(live.rank_until)}. The real Rank Challenge starts 12 Nov.
@@ -192,10 +197,12 @@ export default async function ResultPage({ params }: { params: Promise<{ attempt
               )}
               {!liveRank.official && (
                 <span className="block text-xs font-normal text-graphite-300">
-                  Only the first attempt started during the live window enters the rank list.
+                  {live?.flt
+                    ? "Only your first attempt enters the rank list; this one is for practice."
+                    : "Only the first attempt started during the live window enters the rank list."}
                 </span>
               )}
-              <Link href={`/mahasangram/${test.id}/ranks`} className="mt-1 block text-sm font-normal text-saffron-300 hover:underline">
+              <Link href={rankListHref(test.id)} className="mt-1 block text-sm font-normal text-saffron-300 hover:underline">
                 See the full rank list
               </Link>
             </p>
