@@ -52,6 +52,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       // Free exam guides (static, Hindi + English) that bring search visitors to /lower-pcs.
       { path: "/ukpsc-lower-pcs-2026", priority: 0.95 },
       { path: "/ukpsc-ro-aro", priority: 0.9 },
+      { path: "/ukpsc-tri", priority: 0.9 },
       { path: "/ukpsc-previous-year-papers", priority: 0.85 },
       { path: "/uttarakhand-gk-quiz", priority: 0.85 },
       { path: "/bhanu-joshi", priority: 0.6 },

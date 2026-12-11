@@ -4,6 +4,13 @@ Written at the end of the cloud Claude Code sessions, so work can continue in
 the owner's local terminal. Keep this file current: add to "Done" and trim
 "Open" as things land.
 
+## TRI exam guide page (11 Dec 2026, branch `claude/project-thread-0t8keu`)
+- No SQL. New static guide `/ukpsc-tri` (Hindi + English, FAQ JSON-LD, like `/ukpsc-ro-aro`): pattern, Paper II
+  unit-wise marks (15 units: 135 national + 55 Uttarakhand + 10 statistics = 200, owner's 2026 syllabus text),
+  eligibility, pay, overlap with Lower PCS / RO/ARO, links to `/tri` (TRI Add-on, 3 TRI mocks, 3-Exam Complete).
+- Unit table lives in `TRI_PAPER2_UNITS` (`src/lib/examInfo.ts`) and also shows on `/tri`. Linked from footer,
+  sitemap, `/tri` intro and the other guides. Update when UKPSC publishes the TRI advertisement (posts, fee, dates).
+
 ## TRI and RO/ARO exam details + new dates (10 Dec 2026, branch `claude/project-thread-t15yjf`)
 - No SQL. Owner-given exam info (revised UKPSC calendar, tentative): TRI 25 Apr 2027; RO/ARO prelims 30 May 2027,
   RO/ARO Accounts prelims 6 Jun 2027. All in `src/lib/examInfo.ts` (dates + the text); change dates there.

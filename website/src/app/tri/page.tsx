@@ -23,7 +23,11 @@ export default function TriPage() {
           only what Lower PCS doesn&apos;t cover, plus 3 mocks on the TRI pattern. General Hindi is not included.{" "}
           <a href="#tri-exam" className="text-saffron-300 underline underline-offset-2">
             Exam pattern, eligibility &amp; syllabus
-          </a>
+          </a>{" "}
+          ·{" "}
+          <Link href="/ukpsc-tri" className="text-saffron-300 underline underline-offset-2">
+            Full TRI exam guide (Hindi + English)
+          </Link>
         </>
       }
       after={<ExamDetails info={TRI_INFO} />}

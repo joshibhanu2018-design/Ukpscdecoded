@@ -29,6 +29,33 @@ export type ExamInfo = {
   course: InfoItem[];
 };
 
+/**
+ * TRI Paper II (General Studies, 200 marks): unit-wise marks, as given by the
+ * owner on 11 Dec 2026 from the 2026 syllabus. The three groups add up to
+ * 135 + 55 + 10 = 200.
+ */
+export const TRI_PAPER2_UNITS: InfoTable = {
+  head: ["Part", "Unit", "Marks"],
+  rows: [
+    ["A. National", "Current events (state, national, global; schemes; appointments)", "20"],
+    ["", "Science & environment (everyday science, digital technology, ecology)", "20"],
+    ["", "Urbanization (74th Amendment, municipal finance, smart cities, solid & plastic waste rules, urban livelihood schemes, citizen IT tools)", "20"],
+    ["", "Indian history (ancient, medieval, modern, reform movements, freedom struggle)", "15"],
+    ["", "Indian Constitution (basics, fundamental rights & duties, union & state institutions)", "15"],
+    ["", "Indian geography (physical, rivers, climate, resources, population)", "15"],
+    ["", "Polity & economy (governance, planning, budget, development policy)", "10"],
+    ["", "Indian agriculture (crops, land reforms, soil health, organic farming, safe pesticide use)", "10"],
+    ["", "Sports & games (tournaments, awards, athletes)", "10"],
+    ["B. Uttarakhand", "Administration & economy (state polity, local self-government, Thokdari, Van Panchayat, Nayabad, Nazul, land reforms)", "15"],
+    ["", "History (Katyuri, Chand, Parmar, Gorkha and British rule, statehood movement)", "10"],
+    ["", "Culture (castes, tribes, Jagar, folk songs & dances, fairs, festivals, crafts, literature)", "10"],
+    ["", "Geography (Himalaya, river basins, climate, forests, horticulture, irrigation, hydropower, census)", "10"],
+    ["", "State resources (human resources, education, herbs, minerals, tourism, small industries, GSDP, budget)", "10"],
+    ["C. Data", "Statistical analysis (tables, charts, graphs, diagrams; conclusions and inconsistencies)", "10"],
+    ["Total", "15 units", "200"],
+  ],
+};
+
 export const TRI_INFO: ExamInfo = {
   id: "tri-exam",
   title: "UKPSC Tax & Revenue Inspector (TRI) Exam 2026–27",
@@ -65,6 +92,7 @@ export const TRI_INFO: ExamInfo = {
       },
       after: [{ label: "Negative Marking", text: "1/4th (0.25) mark deducted for each wrong answer." }],
     },
+    { title: "Paper II (General Studies): unit-wise marks", table: TRI_PAPER2_UNITS },
   ],
   syllabus: [
     {
