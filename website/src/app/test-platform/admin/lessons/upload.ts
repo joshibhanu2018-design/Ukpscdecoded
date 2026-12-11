@@ -97,6 +97,12 @@ export function guessLesson<T extends MatchableLesson>(lessons: T[], folder: str
     const byNo = best(lessons.filter((l) => new RegExp(`^c${classNo}(?!\\d)`, "i").test(l.title.trim())));
     if (byNo) return byNo;
   }
+  // TRI special class folders "tri-01" .. "tri-05" -> lesson "TRI Class 1: ..." (phase 56).
+  const triNo = name.match(/^tri[\s_-]*0*(\d{1,2})(?!\d)/)?.[1];
+  if (triNo) {
+    const byNo = best(lessons.filter((l) => new RegExp(`^tri class ${triNo}(?!\\d)`, "i").test(l.title.trim())));
+    if (byNo) return byNo;
+  }
   const words = name
     .split(/[^a-z0-9]+/)
     .filter((w) => w.length > 2 && !/^v\d+$/.test(w) && !/^\d+$/.test(w));
