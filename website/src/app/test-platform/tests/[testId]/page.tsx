@@ -8,7 +8,7 @@ import { formatDateLabel } from "@/lib/packages";
 import { parseUtcTimestamp } from "@/lib/timestamps";
 import { attemptsLeft, getTestAccess, getUserAttemptsForTest, isPastGrace, MAX_ATTEMPTS_PER_TEST } from "@/lib/tests";
 import StartTestButton from "@/components/StartTestButton";
-import { FLT_PAGE, formatIst, getLiveTest, isResultHidden } from "@/lib/liveMock";
+import { formatIst, getLiveTest, isResultHidden } from "@/lib/liveMock";
 
 export const metadata: Metadata = {
   title: "Test Instructions",
@@ -31,7 +31,7 @@ export default async function TestInstructionsPage({ params }: { params: Promise
         ? `This Rank Challenge mock opens on ${formatIst(live.release_at)}. Start any time until ${formatIst(live.rank_until)} to be ranked.`
         : "This test isn't released yet.",
       not_owned: live?.flt
-        ? "This test is part of the Lower PCS 10 Full Length Tests, the Lower PCS Test Series and Lower PCS Complete."
+        ? `This test is part of ${live.fltPackages}.`
         : live
         ? "This mock is part of Mock Mahasangram (₹499) and the Revision Test Series."
         : "This test isn't in any package you own.",
@@ -43,10 +43,10 @@ export default async function TestInstructionsPage({ params }: { params: Promise
           <Lock className="mx-auto mb-3 h-8 w-8 text-saffron-400" />
           <p className="text-graphite-300">{message}</p>
           <Link
-            href={live?.flt ? FLT_PAGE : live ? "/mahasangram" : access.reason === "not_owned" ? "/test-platform/packages" : "/test-platform"}
+            href={live?.flt ? live.fltPage : live ? "/mahasangram" : access.reason === "not_owned" ? "/test-platform/packages" : "/test-platform"}
             className="mt-5 inline-block rounded-lg bg-saffron-400 px-5 py-2.5 text-sm font-semibold text-graphite-900 hover:bg-saffron-300"
           >
-            {live?.flt ? "Full Length Tests timetable" : live ? "All Uttarakhand Rank Challenge" : access.reason === "not_owned" ? "Browse the Package Store" : "Back to Dashboard"}
+            {live?.flt ? live.fltName : live ? "All Uttarakhand Rank Challenge" : access.reason === "not_owned" ? "Browse the Package Store" : "Back to Dashboard"}
           </Link>
         </div>
       </div>
