@@ -258,7 +258,7 @@ export default async function LowerPcsPage() {
         >
           <span>
             <span className="block font-semibold text-white">Also writing TRI (25 April 2027, tentative)?</span>
-            <span className="text-sm text-graphite-300">The 3-Exam Complete adds the TRI-only GS topics and 3 TRI pattern mocks.</span>
+            <span className="text-sm text-graphite-300">The 3-Exam Complete adds the TRI-only GS topics and 3 TRI Full Length Tests.</span>
           </span>
           <ArrowRight className="h-5 w-5 flex-shrink-0 text-saffron-400" />
         </Link>

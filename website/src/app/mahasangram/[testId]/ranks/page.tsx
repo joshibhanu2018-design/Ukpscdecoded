@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Star } from "lucide-react";
 import { getUserFromSession, SESSION_COOKIE_NAME } from "@/lib/auth-utils";
 import { formatDuration } from "@/lib/tests";
-import { FLT_PAGE, formatIst, getLiveTest, getRankList, isResultHidden } from "@/lib/liveMock";
+import { formatIst, getLiveTest, getRankList, isResultHidden } from "@/lib/liveMock";
 
 export const dynamic = "force-dynamic";
 
@@ -39,10 +39,10 @@ export default async function RankListPage({
     <div className="min-h-screen bg-graphite-950 px-4 py-10">
       <div className="mx-auto max-w-3xl">
         <Link
-          href={test.flt ? FLT_PAGE : "/mahasangram"}
+          href={test.flt ? test.fltPage : "/mahasangram"}
           className="mb-6 inline-flex items-center gap-1.5 text-sm text-graphite-300 hover:text-saffron-400"
         >
-          <ArrowLeft className="h-4 w-4" /> {test.flt ? "Lower PCS Full Length Tests" : "All Uttarakhand Rank Challenge"}
+          <ArrowLeft className="h-4 w-4" /> {test.flt ? test.fltName : "All Uttarakhand Rank Challenge"}
         </Link>
         <h1 className="text-2xl font-bold text-white">{test.test_name}: rank list</h1>
         {test.warmup && (

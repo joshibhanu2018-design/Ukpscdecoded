@@ -83,7 +83,7 @@ export const TRI_INFO: ExamInfo = {
   course: [
     {
       label: "General Studies & Uttarakhand GK (Paper II)",
-      text: "The Lower PCS course (65+ video lessons with PDF notes, 67 tests) plus the TRI Add-on for the topics Lower PCS doesn’t cover (urbanization, agriculture, statistics & graphs, environment, sports) and 3 mocks on the TRI pattern. The 3-Exam Complete has both.",
+      text: "The Lower PCS course (65+ video lessons with PDF notes, 67 tests) plus the TRI Add-on for the topics Lower PCS doesn’t cover (urbanization, agriculture, statistics & graphs, environment, sports) and 3 TRI Full Length Tests (200 questions each, with live rank lists). The 3-Exam Complete has both.",
     },
     { label: "Not included", text: "General Hindi (Paper I)." },
   ],
