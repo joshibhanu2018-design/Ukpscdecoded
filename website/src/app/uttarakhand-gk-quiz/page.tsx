@@ -126,6 +126,7 @@ export default function FreePracticePage() {
       related={[
         { href: "/ukpsc-lower-pcs-2026", label: "Lower PCS 2026 guide", labelHi: "लोअर पीसीएस 2026 गाइड" },
         { href: "/ukpsc-ro-aro", label: "RO/ARO guide", labelHi: "RO/ARO गाइड" },
+        { href: "/ukpsc-tri", label: "TRI guide", labelHi: "TRI गाइड" },
         { href: "/buy-book", label: "Uttarakhand Decoded book", labelHi: "उत्तराखंड डिकोडेड पुस्तक" },
         { href: "/bhanu-joshi", label: "About Bhanu Joshi, UKPSC Rank 9", labelHi: "भानु जोशी के बारे में" },
       ]}

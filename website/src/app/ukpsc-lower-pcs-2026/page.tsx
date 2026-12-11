@@ -324,6 +324,7 @@ export default function LowerPcsGuidePage() {
       }}
       related={[
         { href: "/ukpsc-ro-aro", label: "UKPSC RO/ARO exam guide", labelHi: "RO/ARO परीक्षा गाइड" },
+        { href: "/ukpsc-tri", label: "UKPSC TRI exam guide", labelHi: "TRI परीक्षा गाइड" },
         { href: "/ukpsc-previous-year-papers", label: "Previous year papers", labelHi: "पिछले वर्ष के प्रश्नपत्र" },
         { href: "/uttarakhand-gk-quiz", label: "Free Uttarakhand GK practice", labelHi: "फ्री उत्तराखंड GK अभ्यास" },
         { href: "/pyq-tracker", label: "PYQ Tracker", labelHi: "PYQ ट्रैकर" },

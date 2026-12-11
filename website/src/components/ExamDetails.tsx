@@ -59,7 +59,7 @@ export default function ExamDetails({ info }: { info: ExamInfo }) {
                 </thead>
                 <tbody>
                   {st.table.rows.map((r) => (
-                    <tr key={r[0]} className={`border-t border-graphite-800 ${r[0] === "Total" ? "font-semibold text-white" : ""}`}>
+                    <tr key={r.join("|")} className={`border-t border-graphite-800 ${r[0] === "Total" ? "font-semibold text-white" : ""}`}>
                       {r.map((c, j) => (
                         <td key={j} className={`px-2 py-2 align-top sm:px-3 ${j === 0 ? "whitespace-nowrap" : ""}`}>
                           {c}

@@ -4,6 +4,13 @@ Written at the end of the cloud Claude Code sessions, so work can continue in
 the owner's local terminal. Keep this file current: add to "Done" and trim
 "Open" as things land.
 
+## TRI exam guide page (11 Dec 2026, branch `claude/project-thread-0t8keu`)
+- No SQL. New static guide `/ukpsc-tri` (Hindi + English, FAQ JSON-LD, like `/ukpsc-ro-aro`): pattern, Paper II
+  unit-wise marks (15 units: 135 national + 55 Uttarakhand + 10 statistics = 200, owner's 2026 syllabus text),
+  eligibility, pay, overlap with Lower PCS / RO/ARO, links to `/tri` (TRI Add-on, 3 TRI mocks, 3-Exam Complete).
+- Unit table lives in `TRI_PAPER2_UNITS` (`src/lib/examInfo.ts`) and also shows on `/tri`. Linked from footer,
+  sitemap, `/tri` intro and the other guides. Update when UKPSC publishes the TRI advertisement (posts, fee, dates).
+
 ## TRI Full Length Tests 1-3 + live rank lists (11 Dec 2026, branch `claude/project-thread-lkneuz`)
 - The 3 TRI placeholder tests (phase 47) are filled: 200 GS questions each, 180 min, 1/4 negative, on the 2023 TRI GS paper
   weightage (CA 20, Science & Environment 20, Urbanization 20, History 15, Constitution & Polity/Economy 25, Geography 15,

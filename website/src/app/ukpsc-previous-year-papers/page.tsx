@@ -135,6 +135,7 @@ export default function PreviousPapersPage() {
       related={[
         { href: "/ukpsc-lower-pcs-2026", label: "Lower PCS 2026 guide", labelHi: "लोअर पीसीएस 2026 गाइड" },
         { href: "/ukpsc-ro-aro", label: "RO/ARO guide", labelHi: "RO/ARO गाइड" },
+        { href: "/ukpsc-tri", label: "TRI guide", labelHi: "TRI गाइड" },
         { href: "/pyq-tracker", label: "PYQ Tracker", labelHi: "PYQ ट्रैकर" },
         { href: "/uttarakhand-gk-quiz", label: "Free Uttarakhand GK practice", labelHi: "फ्री उत्तराखंड GK अभ्यास" },
       ]}
