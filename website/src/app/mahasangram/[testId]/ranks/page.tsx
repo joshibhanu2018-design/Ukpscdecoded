@@ -10,7 +10,7 @@ import { formatIst, getLiveTest, getRankList, isResultHidden } from "@/lib/liveM
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "All Uttarakhand Rank List - Mock Mahasangram",
+  title: "All Uttarakhand Rank List - UKPSC Decoded",
   robots: { index: false },
 };
 
@@ -38,12 +38,21 @@ export default async function RankListPage({
   return (
     <div className="min-h-screen bg-graphite-950 px-4 py-10">
       <div className="mx-auto max-w-3xl">
-        <Link href="/mahasangram" className="mb-6 inline-flex items-center gap-1.5 text-sm text-graphite-300 hover:text-saffron-400">
-          <ArrowLeft className="h-4 w-4" /> All Uttarakhand Rank Challenge
+        <Link
+          href={test.flt ? test.fltPage : "/mahasangram"}
+          className="mb-6 inline-flex items-center gap-1.5 text-sm text-graphite-300 hover:text-saffron-400"
+        >
+          <ArrowLeft className="h-4 w-4" /> {test.flt ? test.fltName : "All Uttarakhand Rank Challenge"}
         </Link>
         <h1 className="text-2xl font-bold text-white">{test.test_name}: rank list</h1>
         {test.warmup && (
           <p className="mt-1 text-sm text-saffron-300">Live warm-up rank list: it changes as more students take the mock, till {formatIst(test.rank_until)}.</p>
+        )}
+        {test.flt && (
+          <p className="mt-1 text-sm text-saffron-300">
+            Live rank list: it changes as more students take this test. Only each student&apos;s first attempt counts;
+            retests don&apos;t change your rank.
+          </p>
         )}
 
         {hidden ? (
@@ -55,11 +64,22 @@ export default async function RankListPage({
         ) : (
           <>
             <p className="mt-1 text-sm text-graphite-300">
-              {rows.length} students ranked. Only each student&apos;s first attempt started during the live window counts.
+              {rows.length} students ranked.
+              {!test.flt && !test.warmup && " Only each student's first attempt started during the live window counts."}
             </p>
             {mine && (
               <p className="mt-4 rounded-xl border border-saffron-400/40 bg-saffron-400/5 p-4 text-white">
                 Your rank: <span className="font-bold text-saffron-300">{mine.rank}</span> of {rows.length} · {mine.score} / {mine.totalMarks}
+                {rows.length > 1 && (
+                  <span className="block text-sm text-graphite-300">
+                    Ahead of {Math.round((rows.filter((r) => r.score < mine.score).length / (rows.length - 1)) * 100)}% of the other students
+                  </span>
+                )}
+              </p>
+            )}
+            {user && !mine && test.flt && (
+              <p className="mt-4 rounded-xl border border-graphite-800 p-4 text-sm text-graphite-300">
+                Take this test to see your rank here. Your first attempt is the one that counts.
               </p>
             )}
             <div className="mt-4 overflow-hidden rounded-xl border border-graphite-800">

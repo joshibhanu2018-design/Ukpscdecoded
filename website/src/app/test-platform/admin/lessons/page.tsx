@@ -2,10 +2,11 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, CheckCircle2, FileUp, Loader2 } from "lucide-react";
-import { supabase } from "@/lib/supabase";
 import { SUBSET_COURSES } from "@/lib/course-subsets";
 import { lessonVideoNumber as videoNumber, sortLessonsByVideoNumber } from "@/lib/lesson-order";
 import crashPlan from "@content/crashCoursePlan.json";
+import FolderUpload from "./FolderUpload";
+import { FILE_SLOTS, uploadLessonFile, type FileSlot } from "./upload";
 
 type VideoPackage = { id: string; package_name: string; slug: string | null };
 type AdminLesson = {
@@ -17,6 +18,8 @@ type AdminLesson = {
   bunny_video_id: string | null;
   pdf_en_path: string | null;
   pdf_hi_path: string | null;
+  slides_en_path?: string | null;
+  slides_hi_path?: string | null;
   sort_order: number;
   release_at: string | null;
   is_active: boolean;
@@ -194,55 +197,26 @@ export default function AdminLessonsPage() {
     void load();
   };
 
-  const uploadNotes = async (l: AdminLesson, lang: "en" | "hi", file: File) => {
-    if (file.type !== "application/pdf") {
-      setMessage({ ok: false, text: "Please choose a PDF file." });
-      return;
-    }
-    if (file.size > 50 * 1024 * 1024) {
-      setMessage({ ok: false, text: "That PDF is over 50 MB. Compress it (e.g. ilovepdf.com) and try again." });
-      return;
-    }
-    setNotesBusy(`${l.id}-${lang}`);
+  const uploadOne = async (l: AdminLesson, slot: FileSlot, file: File) => {
+    setNotesBusy(`${l.id}-${slot.key}`);
     setMessage(null);
-    try {
-      const start = await fetch("/api/admin/lessons/notes", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ lesson_id: l.id, lang }),
-      });
-      const ticket = await start.json().catch(() => ({}));
-      if (!start.ok) throw new Error(ticket.error || "Could not start upload");
-      const { error } = await supabase.storage
-        .from("lesson-notes")
-        .uploadToSignedUrl(ticket.path, ticket.token, file, { contentType: "application/pdf" });
-      if (error) throw new Error(error.message);
-      const save = await fetch("/api/admin/lessons/notes", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ lesson_id: l.id, lang, path: ticket.path }),
-      });
-      const saved = await save.json().catch(() => ({}));
-      if (!save.ok) throw new Error(saved.error || "Could not save");
-      setMessage({ ok: true, text: `${lang === "en" ? "English" : "Hindi"} notes saved for "${l.title}".` });
-      void load();
-    } catch (err) {
-      setMessage({ ok: false, text: err instanceof Error ? err.message : "Upload failed" });
-    } finally {
-      setNotesBusy(null);
-    }
+    const error = await uploadLessonFile(l.id, slot, file);
+    setNotesBusy(null);
+    setMessage(error ? { ok: false, text: error } : { ok: true, text: `${slot.label} saved for "${l.title}".` });
+    if (!error) void load();
   };
 
-  const notesButton = (l: AdminLesson, lang: "en" | "hi") => {
-    const has = lang === "en" ? l.pdf_en_path : l.pdf_hi_path;
-    const busy = notesBusy === `${l.id}-${lang}`;
+  const fileButton = (l: AdminLesson, slot: FileSlot) => {
+    const has = l[slot.column];
+    const busy = notesBusy === `${l.id}-${slot.key}`;
     return (
       <label
+        key={slot.key}
         className={`inline-flex cursor-pointer items-center gap-1 rounded px-2 py-1 text-xs hover:bg-graphite-800 ${has ? "text-success-300" : "text-graphite-300"}`}
-        title={has ? "Uploaded — choose a file to replace it" : "Upload PDF"}
+        title={has ? `${slot.label} uploaded — choose a file to replace it` : `Upload ${slot.label} (PDF)`}
       >
         {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : has ? <CheckCircle2 className="h-3.5 w-3.5" /> : <FileUp className="h-3.5 w-3.5" />}
-        {lang === "en" ? "EN PDF" : "HI PDF"}
+        {slot.short}
         <input
           type="file"
           accept="application/pdf"
@@ -251,7 +225,7 @@ export default function AdminLessonsPage() {
           onChange={(e) => {
             const f = e.target.files?.[0];
             e.target.value = "";
-            if (f) void uploadNotes(l, lang, f);
+            if (f) void uploadOne(l, slot, f);
           }}
         />
       </label>
@@ -265,7 +239,9 @@ export default function AdminLessonsPage() {
         <p className="mb-6 text-sm text-graphite-300">
           Paste a <strong className="text-white">Bunny Stream video ID</strong> (protected: expiring links, plays only on
           this site) or an <strong className="text-white">Unlisted</strong> YouTube link. Only enrolled students see lessons,
-          with their email/phone as a moving watermark. Add English/Hindi PDF notes from the lesson list.
+          with their email/phone as a moving watermark. Add English/Hindi notes and slides (PDF) from the lesson list, or
+          upload a whole folder of PDFs at once below. A file added to a Crash Course lesson also goes to its copies (e.g.
+          the Lower PCS Crash Course).
         </p>
 
         {packages.length === 0 ? (
@@ -355,6 +331,10 @@ export default function AdminLessonsPage() {
               </div>
             )}
 
+            {pkg?.slug && !SUBSET_COURSES[pkg.slug] && courseLessons.length > 0 && (
+              <FolderUpload lessons={courseLessons} onDone={() => void load()} />
+            )}
+
             <div className="mt-8">
               <div className="mb-3 flex items-center justify-between">
                 <h2 className="font-semibold text-white">Lessons ({courseLessons.length})</h2>
@@ -392,8 +372,7 @@ export default function AdminLessonsPage() {
                         </span>
                       </span>
                       <span className="flex flex-wrap items-center gap-1">
-                        {notesButton(l, "en")}
-                        {notesButton(l, "hi")}
+                        {FILE_SLOTS.map((slot) => fileButton(l, slot))}
                         <button type="button" aria-label="Move up" disabled={i === 0} onClick={() => move(i, -1)} className="rounded p-1.5 text-graphite-300 hover:bg-graphite-800 disabled:opacity-30">
                           <ArrowUp className="h-4 w-4" />
                         </button>

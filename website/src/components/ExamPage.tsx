@@ -19,6 +19,7 @@ export default async function ExamPage({
   titleHi,
   intro,
   children,
+  after,
 }: {
   tab: ExamTab;
   kicker: string;
@@ -27,6 +28,8 @@ export default async function ExamPage({
   intro: ReactNode;
   /** Shown between the header and the products. */
   children?: ReactNode;
+  /** Shown below the products (e.g. exam details). */
+  after?: ReactNode;
 }) {
   const products = examProducts(await getActivePackages(), tab);
 
@@ -54,6 +57,8 @@ export default async function ExamPage({
             New courses for this exam are coming soon.
           </p>
         )}
+
+        {after}
 
         <div className="flex flex-wrap justify-center gap-3 text-sm">
           {(Object.keys(EXAM_PAGES) as ExamTab[])

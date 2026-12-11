@@ -1,8 +1,121 @@
-# Handoff — state of UKPSC Decoded (18 Nov 2026)
+# Handoff — state of UKPSC Decoded (10 Dec 2026)
 
 Written at the end of the cloud Claude Code sessions, so work can continue in
 the owner's local terminal. Keep this file current: add to "Done" and trim
 "Open" as things land.
+
+## TRI exam guide page (11 Dec 2026, branch `claude/project-thread-0t8keu`)
+- No SQL. New static guide `/ukpsc-tri` (Hindi + English, FAQ JSON-LD, like `/ukpsc-ro-aro`): pattern, Paper II
+  unit-wise marks (15 units: 135 national + 55 Uttarakhand + 10 statistics = 200, owner's 2026 syllabus text),
+  eligibility, pay, overlap with Lower PCS / RO/ARO, links to `/tri` (TRI Add-on, 3 TRI mocks, 3-Exam Complete).
+- Unit table lives in `TRI_PAPER2_UNITS` (`src/lib/examInfo.ts`) and also shows on `/tri`. Linked from footer,
+  sitemap, `/tri` intro and the other guides. Update when UKPSC publishes the TRI advertisement (posts, fee, dates).
+
+## TRI Full Length Tests 1-3 + live rank lists (11 Dec 2026, branch `claude/project-thread-lkneuz`)
+- The 3 TRI placeholder tests (phase 47) are filled: 200 GS questions each, 180 min, 1/4 negative, on the 2023 TRI GS paper
+  weightage (CA 20, Science & Environment 20, Urbanization 20, History 15, Constitution & Polity/Economy 25, Geography 15,
+  Agriculture 10, Sports 10, UK admin/land revenue 15, UK history/culture/geography/resources 10 each, Statistics/DI 10).
+  172 bank questions per test (none from the Lower PCS 10 FLTs or the free mocks), 28 new (urbanization, agriculture, sports,
+  statistics/DI with made-up data). Ids `TRI-FLT<N>-Q001..Q200`; answers balanced 50/50/50/50.
+- Question SQL (NOT in git): project files `tri-flt/flt-1..3/upload.sql`, plus questions.csv and answer-key.md.
+- `schema-phase55-tri-flt-ranks.sql`: renames to "TRI Full Length Test 1-3", `live_series = 'tri-flt'`, open now till
+  30 June 2027, rank list like the Lower PCS FLTs (first attempt ranked); package wording "Full Length Tests".
+- Code: `liveMock.ts` `TRI_FLT_SERIES` / `FLT_LIKE_SERIES`; LiveTest has `fltPage`, `fltName`, `fltPackages`; /tri shows a
+  rank-list box (revalidates every 5 min). Run order: 3 upload.sql files, phase 55, then merge.
+
+## TRI and RO/ARO exam details + new dates (10 Dec 2026, branch `claude/project-thread-t15yjf`)
+- No SQL. Owner-given exam info (revised UKPSC calendar, tentative): TRI 25 Apr 2027; RO/ARO prelims 30 May 2027,
+  RO/ARO Accounts prelims 6 Jun 2027. All in `src/lib/examInfo.ts` (dates + the text); change dates there.
+- `src/components/ExamDetails.tsx` shows highlights, eligibility, pattern table, syllabus: TRI under the products on
+  `/tri` (`#tri-exam`), RO/ARO on `/lower-pcs` above the TRI link (`#ro-aro-exam`). English only (owner's text).
+- `/ukpsc-ro-aro` guide: new date, mains, skill test, pay, eligibility. Old "15 Jan" TRI / "April" RO/ARO dates replaced
+  everywhere (catalog, home.json, hero, lower-pcs). Stale "valid till 30 April 2027" / revision "15 Jan" texts now say
+  30 June 2027 (phase 49d already set that); login minimum now 30 June 2027 (`auth-utils.ts`).
+- Telegram (`telegramMcq.ts`): Lower PCS + TRI till 27 Dec, TRI + RO/ARO till 25 Apr, RO/ARO till 30 May
+  (Accounts countdown to 6 Jun), then no countdown.
+
+## Lower PCS 10 FLT: one a day + live rank lists (10 Dec 2026, branch `claude/project-thread-5btwfk`)
+- **SQL:** `supabase/schema-phase54-lower-pcs-flt-daily-ranks.sql` (run BEFORE merging). Sets `live_series = 'lower-flt'`
+  on Lower PCS FLT 1-10: FLT 1 opens 10 Dec 8 am IST, one more daily, FLT 10 on 19 Dec; open till 30 June 2027
+  (`rank_until`), result straight away (`result_at` null). A test someone already attempted keeps an opening time
+  before that attempt (never re-locked). Also rewrites the `lower-pcs-flt` description/FAQ. Move a date: edit and re-run.
+- Ranking (owner's choice, 10 Dec): every student's FIRST attempt at any time is ranked; rank shows after submitting and
+  changes as more students take the test; retests are practice. Code reuses `src/lib/liveMock.ts` (FLT_SERIES).
+- New public page `/lower-pcs/full-length-tests`: timetable, ranked count + top score per test, top 10 of the latest
+  test, buy box (DB price). Rank lists at `/mahasangram/<testId>/ranks` (back link goes to the FLT page for FLTs).
+  Course page in My Courses shows a "Rank list" button on taken FLTs and a timetable link; `/lower-pcs` has a link box.
+- Telegram image + caption: project files `promo/flt-launch/`.
+
+## Video 42 / 49 duplicates, live check 9 Dec (10 Dec 2026, branch `claude/project-thread-khk8i1`)
+- Live check (9 Dec night): every Crash Course + Lower PCS lesson has notes + slides; all tests filled except TRI
+  Pattern Mock 1-3; Upper 2027 Test Series has only CSAT 1-6. Videos 38, 39, 43-46, 48, 50 have no video yet.
+- `supabase/schema-phase53-merge-duplicate-videos-with-slides.sql` = phase 47i plus slides: Video 49 got a new video
+  row next to its notes row; Video 42's video rows were hidden by mistake. Owner presses Show on the Video 42
+  "Defence Budget" row, then runs phase 53 (keeps the video row, moves notes + slides onto it, hides the notes row,
+  repoints Lower PCS / TRI copies and gives them the video).
+
+## Upper PCS keeps only CSAT 1-6; CSAT class folders auto-match (9 Dec 2026, branch `claude/project-thread-khk8i1`)
+- **SQL:** `supabase/schema-phase52-upper-csat-only-six-tests.sql` (owner's decision): takes the 12 CSAT Sectional
+  tests out of `premium-test-series` (Upper PCS 2027 Test Series, and so Upper 2027 Complete), keeps CSAT 1-6
+  (100 Q), fixes total_tests, highlight and card tagline. Removes link rows only (package_tests); the sectionals
+  stay in the Lower PCS products. Undoes part 6 of phase 49.
+- Folder upload: a folder like `c7-mathops-venn` now matches the lesson "C7 …".
+- 9 Dec: CSAT Sectional 6-12 and Lower PCS FLT 3-10 filled (owner ran run-all-1..3.sql from `lower-pcs-build/tests`).
+  TRI Pattern Mock 1-3 still empty.
+
+## Lesson slides + upload many PDFs at once (9 Dec 2026, branch `claude/project-thread-khk8i1`)
+- **SQL:** `supabase/schema-phase51-lesson-slides.sql` (run BEFORE merging): adds `lessons.slides_en_path` /
+  `slides_hi_path` (same private bucket `lesson-notes`) and fills copies (`source_lesson_id`, e.g. Lower PCS Crash
+  Course) that have no notes with their source lesson's notes.
+- **Admin → Lessons:** four buttons per lesson (Notes EN/HI, Slides EN/HI) and an "Upload many PDFs at once" box:
+  pick a folder (e.g. laptop `content-output\crash-course`); `video-NN\notes-en.pdf`, `notes-hi.pdf`, `slides-en.pdf`,
+  `slides-hi.pdf` or `slides.pdf` (bilingual crash-course slides → English slides slot) match "Video NN"; other
+  folders match a lesson whose title has all the folder's words (`v2-land-revenue` → "Land Revenue…"); every row
+  can be changed before Upload. Teacher copies skipped. Existing PDFs kept unless "Replace" is ticked.
+  Matching helpers: `src/app/test-platform/admin/lessons/upload.ts`.
+- A PDF saved on a lesson now also goes to its copies (unless the copy has its own), and a replaced file is
+  deleted only when no lesson links to it any more (before, replacing could break a copy's link).
+- **Students:** lesson page shows "Notes (PDF)" and "Slides (PDF)" buttons (one slides file alone = "Download");
+  `/api/lessons/[id]/notes?lang=en&kind=slides`, stamped like notes. Course outline says "Notes + slides".
+- **What is live check:** `supabase/report-content-inventory.sql` (read only) lists every lesson's video / EN / HI
+  notes and every product's tests with question counts.
+- Inventory of built content vs site and the plan: Claude Doc "Course notes, slides and tests on the website".
+
+## Lower PCS CSAT Sectional 5 figures (6 Dec 2026, branch `csat5-figures`)
+- **What:** 64 PNG figures for "Lower PCS CSAT Sectional 5: Non-Verbal Reasoning" (counting figures, dice and nets,
+  mirror/water images, paper folding, figure series, odd figure out), in `public/practice-figures/csat5/`. Questions show
+  them with a line `[[img:/practice-figures/csat5/qNN.png]]` (and `qNN-options.png` for picture options), the same
+  mechanism as the free mock (`QuestionText.tsx`). No code change.
+- **Order:** merge this PR first (so the pictures are live), then run the test's SQL in the Supabase SQL Editor.
+  The SQL and question data stay in git-ignored `lower-pcs-build/tests/csat-5/` (`upload.sql`, INSERTs only, test id
+  `fc0da7e0-…`, linked to `lower-pcs-test-series` and `lower-pcs-csat-tests`).
+- CSAT Sectionals 1–4 (`tests/csat-1` … `csat-4`) are text only and need no files here.
+
+## Land revenue class + 2 bank flags (5 Dec 2026, branch `handoff-land-revenue-flags`)
+- **Class built** (git-ignored, `lower-pcs-build/classes/v2-land-revenue/`): notes-en/hi PDF, slides-en/hi PDF + teacher
+  copies, `sources.md`, `to-verify.md`. Owner-confirmed facts are marked "source: owner" in `sources.md`.
+- **Review_Flag added** in `MERGED_QUESTION_BANK_v2.xlsx` (backup `MERGED_QUESTION_BANK_v2.backup-20261205-204159.xlsx`):
+  `UKPCS-UKGK-CH00-0090` (says ZALR Act came in 2021; it is 1950, 2021 was an amendment) and
+  `UKPCS-UKGK-CH04-0004` (says revenue police still runs widely; HC ordered it ended Jan 2018, regular police after 2022).
+  `CH04-0285` and `CH09-0178` were already flagged.
+- **Loader `--apply` DONE** (5 Dec): 6616 questions, 57 tests, none below target. Full Mock 6: `CH04-0004` -> `CH04-0116`
+  (owner approved the swap).
+- **Owner still to do:** run `supabase/fix-phase50-land-revenue-flags.sql` in the Supabase SQL Editor. It makes the same swap
+  in the Warm-up Mock (free), a copy the loader does not touch, and sets both flagged questions inactive so Telegram cannot post them.
+
+## Lower PCS FLT pack, Special Topics Pack, June 2027 validity (5 Dec 2026, branch `lower-pcs-upgrade-pack`)
+- **SQL:** `supabase/schema-phase49-lower-pcs-flt-topics-pack-june-validity.sql` (run BEFORE merging).
+  New `lower-pcs-flt` (10 FLT, ₹549 offer / ₹799 till 27 Dec), `lower-pcs-topics-pack`
+  (10 FLT + CSAT + CA 2026 videos + special classes, ₹1,499 offer / ₹1,999), unlisted
+  `lower-pcs-special-videos`. The phase-48 combo is now "Lower PCS Full Upgrade" at ₹999 with
+  CA 2026 videos + special classes added. Premium (Upper 2027 TS) gets CSAT Sectionals 1-12.
+  Every product and enrollment valid till 30 April 2027 now runs till 30 June 2027.
+- **Phase 49b** (owner's call, 5 Dec): the Special Topics Pack is the one add-on: ₹1,400 offer for all, ₹999 for Upper Complete/Premium/Mentorship owners (My Courses offer). The `lower-pcs-tests-csat-upgrade` combo lost its upgrade price and is no longer offered.
+- **Phase 49c** (owner: fewer products): Lower PCS page shows only Complete, Test Series ₹1,299 and 10 FLT ₹549. Crash Course and Special Topics Pack are unlisted (link still works); the pack is the single ₹999 upgrade for Upper Complete/Premium/Mentorship owners (My Courses + box on /lower-pcs).
+- **Phase 49d:** every product/enrollment ending before 30 June 2027 now ends 30 June 2027 (Upper 2027 = 31 Dec 2027 kept); Revision TS + Mock Mahasangram unlisted; 3-Exam Complete only on /tri.
+- **Code:** `SECTION_SUBSETS` entries can pick lessons by title (`titleMatch`);
+  `lower-pcs-special-videos` shows Lower PCS Crash Course lessons whose title has
+  orientation / land revenue / computer operation.
 
 ## Lower PCS page redesigned for sales (28 Nov 2026, branch `claude/project-thread-l0w9e0`)
 - `/lower-pcs` now leads with one promise ("The only course you need to crack Lower PCS & RO/ARO"),

@@ -1,7 +1,7 @@
 import { createHash } from "crypto";
 import { supabaseAdmin } from "./supabase";
 import { getActivePackages, getOwnedPackageIds, getPackageBySlug, getPackageIncludes, getUserActiveEnrollments, type Package } from "./packages";
-import { planVideoNumbers, SECTION_SUBSETS, SUBSET_COURSES } from "./course-subsets";
+import { inSectionSubset, planVideoNumbers, SECTION_SUBSETS, SUBSET_COURSES } from "./course-subsets";
 import { lessonVideoNumber, sortLessonsByVideoNumber } from "./lesson-order";
 
 export { lessonVideoNumber };
@@ -15,6 +15,9 @@ export type Lesson = {
   bunny_video_id: string | null;
   pdf_en_path: string | null;
   pdf_hi_path: string | null;
+  /** Slides PDFs (schema-phase51). Crash-course slides are one bilingual file, kept in slides_en_path. */
+  slides_en_path?: string | null;
+  slides_hi_path?: string | null;
   sort_order: number;
   release_at: string | null;
   is_active: boolean;
@@ -44,6 +47,25 @@ export const LESSON_NOTES_BUCKET = "lesson-notes";
 
 export type NotesLang = "en" | "hi";
 export const isNotesLang = (v: unknown): v is NotesLang => v === "en" || v === "hi";
+
+/** The two kinds of lesson PDF: notes (schema-phase27) and slides (schema-phase51). */
+export type LessonFileKind = "notes" | "slides";
+export const isLessonFileKind = (v: unknown): v is LessonFileKind => v === "notes" || v === "slides";
+
+export type LessonFileColumn = "pdf_en_path" | "pdf_hi_path" | "slides_en_path" | "slides_hi_path";
+
+/** The lessons column that holds a PDF of this kind and language. */
+export function lessonFileColumn(kind: LessonFileKind, lang: NotesLang): LessonFileColumn {
+  if (kind === "slides") return lang === "en" ? "slides_en_path" : "slides_hi_path";
+  return lang === "en" ? "pdf_en_path" : "pdf_hi_path";
+}
+
+type LessonFiles = Pick<Lesson, "pdf_en_path" | "pdf_hi_path" | "slides_en_path" | "slides_hi_path">;
+
+/** True when the lesson has any PDF (notes or slides) for students to download. */
+export function lessonHasFiles(l: LessonFiles): boolean {
+  return !!(l.pdf_en_path || l.pdf_hi_path || l.slides_en_path || l.slides_hi_path);
+}
 
 const GUID_RE = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
 
@@ -198,7 +220,7 @@ export async function getCourseLessons(
       viewer ? canAccessPackage(viewer, pkg.id) : Promise.resolve(false),
       viewer ? canAccessPackage(viewer, source.id) : Promise.resolve(false),
     ]);
-    const lessons = all.filter((l) => !!l.section && sectionSubset.sections.includes(l.section));
+    const lessons = all.filter((l) => inSectionSubset(l, sectionSubset));
     return { pkg, lessons, canWatch: ownsPkg || ownsSource };
   }
   const subset = SUBSET_COURSES[slug];
@@ -223,7 +245,7 @@ export async function getCourseLessons(
 export async function canAccessLesson(user: { id: string; role: string }, lesson: Lesson): Promise<boolean> {
   if (await canAccessPackage(user, lesson.package_id)) return true;
   for (const [slug, subset] of Object.entries(SECTION_SUBSETS)) {
-    if (!lesson.section || !subset.sections.includes(lesson.section)) continue;
+    if (!inSectionSubset(lesson, subset)) continue;
     const [pkg, source] = await Promise.all([getPackageBySlug(slug), getPackageBySlug(subset.source)]);
     if (pkg && source?.id === lesson.package_id && (await canAccessPackage(user, pkg.id))) return true;
   }

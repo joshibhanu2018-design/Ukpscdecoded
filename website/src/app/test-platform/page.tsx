@@ -53,25 +53,12 @@ type UpgradeOffer = { slug: string; title: string; detail: string; was: string; 
 
 const UPGRADE_OFFERS: UpgradeOffer[] = [
   {
-    slug: "lower-pcs-test-series",
-    title: "Lower PCS & RO/ARO Test Series",
-    detail: "Lower PCS full-length tests 1-10 + the 2025 paper",
-    was: "₹1,299",
+    slug: "lower-pcs-topics-pack",
+    title: "Lower PCS Special Topics Pack",
+    detail: "Only what Lower PCS / RO-ARO adds: 10 Full Length Tests + CSAT classes & tests + CA 2026 videos + land revenue & computer classes",
+    was: "₹1,400",
   },
-  {
-    slug: "lower-pcs-csat",
-    title: "CSAT for Lower PCS / RO-ARO",
-    detail: "14 CSAT classes + CSAT Test Series",
-    was: "₹799",
-  },
-  {
-    slug: "lower-pcs-tests-csat-upgrade",
-    title: "Combo: Lower PCS Tests + CSAT",
-    detail: "Both of the above together",
-    was: "₹998",
-    parts: ["lower-pcs-test-series", "lower-pcs-csat"],
-  },
-];
+]
 
 const TYPE_LABEL: Record<string, string> = {
   test_series: "Test Series",
@@ -185,7 +172,7 @@ export default async function MyCoursesPage({
             <p className="mb-3 text-sm text-graphite-300">
               You already have the GS videos and tests. Add only what Lower PCS needs extra.
             </p>
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid gap-3">
               {offers.map((o) => (
                 <Link
                   key={o.slug}

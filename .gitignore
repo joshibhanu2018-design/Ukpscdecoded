@@ -18,4 +18,8 @@ videos/
 *.mov
 *.mkv
 *.webm
+.aider*
 test series questions BACKUP*/
+
+# Lower PCS 2026 course build: PYQ PDFs, question data, test SQL (never commit)
+lower-pcs-build/

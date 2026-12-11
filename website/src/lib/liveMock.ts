@@ -16,6 +16,21 @@ export const LIVE_SERIES = "mahasangram";
 export const LIVE_SERIES_NAME = "All Uttarakhand Rank Challenge";
 /** Free Warm-up Mock (schema-phase42): open for days, with a tentative rank list that changes as more students take it. */
 export const WARMUP_SERIES = "warmup";
+/**
+ * Lower PCS 10 Full Length Tests (schema-phase54): one test unlocks each day and then
+ * stays open; the rank list is always on and ranks each student's FIRST attempt.
+ */
+export const FLT_SERIES = "lower-flt";
+export const FLT_PACKAGE_SLUG = "lower-pcs-flt";
+export const FLT_PAGE = "/lower-pcs/full-length-tests";
+/**
+ * TRI (Tax & Revenue Inspector) Full Length Tests (schema-phase55): all open at once,
+ * rank list always on (first attempt counts), same rules as the Lower PCS FLTs.
+ */
+export const TRI_FLT_SERIES = "tri-flt";
+export const TRI_FLT_PAGE = "/tri";
+/** Series whose tests behave like Full Length Tests (open for months, live rank list). */
+export const FLT_LIKE_SERIES = [FLT_SERIES, TRI_FLT_SERIES];
 
 export type LiveTest = {
   id: string;
@@ -29,6 +44,13 @@ export type LiveTest = {
   question_count: number;
   /** True for the free Warm-up Mock: its rank list is live and changes till rank_until. */
   warmup: boolean;
+  /** True for the Lower PCS and TRI Full Length Tests: open for weeks, rank list always live. */
+  flt: boolean;
+  /** For FLTs: the page that lists the series, and its name. */
+  fltPage: string;
+  fltName: string;
+  /** Packages that include this FLT (for the "not owned" message). */
+  fltPackages: string;
 };
 
 export type RankRow = {
@@ -69,6 +91,22 @@ export async function getLiveTests(): Promise<LiveTest[]> {
   return fetchLiveTests([LIVE_SERIES]);
 }
 
+/** The Lower PCS 10 Full Length Tests (or another FLT series), in unlock order. */
+export async function getFltTests(series: string = FLT_SERIES): Promise<LiveTest[]> {
+  const num = (name: string) => Number(name.match(/(\d+)\s*$/)?.[1] ?? name.match(/(\d+)/)?.[1] ?? 0);
+  return (await fetchLiveTests([series])).sort((a, b) => num(a.test_name) - num(b.test_name));
+}
+
+/** Rank lists whose ranks change as more students take the test (warm-up, FLTs). */
+export function isOpenRankList(test: Pick<LiveTest, "warmup" | "flt">): boolean {
+  return test.warmup || test.flt;
+}
+
+/** Where the full rank list of a ranked test lives. */
+export function rankListHref(testId: string): string {
+  return `/mahasangram/${testId}/ranks`;
+}
+
 /** The free Warm-up Mock, if one is set up. */
 export async function getWarmupTest(): Promise<LiveTest | null> {
   return (await fetchLiveTests([WARMUP_SERIES]))[0] ?? null;
@@ -92,11 +130,19 @@ async function fetchLiveTests(series: string[]): Promise<LiveTest[]> {
     result_at: (t.result_at as string | null) ?? null,
     question_count: Array.isArray(t.question_ids) ? t.question_ids.length : 0,
     warmup: t.live_series === WARMUP_SERIES,
+    flt: FLT_LIKE_SERIES.includes(t.live_series as string),
+    ...(t.live_series === TRI_FLT_SERIES
+      ? { fltPage: TRI_FLT_PAGE, fltName: "TRI Full Length Tests", fltPackages: "the TRI add-on and the Three-Exam Complete course" }
+      : {
+          fltPage: FLT_PAGE,
+          fltName: "Lower PCS Full Length Tests",
+          fltPackages: "the Lower PCS 10 Full Length Tests, the Lower PCS Test Series and Lower PCS Complete",
+        }),
   }));
 }
 
 export async function getLiveTest(testId: string): Promise<LiveTest | null> {
-  return (await fetchLiveTests([LIVE_SERIES, WARMUP_SERIES])).find((t) => t.id === testId) ?? null;
+  return (await fetchLiveTests([LIVE_SERIES, WARMUP_SERIES, ...FLT_LIKE_SERIES])).find((t) => t.id === testId) ?? null;
 }
 
 type RankedAttempt = { id: string; user_id: string; score: number; total_marks: number; time_taken_seconds: number; start: number };

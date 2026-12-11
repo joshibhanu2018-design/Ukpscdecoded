@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Award, BookOpen, CalendarDays, Check, ClipboardList, FileText, Flame, Sparkles } from "lucide-react";
+import { ArrowRight, Award, BookOpen, CalendarDays, Check, ClipboardList, FileText, Flame, Sparkles, Trophy } from "lucide-react";
 import CourseCard from "@/components/CourseCard";
 import AppPurchaseNote from "@/components/AppPurchaseNote";
 import { COURSE_ENQUIRY_WHATSAPP } from "@/components/CourseEnquiryButton";
@@ -11,6 +11,8 @@ import { formatINR } from "@/lib/format";
 import { getActivePackages } from "@/lib/packages";
 import { getPackageTestList, getTest } from "@/lib/tests";
 import T from "@/components/T";
+import ExamDetails from "@/components/ExamDetails";
+import { RO_ARO_INFO } from "@/lib/examInfo";
 import { ORG_ID, SITE_URL, breadcrumbJsonLd, faqJsonLd, ldJson } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -31,11 +33,11 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "Is one course enough for both Lower PCS and RO/ARO?",
-    a: "Yes. The RO/ARO prelims has the same pattern and syllabus as Lower PCS: 150 questions in 2 hours, 100 General Studies and 50 General Aptitude. Everything here stays valid till 30 April 2027.",
+    a: "Yes. The RO/ARO prelims has the same pattern and syllabus as Lower PCS: 150 questions in 2 hours, 100 General Studies and 50 General Aptitude. Everything here stays valid till 30 June 2027.",
   },
   {
     q: "What is in the Lower PCS + RO/ARO Complete course?",
-    a: "65+ video lessons with PDF notes, 67 tests including 10 full-length mocks, CSAT classes and 12 CSAT sectional tests, valid till 30 April 2027.",
+    a: "65+ video lessons with PDF notes, 67 tests including 10 full-length mocks, CSAT classes, 12 CSAT sectional tests and 3 essay classes for the RO/ARO mains, valid till 30 June 2027.",
   },
   {
     q: "Is there a free Lower PCS mock test?",
@@ -146,9 +148,14 @@ export default async function LowerPcsPage() {
               <CalendarDays className="h-4 w-4 text-saffron-400" /> Lower PCS Prelims: 27 Dec 2026
             </li>
             <li className="inline-flex items-center gap-1.5">
-              <CalendarDays className="h-4 w-4 text-saffron-400" /> RO/ARO Prelims: April 2027
+              <CalendarDays className="h-4 w-4 text-saffron-400" /> RO/ARO Prelims: 30 May 2027 (tentative)
             </li>
           </ul>
+          <p className="mt-3 text-sm">
+            <a href="#ro-aro-exam" className="text-saffron-300 underline underline-offset-2">
+              <T en="RO/ARO exam pattern, eligibility & syllabus" hi="RO/ARO परीक्षा पैटर्न, पात्रता और पाठ्यक्रम" />
+            </a>
+          </p>
         </div>
       </section>
 
@@ -198,8 +205,8 @@ export default async function LowerPcsPage() {
           </div>
           <p className="mx-auto mt-5 max-w-2xl text-center text-sm text-graphite-300">
             <T
-              en="RO/ARO Prelims has the same pattern and syllabus as Lower PCS: 150 questions in 2 hours, 100 General Studies + 50 General Aptitude. Everything stays valid till 30 April 2027."
-              hi="RO/ARO प्रीलिम्स का पैटर्न और सिलेबस लोअर PCS जैसा ही है: 2 घंटे में 150 प्रश्न, 100 सामान्य अध्ययन + 50 सामान्य बुद्धि। सब कुछ 30 अप्रैल 2027 तक मान्य।"
+              en="RO/ARO Prelims has the same pattern and syllabus as Lower PCS: 150 questions in 2 hours, 100 General Studies + 50 General Aptitude. Everything stays valid till 30 June 2027."
+              hi="RO/ARO प्रीलिम्स का पैटर्न और सिलेबस लोअर PCS जैसा ही है: 2 घंटे में 150 प्रश्न, 100 सामान्य अध्ययन + 50 सामान्य बुद्धि। सब कुछ 30 जून 2027 तक मान्य।"
             />
           </p>
           {complete && (
@@ -208,6 +215,25 @@ export default async function LowerPcsPage() {
             </div>
           )}
         </section>
+
+        <Link
+          href="/lower-pcs/full-length-tests"
+          className="web-only flex items-center justify-between gap-3 rounded-2xl border border-saffron-400/50 bg-saffron-400/10 p-4 hover:bg-saffron-400/15 sm:p-5"
+        >
+          <span>
+            <span className="flex items-center gap-2 font-display text-lg font-bold text-white">
+              <Trophy className="h-5 w-5 flex-shrink-0 text-saffron-400" aria-hidden />
+              <T en="10 Full Length Tests: one a day, live rank list" hi="10 फुल लेंथ टेस्ट: रोज़ एक, लाइव रैंक लिस्ट" />
+            </span>
+            <span className="mt-1 block text-sm text-graphite-300">
+              <T
+                en="Built on the latest pattern (Lower PCS 2025 + Upper PCS 2026 papers). FLT 1 opens 10 Dec, FLT 10 on 19 Dec. See your rank among all students. Timetable and toppers →"
+                hi="नवीनतम पैटर्न (लोअर PCS 2025 + अपर PCS 2026 पेपर) पर आधारित। FLT 1 10 दिसंबर को, FLT 10 19 दिसंबर को। सभी छात्रों में अपनी रैंक देखें। समय सारणी और टॉपर्स →"
+              />
+            </span>
+          </span>
+          <ArrowRight className="h-5 w-5 flex-shrink-0 text-saffron-400" aria-hidden />
+        </Link>
 
         {products.length === 0 && (
           <p className="rounded-2xl border border-dashed border-graphite-700 p-8 text-center text-sm text-graphite-300">
@@ -240,15 +266,16 @@ export default async function LowerPcsPage() {
               <Sparkles className="h-5 w-5 text-saffron-400" /> Already bought an Upper PCS course?
             </p>
             <p className="mt-1.5 text-sm text-graphite-300">
-              If you have the Upper PCS Crash Course, Premium Test Series or Complete Prelims Pack, you already have the GS videos and
-              most tests. Add only:
+              If you have the Upper PCS Complete Prelims Pack or Premium Test Series, you already have the GS videos and most
+              tests. Add only what Lower PCS needs extra:
             </p>
             <ul className="mt-2 space-y-1 text-sm text-graphite-200">
               <li>
-                <Link href="/courses/lower-pcs-csat" className="text-saffron-300 underline underline-offset-2">
-                  CSAT for Lower PCS / RO-ARO
+                <Link href="/courses/lower-pcs-topics-pack" className="text-saffron-300 underline underline-offset-2">
+                  Lower PCS Special Topics Pack
                 </Link>{" "}
-                at ₹499 for you (the price shows at checkout when you are logged in)
+                at ₹999 for you: 10 Full Length Tests, CSAT classes &amp; tests, CA 2026 videos, land revenue &amp; computer
+                (the price shows at checkout when you are logged in)
               </li>
               <li>
                 <Link href="/courses/tri-addon" className="text-saffron-300 underline underline-offset-2">
@@ -301,13 +328,15 @@ export default async function LowerPcsPage() {
           ))}
         </section>
 
+        <ExamDetails info={RO_ARO_INFO} />
+
         <Link
           href="/tri"
           className="flex items-center justify-between gap-3 rounded-2xl border border-graphite-800 bg-graphite-900/60 p-5 hover:border-saffron-400/50"
         >
           <span>
-            <span className="block font-semibold text-white">Also writing TRI on 15 January 2027?</span>
-            <span className="text-sm text-graphite-300">The 3-Exam Complete adds the TRI-only GS topics and 3 TRI pattern mocks.</span>
+            <span className="block font-semibold text-white">Also writing TRI (25 April 2027, tentative)?</span>
+            <span className="text-sm text-graphite-300">The 3-Exam Complete adds the TRI-only GS topics and 3 TRI Full Length Tests.</span>
           </span>
           <ArrowRight className="h-5 w-5 flex-shrink-0 text-saffron-400" />
         </Link>

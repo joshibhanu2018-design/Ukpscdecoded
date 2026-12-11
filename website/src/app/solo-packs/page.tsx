@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/solo-packs" },
   title: "Solo Packs: Uttarakhand GK, CSAT, Current Affairs",
   description:
-    "Take one part on its own for any UKPSC exam: Uttarakhand Intensive Test Series, CSAT Test Series, Current Affairs Test Series, the Uttarakhand GK Pack, CSAT or Current Affairs 2026.",
+    "Take one part on its own for any UKPSC exam: Uttarakhand Test Series, CSAT Test Series, Current Affairs Test Series, the Uttarakhand Complete Package, CSAT or Current Affairs 26-27 Complete.",
 };
 
 export default function SoloPacksPage() {
