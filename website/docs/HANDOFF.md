@@ -11,6 +11,18 @@ the owner's local terminal. Keep this file current: add to "Done" and trim
 - Unit table lives in `TRI_PAPER2_UNITS` (`src/lib/examInfo.ts`) and also shows on `/tri`. Linked from footer,
   sitemap, `/tri` intro and the other guides. Update when UKPSC publishes the TRI advertisement (posts, fee, dates).
 
+## TRI Full Length Tests 1-3 + live rank lists (11 Dec 2026, branch `claude/project-thread-lkneuz`)
+- The 3 TRI placeholder tests (phase 47) are filled: 200 GS questions each, 180 min, 1/4 negative, on the 2023 TRI GS paper
+  weightage (CA 20, Science & Environment 20, Urbanization 20, History 15, Constitution & Polity/Economy 25, Geography 15,
+  Agriculture 10, Sports 10, UK admin/land revenue 15, UK history/culture/geography/resources 10 each, Statistics/DI 10).
+  172 bank questions per test (none from the Lower PCS 10 FLTs or the free mocks), 28 new (urbanization, agriculture, sports,
+  statistics/DI with made-up data). Ids `TRI-FLT<N>-Q001..Q200`; answers balanced 50/50/50/50.
+- Question SQL (NOT in git): project files `tri-flt/flt-1..3/upload.sql`, plus questions.csv and answer-key.md.
+- `schema-phase55-tri-flt-ranks.sql`: renames to "TRI Full Length Test 1-3", `live_series = 'tri-flt'`, open now till
+  30 June 2027, rank list like the Lower PCS FLTs (first attempt ranked); package wording "Full Length Tests".
+- Code: `liveMock.ts` `TRI_FLT_SERIES` / `FLT_LIKE_SERIES`; LiveTest has `fltPage`, `fltName`, `fltPackages`; /tri shows a
+  rank-list box (revalidates every 5 min). Run order: 3 upload.sql files, phase 55, then merge.
+
 ## TRI and RO/ARO exam details + new dates (10 Dec 2026, branch `claude/project-thread-t15yjf`)
 - No SQL. Owner-given exam info (revised UKPSC calendar, tentative): TRI 25 Apr 2027; RO/ARO prelims 30 May 2027,
   RO/ARO Accounts prelims 6 Jun 2027. All in `src/lib/examInfo.ts` (dates + the text); change dates there.

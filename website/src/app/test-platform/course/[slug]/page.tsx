@@ -16,7 +16,7 @@ import { supabaseAdmin } from "@/lib/supabase";
 import { attemptsLeft, getUserTestSummaries, isTestReleased } from "@/lib/tests";
 import { groupTestsByTab, testTabOf } from "@/lib/course-display";
 import TestTabs from "@/components/TestTabs";
-import { FLT_PAGE, FLT_SERIES, rankListHref } from "@/lib/liveMock";
+import { FLT_LIKE_SERIES, FLT_PAGE, FLT_SERIES, TRI_FLT_PAGE, TRI_FLT_SERIES, rankListHref } from "@/lib/liveMock";
 
 export const metadata: Metadata = {
   title: "My Tests",
@@ -95,6 +95,15 @@ export default async function MyCourseTestsPage({ params }: { params: Promise<{ 
           >
             Full Length Tests: one opens every day, each with a live rank list.{" "}
             <span className="font-semibold text-saffron-300">See the timetable and ranks →</span>
+          </Link>
+        )}
+        {tests.some((t) => t.live_series === TRI_FLT_SERIES) && (
+          <Link
+            href={TRI_FLT_PAGE}
+            className="mt-4 block rounded-xl border border-graphite-800 bg-graphite-900/60 px-4 py-3 text-sm text-graphite-200 hover:border-saffron-400/60"
+          >
+            TRI Full Length Tests: each has a live rank list (your first attempt counts).{" "}
+            <span className="font-semibold text-saffron-300">See the ranks →</span>
           </Link>
         )}
 
@@ -197,7 +206,7 @@ export default async function MyCourseTestsPage({ params }: { params: Promise<{ 
                                   All {s.attempts} attempts
                                 </Link>
                               )}
-                              {t.live_series === FLT_SERIES && (
+                              {FLT_LIKE_SERIES.includes(t.live_series ?? "") && (
                                 <Link
                                   href={rankListHref(t.id)}
                                   className="rounded-lg border border-saffron-400/50 px-3 py-1.5 text-xs font-semibold text-saffron-300 hover:bg-saffron-400/10"
