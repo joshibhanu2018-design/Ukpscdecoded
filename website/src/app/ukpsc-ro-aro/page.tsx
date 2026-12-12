@@ -113,7 +113,7 @@ const sections: GuideSection[] = [
         <p>
           Lower PCS prelims comes first (proposed for 27 December 2026), and the RO/ARO prelims is proposed for 30 May 2027 (tentative). Because the syllabus is the same, everything you prepare for it
           carries straight into RO/ARO. After Lower PCS, spend the extra months on full mocks, General Aptitude speed and Uttarakhand
-          current affairs.
+          current affairs. The <Link href="/ukpsc-tri" className="text-saffron-300 underline">TRI exam</Link> (25 April 2027, tentative) shares most of this General Studies too.
         </p>
         <p>
           Practise for free: the <Link href="/lower-pcs" className="text-saffron-300 underline">free Lower PCS mock</Link> follows the same
@@ -175,6 +175,7 @@ export default function RoAroGuidePage() {
       }}
       related={[
         { href: "/ukpsc-lower-pcs-2026", label: "UKPSC Lower PCS 2026 guide", labelHi: "लोअर पीसीएस 2026 गाइड" },
+        { href: "/ukpsc-tri", label: "UKPSC TRI exam guide", labelHi: "TRI परीक्षा गाइड" },
         { href: "/ukpsc-previous-year-papers", label: "Previous year papers", labelHi: "पिछले वर्ष के प्रश्नपत्र" },
         { href: "/uttarakhand-gk-quiz", label: "Free Uttarakhand GK practice", labelHi: "फ्री उत्तराखंड GK अभ्यास" },
         { href: "/current-affairs", label: "Daily current affairs", labelHi: "दैनिक समसामयिकी" },

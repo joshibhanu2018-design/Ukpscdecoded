@@ -13,6 +13,13 @@ the owner's local terminal. Keep this file current: add to "Done" and trim
 - Upload: Admin → Lessons → Upload many PDFs at once, pick folder `rendered`; `upload.ts` now matches folders
   `tri-0N` to lessons titled "TRI Class N". Environment (2 videos) stays the Crash Course V43-44 copies.
 
+## TRI exam guide page (11 Dec 2026, branch `claude/project-thread-0t8keu`)
+- No SQL. New static guide `/ukpsc-tri` (Hindi + English, FAQ JSON-LD, like `/ukpsc-ro-aro`): pattern, Paper II
+  unit-wise marks (15 units: 135 national + 55 Uttarakhand + 10 statistics = 200, owner's 2026 syllabus text),
+  eligibility, pay, overlap with Lower PCS / RO/ARO, links to `/tri` (TRI Add-on, 3 TRI mocks, 3-Exam Complete).
+- Unit table lives in `TRI_PAPER2_UNITS` (`src/lib/examInfo.ts`) and also shows on `/tri`. Linked from footer,
+  sitemap, `/tri` intro and the other guides. Update when UKPSC publishes the TRI advertisement (posts, fee, dates).
+
 ## TRI Full Length Tests 1-3 + live rank lists (11 Dec 2026, branch `claude/project-thread-lkneuz`)
 - The 3 TRI placeholder tests (phase 47) are filled: 200 GS questions each, 180 min, 1/4 negative, on the 2023 TRI GS paper
   weightage (CA 20, Science & Environment 20, Urbanization 20, History 15, Constitution & Polity/Economy 25, Geography 15,
@@ -118,6 +125,17 @@ the owner's local terminal. Keep this file current: add to "Done" and trim
 - **Code:** `SECTION_SUBSETS` entries can pick lessons by title (`titleMatch`);
   `lower-pcs-special-videos` shows Lower PCS Crash Course lessons whose title has
   orientation / land revenue / computer operation.
+
+## Lower PCS page redesigned for sales (28 Nov 2026, branch `claude/project-thread-l0w9e0`)
+- `/lower-pcs` now leads with one promise ("The only course you need to crack Lower PCS & RO/ARO"),
+  the Complete course price from the database and one big Buy Now (`src/components/LowerPcsBuy.tsx`,
+  shows "Purchased" to owners), then "Everything in one course" (notes card + tests card; test counts
+  come live from the Lower PCS Test Series), Buy Now again, free mock, "Need only one part?" cards,
+  guides, FAQ, a final Buy Now and a small "Ask on WhatsApp" text link. Phones get a sticky Buy Now bar.
+- Course pages (`CourseHero`): Buy Now now shows on phones too (it was hidden below 640 px, so phone
+  visitors only saw the big green WhatsApp button); WhatsApp is a small "Question? Ask on WhatsApp" link.
+- The floating WhatsApp button is hidden below 1024 px on `/lower-pcs` and `/courses/*` (the Buy bar is there).
+- No SQL.
 
 ## Lower PCS upgrades for Upper PCS buyers (24 Nov 2026, branch `claude/project-thread-om9o8r`)
 - **SQL:** `supabase/schema-phase48-upper-buyer-lower-pcs-upgrades.sql` (run BEFORE merging).
