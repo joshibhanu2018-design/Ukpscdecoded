@@ -4,6 +4,15 @@ Written at the end of the cloud Claude Code sessions, so work can continue in
 the owner's local terminal. Keep this file current: add to "Done" and trim
 "Open" as things land.
 
+## TRI Add-on special classes 1-5 (11 Dec 2026, branch `claude/project-thread-v9db2z`)
+- `schema-phase56-tri-special-classes.sql`: the 4 phase-47 placeholders in `tri-addon-videos` become "TRI Class 1-4"
+  (Urbanization I, Urbanization II, Indian Agriculture, Statistics & Graphs); adds "TRI Class 5: Sports" (sort 50).
+  No videos yet: students see "Notes ready · video coming soon" once PDFs are uploaded.
+- Content (not in git, project files `tri-addon/`): master notes `classes/tri-0N.md` (same fact format as the crash
+  course, every fact cited), PDFs `rendered/tri-0N/{slides,notes-en,notes-hi,script-hinglish}.pdf`, renderer `source/`.
+- Upload: Admin → Lessons → Upload many PDFs at once, pick folder `rendered`; `upload.ts` now matches folders
+  `tri-0N` to lessons titled "TRI Class N". Environment (2 videos) stays the Crash Course V43-44 copies.
+
 ## TRI exam guide page (11 Dec 2026, branch `claude/project-thread-0t8keu`)
 - No SQL. New static guide `/ukpsc-tri` (Hindi + English, FAQ JSON-LD, like `/ukpsc-ro-aro`): pattern, Paper II
   unit-wise marks (15 units: 135 national + 55 Uttarakhand + 10 statistics = 200, owner's 2026 syllabus text),
