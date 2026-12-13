@@ -13,6 +13,11 @@ import { getPriceInfo, type PriceInfo, type PricedPackage } from "./pricing";
  *    (default Premium / Complete Prelims Pack / Mentorship, which include
  *    these products anyway), get that discount.
  * The lowest price that applies wins.
+ *
+ *  - metadata.buyers_only = true: the package is sold ONLY at such a price
+ *    (e.g. the ₹799 old-student upgrade, schema-phase57); checkout refuses
+ *    everyone else.
+ *  - metadata.buyer_price_label: the line shown under the price at checkout.
  */
 const DEFAULT_EXCLUDES = ["premium-test-series", "complete-prelims-pack", "prelims-mentorship"];
 
@@ -22,6 +27,8 @@ type Meta =
       returning_percent_off?: unknown;
       returning_excludes?: unknown;
       upgrade_from?: unknown;
+      buyers_only?: unknown;
+      buyer_price_label?: unknown;
     }
   | null
   | undefined;
@@ -95,4 +102,15 @@ export async function getBuyerPriceInfo(
     return { ...base, amount: best.amount, isFounding: false, regularPrice: base.amount, returning: true, kind: best.kind };
   }
   return { ...base, returning: false, kind: null };
+}
+
+/** True when only students who already bought from us may buy this package. */
+export function isBuyersOnly(metadata: Meta): boolean {
+  return metadata?.buyers_only === true;
+}
+
+/** Checkout line under a lowered price. */
+export function buyerPriceLabel(metadata: Meta, kind: BuyerPriceKind): string {
+  if (typeof metadata?.buyer_price_label === "string" && metadata.buyer_price_label) return metadata.buyer_price_label;
+  return kind === "upgrade" ? "Upgrade price for Mock Mahasangram students" : "Existing student discount (20%) applied";
 }

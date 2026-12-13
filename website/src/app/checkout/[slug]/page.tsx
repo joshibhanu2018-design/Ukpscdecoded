@@ -12,7 +12,8 @@ import {
   isOnSale,
 } from "@/lib/packages";
 import { formatFoundingLabel } from "@/lib/pricing";
-import { getBuyerPriceInfo } from "@/lib/returningPrice";
+import { buyerPriceLabel, getBuyerPriceInfo, isBuyersOnly } from "@/lib/returningPrice";
+import Link from "next/link";
 import { getUserFromSession, SESSION_COOKIE_NAME } from "@/lib/auth-utils";
 import CheckoutForm from "@/components/CheckoutForm";
 import { getActiveOffer } from "@/lib/coupons";
@@ -58,6 +59,27 @@ export default async function CheckoutPage({ params }: { params: Promise<{ slug:
   }
 
   const priceInfo = await getBuyerPriceInfo(user.id, pkg);
+
+  // Old-student-only upgrade (schema-phase57): nobody else can buy it.
+  if (isBuyersOnly(pkg.metadata) && !priceInfo.returning) {
+    return (
+      <div className="bg-graphite-950 px-4 py-10">
+        <div className="container-custom mx-auto max-w-lg rounded-xl border border-graphite-800 bg-graphite-900/60 p-5">
+          <h1 className="text-xl font-bold text-white">{pkg.package_name}</h1>
+          <p className="mt-3 text-sm text-graphite-300">
+            This upgrade is only for students who already bought a UKPSC Decoded course or test series. If you
+            bought one, log in with the same mobile number or email you used then.
+          </p>
+          <Link
+            href="/courses"
+            className="mt-4 inline-flex rounded-lg bg-saffron-400 px-5 py-3 text-sm font-bold text-graphite-900 hover:bg-saffron-300"
+          >
+            See all courses
+          </Link>
+        </div>
+      </div>
+    );
+  }
   const { data: creditRow } = await supabaseAdmin()
     .from("users")
     .select("store_credit_paise")
@@ -84,7 +106,7 @@ export default async function CheckoutPage({ params }: { params: Promise<{ slug:
           </div>
           {priceInfo.returning && (
             <p className="mt-1 text-xs font-medium text-saffron-300">
-              {priceInfo.kind === "upgrade" ? "Upgrade price for Mock Mahasangram students" : "Existing student discount (20%) applied"}
+              {buyerPriceLabel(pkg.metadata, priceInfo.kind)}
             </p>
           )}
           {foundingLabel && <p className="mt-1 text-xs font-medium text-saffron-300">{foundingLabel}</p>}
