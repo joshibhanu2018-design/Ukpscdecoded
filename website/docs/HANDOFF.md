@@ -15,7 +15,11 @@ the owner's local terminal. Keep this file current: add to "Done" and trim
   `uksssc-tests`, which holds all 68 tests: 34 new placeholders (10 full mocks, 10 PYQ papers, 8 GS tests, 6 Hindi
   sectionals) + 34 existing tests linked by id (Uttarakhand 16, CSAT Sectionals 1-8/11/12, CA 8). 5 placeholder
   lessons in `uksssc-hindi-classes` (section "General Hindi"). Question SQL for the new tests: project files
-  `uksssc/tests/` (not in git).
+  `uksssc/tests/` (not in git): `00-run-all.sql` = 01 GS Tests 1-8 (bank picks, no Hard, none from the 34 linked tests),
+  02 350 General Hindi PYQs (ids UKSSSC-HIN-0001..0350, Hindi in both columns), 03 Hindi Sectionals 1-6 (25 each),
+  04 Full Mocks 1-10 (40 UK by chapter + 30 GS + 7 reasoning + 3 maths + 20 Hindi). Each fills only empty tests.
+  Run order: phase 58 → merge → 00-run-all.sql. Builder `uksssc/tests/source/build_tests.py` (data hm1-4.py, lok_extra.py).
+  PYQ Papers 1-10 still empty (to do).
 - Plan: https://claude.ai/artifact/R8bzLUieuMYfxsmqGkrLtE · PYQ analysis files: project files `uksssc/`.
 - Hindi classes 1-5 (slides + Hindi notes, built from UKSSSC Hindi PYQs; owner records them): project files
   `uksssc/hindi-classes/` (builder `source/build.py N`, data `source/cN.py`). Upload: Admin → Lessons → Upload many PDFs,
