@@ -280,7 +280,7 @@ export const UKSSSC_INFO: ExamInfo = {
     },
     {
       label: "In the course",
-      text: "Uttarakhand and GS video lessons with Hindi + English notes, CSAT classes for reasoning, computer and land revenue classes, new General Hindi classes, and the UKSSSC test series (PYQ papers, Hindi sectionals, full mocks).",
+      text: "Uttarakhand and GS video lessons with Hindi + English notes, CSAT classes for reasoning, computer and land revenue classes, new General Hindi classes, and the 68-test UKSSSC test series (full mocks, PYQ papers, GS tests, Hindi sectionals, Uttarakhand, reasoning and current affairs tests).",
     },
   ],
   note: "Exam dates are tentative, as given in the UKSSSC advertisements. Check the official notice on sssc.uk.gov.in before applying.",

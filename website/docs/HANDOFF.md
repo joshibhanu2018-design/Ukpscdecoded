@@ -27,11 +27,18 @@ the owner's local terminal. Keep this file current: add to "Done" and trim
 - New exam tab `uksssc` (ExamTab, EXAM_PAGES, Navbar menu "UKSSSC" with "About the UKSSSC exam" + courses, footer, sitemap).
   Page `/uksssc` (src/app/uksssc/page.tsx): PYQ findings box, products, exam details (`UKSSSC_INFO`, anchor `#about`).
   `ExamInfo.note` overrides the UKPSC calendar line under the details box.
-- `schema-phase58-uksssc-courses.sql` (run BEFORE merging): `uksssc-test-series` ₹899 (uksssc-tests + uttarakhand-intensive
+- `schema-phase58-uksssc-courses.sql` (run once; PR #152 merged first, then revised in a 2nd PR): `uksssc-test-series` ₹899 (uksssc-tests; old text: + uttarakhand-intensive
   + lower-pcs-csat-tests + current-affairs-intensive) and `uksssc-complete` ₹1,899 (test series + uttarakhand-crash-course
   + national-crash-course + lower-pcs-csat-classes + ca-2026-videos + lower-pcs-special-videos + uksssc-hindi-classes),
-  both valid till 30 June 2027. 28 placeholder tests in `uksssc-tests` (10 PYQ papers, 6 Hindi sectionals, 2 computer,
-  10 full mocks) and 5 placeholder lessons in `uksssc-hindi-classes` (section "General Hindi").
+  both valid till 30 June 2027. Revised 13 Dec (owner's list) BEFORE it was ever run: the Test Series includes only
+  `uksssc-tests`, which holds all 68 tests: 34 new placeholders (10 full mocks, 10 PYQ papers, 8 GS tests, 6 Hindi
+  sectionals) + 34 existing tests linked by id (Uttarakhand 16, CSAT Sectionals 1-8/11/12, CA 8). 5 placeholder
+  lessons in `uksssc-hindi-classes` (section "General Hindi"). Question SQL for the new tests: project files
+  `uksssc/tests/` (not in git): `00-run-all.sql` = 01 GS Tests 1-8 (bank picks, no Hard, none from the 34 linked tests),
+  02 350 General Hindi PYQs (ids UKSSSC-HIN-0001..0350, Hindi in both columns), 03 Hindi Sectionals 1-6 (25 each),
+  04 Full Mocks 1-10 (40 UK by chapter + 30 GS + 7 reasoning + 3 maths + 20 Hindi). Each fills only empty tests.
+  Run order: phase 58 → merge → 00-run-all.sql. Builder `uksssc/tests/source/build_tests.py` (data hm1-4.py, lok_extra.py).
+  PYQ Papers 1-10 still empty (to do).
 - Plan: https://claude.ai/artifact/R8bzLUieuMYfxsmqGkrLtE · PYQ analysis files: project files `uksssc/`.
 - Hindi classes 1-5 (slides + Hindi notes, built from UKSSSC Hindi PYQs; owner records them): project files
   `uksssc/hindi-classes/` (builder `source/build.py N`, data `source/cN.py`). Upload: Admin → Lessons → Upload many PDFs,
