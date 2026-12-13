@@ -67,6 +67,9 @@ export const SECTION_SUBSETS: Record<string, SectionSubset> = {
   // Uttarakhand special classes (schema-phase60), e.g. Kumaon ke British Commissioners: uploaded once to the
   // Lower PCS Crash Course and opened, through metadata.included_with, for every course that has Uttarakhand.
   "uk-special-videos": { source: "lower-pcs-crash-course", sections: ["Uttarakhand Special Classes"] },
+  // General Hindi classes 1-5 (schema-phase61): uploaded once to UKSSSC General Hindi Classes and opened,
+  // through metadata.included_with, for Lower PCS, RO/ARO and Upper PCS courses (Hindi is in their papers too).
+  "general-hindi-classes": { source: "uksssc-hindi-classes", sections: ["General Hindi"] },
 };
 
 /** Whether a lesson of the source course belongs to a section subset. */
