@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { CheckCircle2, XCircle, Brain, RotateCcw, ArrowRight, Users, Loader2 } from "lucide-react";
 import { fetchDailyFive, pseudoSolvedPct, type MCQQuestion } from "@/lib/dailyMcq";
 

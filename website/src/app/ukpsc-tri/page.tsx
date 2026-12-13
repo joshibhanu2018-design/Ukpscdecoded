@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import ExamGuide, { type Faq, type Fact, type GuideSection } from "@/components/ExamGuide";
 import { TRI_PAPER2_UNITS } from "@/lib/examInfo";
 

@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { getAllArticles, getArticleBySlug } from "@/lib/articles";
 import { markdownToHtml, stripLeadingH1 } from "@/lib/markdown";
 import { ArrowLeft, Calendar, Tag } from "lucide-react";

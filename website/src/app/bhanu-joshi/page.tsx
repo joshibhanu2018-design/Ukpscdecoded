@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ArrowRight, BadgeCheck } from "lucide-react";
 import settings from "@content/settings.json";
 import about from "@content/about.json";

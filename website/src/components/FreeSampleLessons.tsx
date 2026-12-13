@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { FileText, PlayCircle } from "lucide-react";
 import { getCourseLessons, isLessonReleased, type Lesson } from "@/lib/lessons";
 import T from "@/components/T";

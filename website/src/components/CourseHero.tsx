@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { CalendarCheck, CheckCircle2, ClipboardList, Clock, PlayCircle } from "lucide-react";
 import { cardLabel, examTab, formatINR, type Package, type Savings } from "@/lib/packages";
 import type { PriceInfo } from "@/lib/pricing";

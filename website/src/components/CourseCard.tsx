@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { BookOpen, Check, ClipboardList, Layers, Star, UserRound, type LucideIcon } from "lucide-react";
 import { cardLabel, formatINR, type Package } from "@/lib/packages";
 import { getPriceInfo } from "@/lib/pricing";

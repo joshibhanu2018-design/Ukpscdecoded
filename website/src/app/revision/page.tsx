@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import T from "@/components/T";
 import { cookies } from "next/headers";
 import { ArrowRight, BookOpenCheck, CalendarDays, Download, Gift, Mountain, Newspaper, Trophy } from "lucide-react";

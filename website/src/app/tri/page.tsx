@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import ExamPage from "@/components/ExamPage";
 import ExamDetails from "@/components/ExamDetails";
 import { TRI_INFO } from "@/lib/examInfo";

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { AlertCircle, CheckCircle, CheckCircle2, ChevronDown, FileText, Lock, Truck, BookOpen, ArrowLeft, ArrowRight } from 'lucide-react';
-import Link from 'next/link';
+import Link from "@/components/Link";
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 
@@ -366,9 +366,13 @@ export default function BuyBookOrderPage() {
       console.error('Sheet relay error:', err);
     }
 
-    // Backup: fire directly at Apps Script as a simple (no-preflight) request
+    // Backup: fire directly at Apps Script as a simple (no-preflight) request.
+    // This path skips the server's Razorpay check, so a "paid" row sent this
+    // way is labelled for a manual check in the Razorpay dashboard.
     try {
-      const body = JSON.stringify(payload);
+      const body = JSON.stringify(
+        status === 'PAYMENT_RECEIVED' ? { ...payload, status: 'PAYMENT_RECEIVED_CHECK_RAZORPAY' } : payload
+      );
       const sent = typeof navigator !== 'undefined' && navigator.sendBeacon
         ? navigator.sendBeacon(ORDERS_SCRIPT_URL, body)
         : false;

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ArrowLeft } from "lucide-react";
 import { supabaseAdmin } from "@/lib/supabase";
 import { OPTION_KEYS } from "@/lib/tests";

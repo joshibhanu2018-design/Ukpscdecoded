@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import ExamGuide, { type Faq, type GuideSection } from "@/components/ExamGuide";
 import settings from "@content/settings.json";
 

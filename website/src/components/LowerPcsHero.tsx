@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ArrowRight, Check } from "lucide-react";
 import { formatINR, type Package } from "@/lib/packages";
 import { getPriceInfo } from "@/lib/pricing";
