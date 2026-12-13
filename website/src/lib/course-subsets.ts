@@ -64,6 +64,9 @@ export const SECTION_SUBSETS: Record<string, SectionSubset> = {
     sections: [],
     titleMatch: /orientation|land revenue|computer operation/i,
   },
+  // Uttarakhand special classes (schema-phase60), e.g. Kumaon ke British Commissioners: uploaded once to the
+  // Lower PCS Crash Course and opened, through metadata.included_with, for every course that has Uttarakhand.
+  "uk-special-videos": { source: "lower-pcs-crash-course", sections: ["Uttarakhand Special Classes"] },
 };
 
 /** Whether a lesson of the source course belongs to a section subset. */
