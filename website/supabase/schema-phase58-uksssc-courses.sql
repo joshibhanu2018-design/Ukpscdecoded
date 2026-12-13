@@ -156,10 +156,10 @@ insert into lessons (package_id, title, description, youtube_id, bunny_video_id,
 select p.id, v.title, v.descr, null, null, null, null, v.ord, null, true, 'General Hindi', null, now(), now()
 from (values
   (10, 'UKSSSC Hindi Class 1: Grammar I: Varna, Sandhi, Samas, Upsarg, Pratyay', 'The grammar topics asked most in UKSSSC papers, with past questions. Slides + notes.'),
-  (20, 'UKSSSC Hindi Class 2: Grammar II: Tatsam-Tadbhav, Paryayvachi, Vilom, Vartani, Ling-Vachan', 'Word knowledge and correct Hindi, with past questions. Slides + notes.'),
-  (30, 'UKSSSC Hindi Class 3: Literature, Alankar and Official Writing', 'Poets and works, alankar, notification, office order, reminder, Rajbhasha rules. Slides + notes.'),
-  (40, 'UKSSSC Hindi Class 4: Garhwali-Kumaoni: Words, Relations, Seasons', 'Garhwali and Kumaoni words asked in UKSSSC papers. Slides + notes.'),
-  (50, 'UKSSSC Hindi Class 5: Garhwali-Kumaoni: Proverbs, Folk Forms, Singers and Writers', 'Proverbs, folk songs and dances, folk singers and writers asked in UKSSSC papers. Slides + notes.')
+  (20, 'UKSSSC Hindi Class 2: Shabd Bhandar: Tatsam-Tadbhav, Paryayvachi, Vilom, Ek Shabd, Vartani', 'Word origins, synonyms, antonyms, one-word substitutes and correct spelling, with past questions. Slides + notes.'),
+  (30, 'UKSSSC Hindi Class 3: Literature, Alankar, Punctuation and Official Writing', 'Poets and works, Uttarakhand writers, alankar, punctuation, sentence types, Rajbhasha and official letters. Slides + notes.'),
+  (40, 'UKSSSC Hindi Class 4: Languages of Uttarakhand and Garhwali-Kumaoni Words', 'Official languages, dialects and sub-dialects, and the Garhwali and Kumaoni words asked in UKSSSC papers. Slides + notes.'),
+  (50, 'UKSSSC Hindi Class 5: Muhavare-Lokoktiyan: Hindi, Garhwali and Kumaoni', 'Hindi idioms and proverbs asked again and again, and the Garhwali and Kumaoni sayings from UKSSSC papers. Slides + notes.')
 ) as v(ord, title, descr)
 join packages p on p.slug = 'uksssc-hindi-classes'
 where not exists (select 1 from lessons x where x.package_id = p.id and x.title = v.title);

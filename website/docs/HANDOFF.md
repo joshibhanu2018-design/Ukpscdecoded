@@ -14,6 +14,10 @@ the owner's local terminal. Keep this file current: add to "Done" and trim
   both valid till 30 June 2027. 28 placeholder tests in `uksssc-tests` (10 PYQ papers, 6 Hindi sectionals, 2 computer,
   10 full mocks) and 5 placeholder lessons in `uksssc-hindi-classes` (section "General Hindi").
 - Plan: https://claude.ai/artifact/R8bzLUieuMYfxsmqGkrLtE · PYQ analysis files: project files `uksssc/`.
+- Hindi classes 1-5 (slides + Hindi notes, built from UKSSSC Hindi PYQs; owner records them): project files
+  `uksssc/hindi-classes/` (builder `source/build.py N`, data `source/cN.py`). Upload: Admin → Lessons → Upload many PDFs,
+  pick `upload/` — folders `uksssc-hindi-0N` match "UKSSSC Hindi Class N" (`guessLesson` in upload.ts); files are
+  `slides-hi.pdf` + `notes-hi.pdf`. Doubtful printed answers listed in `answers-to-check-all.md`.
 
 ## ₹799 old-student upgrade: Lower PCS 10 FLT + CSAT tests (13 Dec 2026, branch `claude/project-thread-bmrzzl`)
 - `schema-phase57-old-student-flt-csat-upgrade.sql`: unlisted combo `lower-pcs-flt-csat-upgrade` = `lower-pcs-flt` + `lower-pcs-csat-tests`,

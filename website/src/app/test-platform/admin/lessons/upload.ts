@@ -103,6 +103,12 @@ export function guessLesson<T extends MatchableLesson>(lessons: T[], folder: str
     const byNo = best(lessons.filter((l) => new RegExp(`^tri class ${triNo}(?!\\d)`, "i").test(l.title.trim())));
     if (byNo) return byNo;
   }
+  // UKSSSC Hindi class folders "uksssc-hindi-01" .. "-05" -> lesson "UKSSSC Hindi Class 1: ..." (phase 58).
+  const ukssscNo = name.match(/^uksssc[\s_-]*hindi[\s_-]*0*(\d{1,2})(?!\d)/)?.[1];
+  if (ukssscNo) {
+    const byNo = best(lessons.filter((l) => new RegExp(`^uksssc hindi class ${ukssscNo}(?!\\d)`, "i").test(l.title.trim())));
+    if (byNo) return byNo;
+  }
   const words = name
     .split(/[^a-z0-9]+/)
     .filter((w) => w.length > 2 && !/^v\d+$/.test(w) && !/^\d+$/.test(w));
