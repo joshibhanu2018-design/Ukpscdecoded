@@ -49,6 +49,11 @@ the owner's local terminal. Keep this file current: add to "Done" and trim
   uksssc-complete). Placeholder "UK Special Class 1: Kumaon ke British Commissioners". Future UK specials: add a lesson to
   the Lower PCS Crash Course with that section. Also 2 free placeholders (UKSSSC orientation, PYQ analysis) in
   uksssc-hindi-classes, section "Start here (free)". Run SQL, then merge.
+- Phase 61 (`schema-phase61-hindi-for-all-courses.sql`): unlisted `general-hindi-classes` (SECTION_SUBSETS source
+  uksssc-hindi-classes, section "General Hindi") and `general-hindi-tests` (the 6 UKSSSC Hindi Sectionals), both
+  metadata.included_with crash-course / complete-prelims-pack / premium + basic test series / prelims-mentorship /
+  lower-pcs-crash-course / lower-pcs-test-series / lower-pcs-flt / lower-pcs-complete / three-exam-complete. Hindi
+  videos are still uploaded once, to the UKSSSC lessons. Run SQL, then merge.
 - Plan: https://claude.ai/artifact/R8bzLUieuMYfxsmqGkrLtE · PYQ analysis files: project files `uksssc/`.
 - Hindi classes 1-5 (slides + Hindi notes, built from UKSSSC Hindi PYQs; owner records them): project files
   `uksssc/hindi-classes/` (builder `source/build.py N`, data `source/cN.py`). Upload: Admin → Lessons → Upload many PDFs,
