@@ -34,8 +34,8 @@ export type Package = {
 };
 
 /** Which exam page / menu a product is sold under (packages.metadata.exam_tab, schema-phase47). */
-export type ExamTab = "lower" | "tri" | "upper" | "individual";
-export const EXAM_TABS: ExamTab[] = ["lower", "tri", "upper", "individual"];
+export type ExamTab = "lower" | "tri" | "uksssc" | "upper" | "individual";
+export const EXAM_TABS: ExamTab[] = ["lower", "tri", "uksssc", "upper", "individual"];
 
 export function examTab(pkg: Pick<Package, "metadata">): ExamTab | null {
   const t = pkg.metadata?.exam_tab;

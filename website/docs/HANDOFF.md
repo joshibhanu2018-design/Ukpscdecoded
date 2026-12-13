@@ -4,6 +4,21 @@ Written at the end of the cloud Claude Code sessions, so work can continue in
 the owner's local terminal. Keep this file current: add to "Done" and trim
 "Open" as things land.
 
+## UKSSSC Group C tab + two courses (13 Dec 2026, branch `claude/project-thread-uk5vwz`)
+- New exam tab `uksssc` (ExamTab, EXAM_PAGES, Navbar menu "UKSSSC" with "About the UKSSSC exam" + courses, footer, sitemap).
+  Page `/uksssc` (src/app/uksssc/page.tsx): PYQ findings box, products, exam details (`UKSSSC_INFO`, anchor `#about`).
+  `ExamInfo.note` overrides the UKPSC calendar line under the details box.
+- `schema-phase58-uksssc-courses.sql` (run BEFORE merging): `uksssc-test-series` ₹899 (uksssc-tests + uttarakhand-intensive
+  + lower-pcs-csat-tests + current-affairs-intensive) and `uksssc-complete` ₹1,899 (test series + uttarakhand-crash-course
+  + national-crash-course + lower-pcs-csat-classes + ca-2026-videos + lower-pcs-special-videos + uksssc-hindi-classes),
+  both valid till 30 June 2027. 28 placeholder tests in `uksssc-tests` (10 PYQ papers, 6 Hindi sectionals, 2 computer,
+  10 full mocks) and 5 placeholder lessons in `uksssc-hindi-classes` (section "General Hindi").
+- Plan: https://claude.ai/artifact/R8bzLUieuMYfxsmqGkrLtE · PYQ analysis files: project files `uksssc/`.
+- Hindi classes 1-5 (slides + Hindi notes, built from UKSSSC Hindi PYQs; owner records them): project files
+  `uksssc/hindi-classes/` (builder `source/build.py N`, data `source/cN.py`). Upload: Admin → Lessons → Upload many PDFs,
+  pick `upload/` — folders `uksssc-hindi-0N` match "UKSSSC Hindi Class N" (`guessLesson` in upload.ts); files are
+  `slides-hi.pdf` + `notes-hi.pdf`. Doubtful printed answers listed in `answers-to-check-all.md`.
+
 ## ₹799 old-student upgrade: Lower PCS 10 FLT + CSAT tests (13 Dec 2026, branch `claude/project-thread-bmrzzl`)
 - `schema-phase57-old-student-flt-csat-upgrade.sql`: unlisted combo `lower-pcs-flt-csat-upgrade` = `lower-pcs-flt` + `lower-pcs-csat-tests`,
   base ₹1,048, `returning_price` 799 for owners of ANY paid package (`returning_excludes` = []), valid till 30 June 2027.

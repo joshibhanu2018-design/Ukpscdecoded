@@ -82,7 +82,7 @@ export default function ExamDetails({ info }: { info: ExamInfo }) {
       <Items items={info.course} />
 
       <p className="mt-5 text-xs text-graphite-400">
-        Dates are tentative, as per the UKPSC calendar. Check the official advertisement on psc.uk.gov.in.
+        {info.note ?? "Dates are tentative, as per the UKPSC calendar. Check the official advertisement on psc.uk.gov.in."}
       </p>
     </section>
   );
