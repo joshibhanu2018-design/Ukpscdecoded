@@ -49,7 +49,17 @@ function StatTile({ icon, label, value, sub }: { icon: React.ReactNode; label: s
   );
 }
 
-type UpgradeOffer = { slug: string; title: string; detail: string; was: string; parts?: string[] };
+// skipIfOwns: hide the offer when the student already has any of these packages.
+// anyBuyer: offer it to every past buyer (returning price), not only upgrade_from owners.
+type UpgradeOffer = {
+  slug: string;
+  title: string;
+  detail: string;
+  was?: string;
+  badge?: string;
+  skipIfOwns?: string[];
+  anyBuyer?: boolean;
+};
 
 const UPGRADE_OFFERS: UpgradeOffer[] = [
   {
@@ -57,6 +67,15 @@ const UPGRADE_OFFERS: UpgradeOffer[] = [
     title: "Lower PCS Special Topics Pack",
     detail: "Only what Lower PCS / RO-ARO adds: 10 Full Length Tests + CSAT classes & tests + CA 2026 videos + land revenue & computer classes",
     was: "₹1,400",
+  },
+  {
+    // ₹799 upgrade for every past buyer (schema-phase57)
+    slug: "lower-pcs-flt-csat-upgrade",
+    title: "Lower PCS 10 Full Length Tests + CSAT Test Series",
+    detail: "10 FLTs on the exact Lower PCS pattern with live rank lists + 18 CSAT (aptitude) tests",
+    badge: "Old student price",
+    skipIfOwns: ["lower-pcs-flt", "lower-pcs-csat-tests"],
+    anyBuyer: true,
   },
 ]
 
@@ -104,26 +123,24 @@ export default async function MyCoursesPage({
     }))
   );
 
-  // Lower PCS upgrades for Upper PCS buyers (schema-phase48): shown only when the
-  // student gets the upgrade price (metadata.upgrade_from) and doesn't own it yet.
-  const upgradeOffers = (
+  // Special prices for past buyers (schema-phase48/49b/57): shown only when the
+  // student gets the lower price and doesn't own the package (or its parts) yet.
+  const offers = (
     await Promise.all(
       UPGRADE_OFFERS.map(async (offer) => {
         const pkg = allPackages.find((p) => p.slug === offer.slug);
         if (!pkg || ownedIds.has(pkg.id)) return null;
-        const partOwned = (offer.parts ?? []).some((slug) => {
+        const partOwned = (offer.skipIfOwns ?? []).some((slug) => {
           const part = allPackages.find((p) => p.slug === slug);
           return part ? ownedIds.has(part.id) : false;
         });
         if (partOwned) return null;
         const buyer = await getBuyerPriceInfo(user.id, pkg);
-        if (buyer.kind !== "upgrade") return null;
-        return { ...offer, price: buyer.amount };
+        if (buyer.kind !== "upgrade" && !(offer.anyBuyer && buyer.kind === "returning")) return null;
+        return { ...offer, price: buyer.amount, was: offer.was ?? formatINR(buyer.regularPrice ?? pkg.price) };
       })
     )
   ).filter((o) => o !== null);
-  // The combo only makes sense when both single offers are open too.
-  const offers = upgradeOffers.length === UPGRADE_OFFERS.length ? upgradeOffers : upgradeOffers.filter((o) => !o.parts);
 
   const explore = allPackages.filter((p) => !ownedIds.has(p.id) && isListed(p));
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://www.ukpscdecoded.in";
@@ -170,7 +187,7 @@ export default async function MyCoursesPage({
           <section className="web-only mb-8 rounded-2xl border border-saffron-400/40 bg-saffron-400/5 p-4 sm:p-5">
             <h2 className="font-bold text-white">Lower PCS / RO-ARO: special price for you</h2>
             <p className="mb-3 text-sm text-graphite-300">
-              You already have the GS videos and tests. Add only what Lower PCS needs extra.
+              Because you are already our student. Add what Lower PCS needs.
             </p>
             <div className="grid gap-3">
               {offers.map((o) => (
@@ -178,12 +195,12 @@ export default async function MyCoursesPage({
                   key={o.slug}
                   href={`/checkout/${o.slug}`}
                   className={`group flex flex-col rounded-xl border bg-graphite-900/60 p-4 hover:border-saffron-400 ${
-                    o.parts ? "border-saffron-400/60" : "border-graphite-700"
+                    o.badge ? "border-saffron-400/60" : "border-graphite-700"
                   }`}
                 >
-                  {o.parts && (
+                  {o.badge && (
                     <span className="mb-1 self-start rounded bg-saffron-400 px-1.5 py-0.5 text-[10px] font-bold uppercase text-graphite-900">
-                      Best value
+                      {o.badge}
                     </span>
                   )}
                   <h3 className="text-sm font-semibold text-white group-hover:text-saffron-400">{o.title}</h3>

@@ -7,7 +7,7 @@ import { isPackageOwned } from "@/lib/orders";
 import { getSeatsRemaining, isOnSale } from "@/lib/packages";
 import { computeOrderTotal } from "@/lib/pricing";
 import { checkCoupon, computePercentDiscount, couponAllowsPackage, reserveCoupon, type CouponLookup } from "@/lib/coupons";
-import { getBuyerPriceInfo } from "@/lib/returningPrice";
+import { getBuyerPriceInfo, isBuyersOnly } from "@/lib/returningPrice";
 import { findReferrer, isSelfReferral, reserveReferral, type ReferrerInfo } from "@/lib/referrals";
 
 
@@ -96,6 +96,13 @@ export async function POST(request: NextRequest) {
   // this one order, even past the package's own founding_ends_at.
   const priceLockOverride = couponMatch?.type === "multi_use_price_lock" ? couponMatch.price_lock_until : null;
   const priceInfo = await getBuyerPriceInfo(user.id, pkg, priceLockOverride);
+  // Old-student-only products (metadata.buyers_only, schema-phase57).
+  if (isBuyersOnly(pkg.metadata) && !priceInfo.returning) {
+    return NextResponse.json(
+      { error: "This upgrade is only for students who already bought a UKPSC Decoded course or test series." },
+      { status: 403 }
+    );
+  }
   const basePaise = Math.round(priceInfo.amount * 100);
 
   let codeDiscountPaise = 0;

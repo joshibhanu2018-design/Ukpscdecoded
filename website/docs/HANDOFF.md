@@ -4,6 +4,14 @@ Written at the end of the cloud Claude Code sessions, so work can continue in
 the owner's local terminal. Keep this file current: add to "Done" and trim
 "Open" as things land.
 
+## ₹799 old-student upgrade: Lower PCS 10 FLT + CSAT tests (13 Dec 2026, branch `claude/project-thread-bmrzzl`)
+- `schema-phase57-old-student-flt-csat-upgrade.sql`: unlisted combo `lower-pcs-flt-csat-upgrade` = `lower-pcs-flt` + `lower-pcs-csat-tests`,
+  base ₹1,048, `returning_price` 799 for owners of ANY paid package (`returning_excludes` = []), valid till 30 June 2027.
+- New `metadata.buyers_only` (lib/returningPrice.ts): checkout page and create-order refuse anyone without a paid purchase.
+  `metadata.buyer_price_label` sets the line under the price at checkout.
+- My Courses shows the offer at the top for old students who own neither the FLTs nor the CSAT tests (`UPGRADE_OFFERS` in test-platform/page.tsx).
+- Run order: phase 57 SQL, then merge. Direct link to share: /checkout/lower-pcs-flt-csat-upgrade.
+
 ## TRI Add-on special classes 1-5 (11 Dec 2026, branch `claude/project-thread-v9db2z`)
 - `schema-phase56-tri-special-classes.sql`: the 4 phase-47 placeholders in `tri-addon-videos` become "TRI Class 1-4"
   (Urbanization I, Urbanization II, Indian Agriculture, Statistics & Graphs); adds "TRI Class 5: Sports" (sort 50).
