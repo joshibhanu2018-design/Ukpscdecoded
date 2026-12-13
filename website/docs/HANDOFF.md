@@ -38,7 +38,17 @@ the owner's local terminal. Keep this file current: add to "Done" and trim
   02 350 General Hindi PYQs (ids UKSSSC-HIN-0001..0350, Hindi in both columns), 03 Hindi Sectionals 1-6 (25 each),
   04 Full Mocks 1-10 (40 UK by chapter + 30 GS + 7 reasoning + 3 maths + 20 Hindi). Each fills only empty tests.
   Run order: phase 58 → merge → 00-run-all.sql. Builder `uksssc/tests/source/build_tests.py` (data hm1-4.py, lok_extra.py).
-  PYQ Papers 1-10 still empty (to do).
+  PYQ Papers 1-10: `05-pyq-papers.sql` (909 past-paper questions retyped from the bought PDF, our own
+  explanations, ids UKSSSC-PYQ-<code>-nnn; figure/garbled/doubtful questions left out; 14 answers differ from the
+  book key, flagged in `answers-to-check-pyq.md`). Papers: Graduate 2025, Inter 2025, Excise Sipahi 2024, VPDO Dec 2023,
+  VPDO Jul 2023, Patwari 2023, VPDO 4 & 5 Dec 2021, Junior Assistant Oct 2021, Secretariat Guard 2021. Run after
+  00-run-all.sql; fills only the 10 empty PYQ tests. Builder `source/build_pyq.py` (data `source/pyq_*.py`).
+- Phase 60 (`schema-phase60-uk-special-and-uksssc-free.sql`): package `uk-special-videos` "Uttarakhand Special Classes"
+  (unlisted, SECTION_SUBSETS source lower-pcs-crash-course, section "Uttarakhand Special Classes", metadata.included_with
+  crash-course / uttarakhand-crash-course / lower-pcs-crash-course / uttarakhand-gk-pack / complete-prelims-pack /
+  uksssc-complete). Placeholder "UK Special Class 1: Kumaon ke British Commissioners". Future UK specials: add a lesson to
+  the Lower PCS Crash Course with that section. Also 2 free placeholders (UKSSSC orientation, PYQ analysis) in
+  uksssc-hindi-classes, section "Start here (free)". Run SQL, then merge.
 - Plan: https://claude.ai/artifact/R8bzLUieuMYfxsmqGkrLtE · PYQ analysis files: project files `uksssc/`.
 - Hindi classes 1-5 (slides + Hindi notes, built from UKSSSC Hindi PYQs; owner records them): project files
   `uksssc/hindi-classes/` (builder `source/build.py N`, data `source/cN.py`). Upload: Admin → Lessons → Upload many PDFs,
