@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Download } from "lucide-react";
 import { errorLabel, getCutoff, getMentees, getStudentSummary, PROJECTION_MOCKS } from "@/lib/performance";
 import { supabaseAdmin } from "@/lib/supabase";

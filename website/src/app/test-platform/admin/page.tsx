@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { CalendarClock, ClipboardList, Database, Flag, Users, FileSpreadsheet, ListChecks, Loader2, Shield, Ticket, Video } from "lucide-react";
 
 type Admin = { id: string; full_name: string | null; email: string };

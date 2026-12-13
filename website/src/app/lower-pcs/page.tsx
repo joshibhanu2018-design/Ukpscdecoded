@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ArrowRight, Award, BookOpen, CalendarDays, Check, ClipboardList, FileText, Flame, Sparkles, Trophy } from "lucide-react";
 import CourseCard from "@/components/CourseCard";
 import AppPurchaseNote from "@/components/AppPurchaseNote";

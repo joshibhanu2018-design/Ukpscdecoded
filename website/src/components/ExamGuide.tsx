@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ArrowRight, BadgeCheck, CalendarDays, ExternalLink } from "lucide-react";
 import { ORG_ID, PERSON_ID, SITE_URL, breadcrumbJsonLd, faqJsonLd, ldJson } from "@/lib/seo";
 

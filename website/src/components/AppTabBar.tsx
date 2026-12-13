@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { usePathname } from "next/navigation";
 import { useLoggedIn } from "@/lib/session-client";
 import { BookOpen, ClipboardList, Home, Rocket, UserRound } from "lucide-react";

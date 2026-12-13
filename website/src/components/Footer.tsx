@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Video, Send, Camera } from "lucide-react";
 import settings from "@content/settings.json";
 

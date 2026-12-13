@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Download, MessageCircle, Phone } from "lucide-react";
 import { getStudents } from "@/lib/students";
 

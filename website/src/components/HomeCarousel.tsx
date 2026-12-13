@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Banner } from "@/lib/banners";
 

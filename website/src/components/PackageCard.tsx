@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { CalendarDays, Check, Loader2, Sparkles, Tag, Users } from "lucide-react";
 import { formatINR } from "@/lib/format";
 import type { Package, Savings } from "@/lib/packages";

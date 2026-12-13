@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ArrowLeft, Download } from "lucide-react";
 import { OPTION_KEYS } from "@/lib/tests";
 import {

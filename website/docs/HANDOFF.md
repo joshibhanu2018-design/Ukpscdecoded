@@ -4,6 +4,25 @@ Written at the end of the cloud Claude Code sessions, so work can continue in
 the owner's local terminal. Keep this file current: add to "Done" and trim
 "Open" as things land.
 
+## Vercel request cut + security audit (13 Dec 2026, branch `claude/project-thread-2a1wt9`)
+- Cause of 1.3M CDN requests/month: NOT an attack. ~96% of requests had no bot name; only ~4% were
+  named bots (Meta crawlers ~46k). Every page view prefetched ~45 menu/footer links (public pages
+  became static in PR #118, and next/link prefetches static pages fully). `/terms`, `/privacy`,
+  `/delete-account` each got ~13-15k requests in 3 weeks.
+- Fix: `src/components/Link.tsx` wraps next/link with `prefetch={false}` by default; all 65 files now
+  import `@/components/Link`. Use `prefetch` on a single link only if needed.
+- `next.config.ts` headers(): icons, logos, manifest cached (1 day browser, 7 days edge). sw.js untouched.
+- Book orders: `/api/log-book-order` writes PAYMENT_RECEIVED only after Razorpay confirms a captured
+  ₹499 book payment; otherwise UNVERIFIED_PAYMENT_CLAIM. Browser backup path writes
+  PAYMENT_RECEIVED_CHECK_RAZORPAY. Ship books only for PAYMENT_RECEIVED rows.
+- Removed unused public endpoints: `/api/verify-book-payment`, `/api/submit-order`, `/api/course-inquiry`.
+- `supabase/schema-phase59-lock-public-views.sql` (run any time): the views `active_enrollments`
+  (buyers' names/emails), `telegram_unused_questions` (questions + answers) and
+  `test_performance_summary` were readable with the public anon key. Server use is unchanged.
+- Checked OK: course payment price comes from DB, Razorpay signature + webhook HMAC, order idempotency,
+  OTP rate limits and 5-attempt limit, admin routes use requireAdmin, attempts check ownership,
+  e-book links signed, storage buckets private, no secrets in the repo.
+
 ## UKSSSC Group C tab + two courses (13 Dec 2026, branch `claude/project-thread-uk5vwz`)
 - New exam tab `uksssc` (ExamTab, EXAM_PAGES, Navbar menu "UKSSSC" with "About the UKSSSC exam" + courses, footer, sitemap).
   Page `/uksssc` (src/app/uksssc/page.tsx): PYQ findings box, products, exam details (`UKSSSC_INFO`, anchor `#about`).

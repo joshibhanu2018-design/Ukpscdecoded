@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { CalendarDays, CheckCircle2, Lock, PlayCircle, Radio } from "lucide-react";
 import plan from "@content/crashCoursePlan.json";
 import {

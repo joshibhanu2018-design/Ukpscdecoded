@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { ArrowRight, CalendarDays, CheckCircle2, Flame, Gift, Target, Trophy, Video, Zap } from "lucide-react";

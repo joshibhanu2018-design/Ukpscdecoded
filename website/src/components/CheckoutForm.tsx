@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Loader2, Tag } from "lucide-react";
 import { formatINR } from "@/lib/format";
 import { loadRazorpayScript } from "@/lib/razorpay-client";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ArrowRight, Clock, FileText } from "lucide-react";
 import { FREE_SAMPLE_TEST_ID, getTest } from "@/lib/tests";
 

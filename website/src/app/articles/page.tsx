@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { getAllArticles, getCategories } from "@/lib/articles";
 import { FileText, Calendar, ArrowRight } from "lucide-react";
 

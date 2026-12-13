@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { unstable_cache } from "next/cache";
 import { ArrowRight, Trophy } from "lucide-react";
 import { getLiveTests, getRankList, isResultHidden } from "@/lib/liveMock";

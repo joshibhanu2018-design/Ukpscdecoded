@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { UK_DISTRICTS } from "@/lib/districts";
 import T from "@/components/T";
 

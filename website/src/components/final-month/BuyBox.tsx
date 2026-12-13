@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import T from "@/components/T";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { formatINR } from "@/lib/format";

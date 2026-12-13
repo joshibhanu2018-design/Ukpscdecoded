@@ -13,7 +13,7 @@ import {
 } from "@/lib/packages";
 import { formatFoundingLabel } from "@/lib/pricing";
 import { buyerPriceLabel, getBuyerPriceInfo, isBuyersOnly } from "@/lib/returningPrice";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { getUserFromSession, SESSION_COOKIE_NAME } from "@/lib/auth-utils";
 import CheckoutForm from "@/components/CheckoutForm";
 import { getActiveOffer } from "@/lib/coupons";
