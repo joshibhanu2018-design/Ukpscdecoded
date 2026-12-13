@@ -57,6 +57,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       { path: "/uttarakhand-gk-quiz", priority: 0.85 },
       { path: "/bhanu-joshi", priority: 0.6 },
       { path: "/tri", priority: 0.85 },
+      { path: "/uksssc", priority: 0.85 },
       { path: "/upper-pcs", priority: 0.8 },
       { path: "/solo-packs", priority: 0.7 },
     ].map(({ path, priority }) => ({

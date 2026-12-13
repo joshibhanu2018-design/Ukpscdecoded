@@ -196,6 +196,7 @@ function getNavMenus(pkgs: Package[]): NavMenus {
   return {
     lower: examProducts(pkgs, "lower").map(item),
     tri: examProducts(pkgs, "tri").map(item),
+    uksssc: examProducts(pkgs, "uksssc").map(item),
     upper: examProducts(pkgs, "upper").map(item),
     individual: examProducts(pkgs, "individual").map(item),
   };

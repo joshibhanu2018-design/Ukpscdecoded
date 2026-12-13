@@ -27,6 +27,8 @@ export type ExamInfo = {
   syllabus: InfoItem[];
   /** What our courses cover for this exam (owner-confirmed). */
   course: InfoItem[];
+  /** Line under the box; default: the UKPSC calendar note. */
+  note?: string;
 };
 
 /**
@@ -201,4 +203,85 @@ export const RO_ARO_INFO: ExamInfo = {
       text: "The same GS lessons and tests prepare you for Paper I (General Studies), and 3 essay classes cover Paper III (Essay Writing).",
     },
   ],
+};
+
+/**
+ * UKSSSC Group C (13 Dec 2026). Facts from advertisements 80/2026, 84/2026 and
+ * 87/2026 as reported by exam portals on 11 Dec 2026 (the official PDFs are
+ * scans), plus our own count of the 2025 papers. Not confirmed, so left out:
+ * marks for computer/CA inside GS, the uniformed paper's section split.
+ */
+export const UKSSSC_INFO: ExamInfo = {
+  id: "about",
+  title: "UKSSSC Group C Exams 2026–27",
+  highlights: [
+    { label: "Conducting Body", text: "Uttarakhand Subordinate Service Selection Commission (UKSSSC)" },
+    {
+      label: "Graduate level (Advt 87/2026)",
+      text: "293 posts: Gram Panchayat Vikas Adhikari 91, Supervisor 76, Patwari 60, Lekhpal 2 and more. Apply 11 Dec 2026 to 10 Jan 2027; written exam 23 May 2027 (tentative).",
+    },
+    {
+      label: "Uniformed posts (Advt 84/2026)",
+      text: "1,694 posts: Constable (Civil Police, PAC/IRB), Fireman, Forest Guard 171, Special Tiger Guard 75, Jail Guard and more. Apply 8 to 30 Dec 2026; written exam 4 April 2027 (tentative). Merit = written 75% + PET 25%.",
+    },
+    {
+      label: "Inter level (Advt 80/2026)",
+      text: "553 posts such as Junior Assistant and Computer Operator: 12th pass + Hindi typing (4,000 key depressions per hour).",
+    },
+    { label: "Always check", text: "Dates and conditions in the official UKSSSC notice before applying." },
+  ],
+  eligibility: [
+    { label: "Graduate level age", text: "21 to 42 years (Patwari 21 to 28, Lekhpal 21 to 35), counted on 1 July 2026." },
+    { label: "Uniformed age", text: "Mostly 18 to 25 years (Forest Guard and Tiger Guard 18 to 28, Jail Guard 21 to 35); PST + PET." },
+    {
+      label: "Age relaxation (Uttarakhand candidates)",
+      text: "SC, ST, OBC and dependants of freedom fighters +5 years; Divyang +10 years.",
+    },
+    {
+      label: "Skilled sportspersons",
+      text: "4% horizontal reservation under Uttarakhand Act No. 9 of 2024 (amended 2025).",
+    },
+  ],
+  patternTitle: "Written Exam Pattern (Graduate & Inter level)",
+  patternIntro: "One objective OMR paper. 1/4 mark is deducted for each wrong answer.",
+  stages: [
+    {
+      title: "",
+      table: {
+        head: ["Part", "Questions / Marks", "In the 2025 papers"],
+        rows: [
+          ["Uttarakhand General Knowledge", "40", "40"],
+          ["General Knowledge & General Studies", "40", "30 GS (about 4 computer) + 10 reasoning"],
+          ["General Hindi", "20", "20 (about 7-8 on Garhwali-Kumaoni)"],
+          ["Total", "100 (2 hours)", ""],
+        ],
+      },
+      after: [{ label: "Qualifying marks", text: "45% (UR, EWS, OBC), 35% (SC, ST)." }],
+    },
+  ],
+  syllabus: [
+    {
+      label: "Uttarakhand",
+      text: "Rivers and prayags, temples and Char Dham, dynasties (Kuninda to Gorkha), British rule and movements, tribes, fairs and dances, polity, census, economy, land revenue.",
+    },
+    {
+      label: "General Studies",
+      text: "Indian history, polity, geography, economy, science and environment, current affairs, basic computer, and about 10 reasoning and basic maths questions.",
+    },
+    {
+      label: "General Hindi",
+      text: "Grammar, Garhwali-Kumaoni words and proverbs, official letters and Rajbhasha, Hindi literature.",
+    },
+  ],
+  course: [
+    {
+      label: "Built on the papers",
+      text: "We studied 78 UKSSSC/UBTER papers from 2014 to 2025 (about 1,260 Uttarakhand questions) to plan the course and tests.",
+    },
+    {
+      label: "In the course",
+      text: "Uttarakhand and GS video lessons with Hindi + English notes, CSAT classes for reasoning, computer and land revenue classes, new General Hindi classes, and the UKSSSC test series (PYQ papers, Hindi sectionals, full mocks).",
+    },
+  ],
+  note: "Exam dates are tentative, as given in the UKSSSC advertisements. Check the official notice on sssc.uk.gov.in before applying.",
 };

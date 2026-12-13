@@ -20,6 +20,12 @@ export const EXAM_PAGES: Record<ExamTab, { href: string; label: string; hi: stri
     hi: "TRI",
     sub: "Tax & Revenue Inspector (25 Apr 2027, tentative): the extra GS topics on top of the Lower PCS course",
   },
+  uksssc: {
+    href: "/uksssc",
+    label: "UKSSSC",
+    hi: "UKSSSC",
+    sub: "UKSSSC Group C (Graduate, Inter, Uniformed): Uttarakhand + GS + reasoning + General Hindi, built on the 2014-2025 papers",
+  },
   upper: {
     href: "/upper-pcs",
     label: "Upper PCS",

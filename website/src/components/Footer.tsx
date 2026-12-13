@@ -11,6 +11,7 @@ const columns = [
       { href: "/ukpsc-lower-pcs-2026", label: "UKPSC Lower PCS 2026" },
       { href: "/ukpsc-ro-aro", label: "UKPSC RO/ARO" },
       { href: "/ukpsc-tri", label: "UKPSC TRI" },
+      { href: "/uksssc", label: "UKSSSC Group C" },
       { href: "/ukpsc-previous-year-papers", label: "Previous Year Papers" },
       { href: "/uttarakhand-gk-quiz", label: "Free Uttarakhand GK Quiz" },
       { href: "/bhanu-joshi", label: "Bhanu Joshi, UKPSC Rank 9" },

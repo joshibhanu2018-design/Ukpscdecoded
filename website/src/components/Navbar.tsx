@@ -9,11 +9,11 @@ import SiteLangToggle from "@/components/SiteLangToggle";
 import { resetClientSession, useLoggedIn } from "@/lib/session-client";
 
 export type MenuItem = { href: string; label: string; hi?: string };
-export type NavMenus = { lower: MenuItem[]; tri: MenuItem[]; upper: MenuItem[]; individual: MenuItem[] };
+export type NavMenus = { lower: MenuItem[]; tri: MenuItem[]; uksssc: MenuItem[]; upper: MenuItem[]; individual: MenuItem[] };
 
 type NavLink = { href: string; label: string; hi: string; highlight?: boolean; children?: MenuItem[] };
 
-/** Top menu: one entry per exam (Lower PCS & RO/ARO, TRI, Upper PCS) + Solo Packs, each opening its products. */
+/** Top menu: one entry per exam (Lower PCS & RO/ARO, TRI, UKSSSC, Upper PCS) + Solo Packs, each opening its products. */
 function buildLinks(menus: NavMenus): NavLink[] {
   const exam = (href: string, label: string, hi: string, all: string, allHi: string, items: MenuItem[]): NavLink =>
     items.length ? { href, label, hi, children: [{ href, label: all, hi: allHi }, ...items] } : { href, label, hi };
@@ -21,6 +21,17 @@ function buildLinks(menus: NavMenus): NavLink[] {
     { href: "/", label: "Home", hi: "होम" },
     exam("/lower-pcs", "Lower PCS & RO/ARO", "लोअर PCS और RO/ARO", "All Lower PCS & RO/ARO courses", "सभी लोअर PCS और RO/ARO कोर्स", menus.lower),
     exam("/tri", "TRI", "TRI", "All TRI courses", "सभी TRI कोर्स", menus.tri),
+    // UKSSSC: always a menu, with the exam guide first (the products follow once listed).
+    {
+      href: "/uksssc",
+      label: "UKSSSC",
+      hi: "UKSSSC",
+      children: [
+        { href: "/uksssc#about", label: "About the UKSSSC exam", hi: "UKSSSC परीक्षा के बारे में" },
+        { href: "/uksssc", label: "All UKSSSC courses", hi: "सभी UKSSSC कोर्स" },
+        ...menus.uksssc,
+      ],
+    },
     exam("/upper-pcs", "Upper PCS", "अपर PCS", "All Upper PCS courses", "सभी अपर PCS कोर्स", menus.upper),
     exam("/solo-packs", "Solo Packs", "सोलो पैक", "All solo packs", "सभी सोलो पैक", menus.individual),
     {
