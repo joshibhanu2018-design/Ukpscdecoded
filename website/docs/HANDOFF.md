@@ -57,6 +57,9 @@ the owner's local terminal. Keep this file current: add to "Done" and trim
 - Phase 62 (`schema-phase62-general-hindi-pack.sql`, already run by Claude 14 Dec): Hindi no longer free with every
   course. general-hindi-classes -> lower-pcs-complete, three-exam-complete; general-hindi-tests -> also
   lower-pcs-test-series. New listed combo `general-hindi-pack` "General Hindi Pack" Rs 399 (individual tab) = both.
+- Admin → Lessons (14 Dec): the "Add N notes-only lessons" button now shows only for the Crash Course (it had added 50
+  empty "Video N" rows to General Hindi Classes), and courses that only show another course's lessons
+  (SECTION_SUBSETS, e.g. General Hindi Classes, Uttarakhand Special Classes) say where to upload and hide folder upload.
 - Plan: https://claude.ai/artifact/R8bzLUieuMYfxsmqGkrLtE · PYQ analysis files: project files `uksssc/`.
 - Hindi classes 1-5 (slides + Hindi notes, built from UKSSSC Hindi PYQs; owner records them): project files
   `uksssc/hindi-classes/` (builder `source/build.py N`, data `source/cN.py`). Upload: Admin → Lessons → Upload many PDFs,

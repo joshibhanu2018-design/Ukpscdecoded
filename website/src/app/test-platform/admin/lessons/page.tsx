@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, CheckCircle2, FileUp, Loader2 } from "lucide-react";
-import { SUBSET_COURSES } from "@/lib/course-subsets";
+import { SECTION_SUBSETS, SUBSET_COURSES } from "@/lib/course-subsets";
 import { lessonVideoNumber as videoNumber, sortLessonsByVideoNumber } from "@/lib/lesson-order";
 import crashPlan from "@content/crashCoursePlan.json";
 import FolderUpload from "./FolderUpload";
@@ -86,6 +86,10 @@ export default function AdminLessonsPage() {
   // Same order students see: "Video N" lessons always by number.
   const courseLessons = sortLessonsByVideoNumber(lessons.filter((l) => l.package_id === packageId));
   const pkg = packages.find((p) => p.id === packageId);
+  // Courses that only show lessons of another course: nothing is added or uploaded here.
+  const sectionSubset = pkg?.slug ? SECTION_SUBSETS[pkg.slug] : undefined;
+  const sectionSource = sectionSubset ? packages.find((p) => p.slug === sectionSubset.source) : undefined;
+  const sharesLessons = !!pkg?.slug && (!!SUBSET_COURSES[pkg.slug] || !!sectionSubset);
 
   // Crash course plan videos (1-50) that have no lesson yet, matched by "Video N" in the title.
   const haveNumbers = new Set(courseLessons.map((l) => videoNumber(l.title)).filter((n): n is number => n !== null));
@@ -260,6 +264,14 @@ export default function AdminLessonsPage() {
               </select>
             )}
 
+            {sectionSubset && (
+              <p className="mb-4 rounded-xl border border-saffron-400/40 bg-saffron-400/10 p-4 text-sm text-saffron-200">
+                {pkg?.package_name} shows lessons of {sectionSource?.package_name ?? sectionSubset.source}
+                {sectionSubset.sections.length ? ` (section: ${sectionSubset.sections.join(", ")})` : ""}. Don&apos;t add
+                lessons or upload PDFs here: pick {sectionSource?.package_name ?? sectionSubset.source} above and do it
+                there, and they appear here too.
+              </p>
+            )}
             {pkg?.slug && SUBSET_COURSES[pkg.slug] && (
               <p className="mb-4 rounded-xl border border-saffron-400/40 bg-saffron-400/10 p-4 text-sm text-saffron-200">
                 {pkg.package_name} shares the lessons of the main course automatically (only its own videos). Don&apos;t add
@@ -313,7 +325,7 @@ export default function AdminLessonsPage() {
               </div>
             </form>
 
-            {pkg?.slug && !SUBSET_COURSES[pkg.slug] && missingPlanVideos.length > 0 && (
+            {pkg?.slug === "crash-course" && missingPlanVideos.length > 0 && (
               <div className="mt-6 rounded-2xl border border-saffron-400/40 bg-saffron-400/5 p-4 text-sm text-graphite-200">
                 <p>
                   {missingPlanVideos.length} plan videos have no lesson yet. Add them as notes-only lessons (&quot;Video N:
@@ -331,7 +343,7 @@ export default function AdminLessonsPage() {
               </div>
             )}
 
-            {pkg?.slug && !SUBSET_COURSES[pkg.slug] && courseLessons.length > 0 && (
+            {pkg?.slug && !sharesLessons && courseLessons.length > 0 && (
               <FolderUpload lessons={courseLessons} onDone={() => void load()} />
             )}
 
