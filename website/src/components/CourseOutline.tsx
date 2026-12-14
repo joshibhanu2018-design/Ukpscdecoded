@@ -71,7 +71,7 @@ export default async function CourseOutline({
                           <FileText className="h-3.5 w-3.5" /> <span className="hidden sm:inline">{l.slides_en_path || l.slides_hi_path ? "Notes + slides" : "Notes"}</span>
                         </span>
                       )}
-                      {soon && <span className="rounded-full bg-saffron-400/10 px-2 py-0.5 font-semibold text-saffron-300">Coming soon</span>}
+                      {soon && <span className="rounded-full bg-saffron-400/10 px-2 py-0.5 font-semibold text-saffron-300">{notes && !hasVideo(l) ? "Notes available · video soon" : "Coming soon"}</span>}
                     </span>
                   </li>
                 );
