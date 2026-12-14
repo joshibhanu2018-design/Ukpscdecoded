@@ -38,7 +38,10 @@ export function demoVideos(pkg: Package): DemoVideo[] {
 /** Test-series tabs, in display order. `tests.subject` (and a "Sectional" test name) decides the tab. */
 export const TEST_TABS = [
   { key: "full", label: "Full Length" },
+  { key: "pyq", label: "PYQ Papers" },
   { key: "sectional", label: "Sectional" },
+  { key: "gs", label: "GS Tests" },
+  { key: "hindi", label: "Hindi Tests" },
   { key: "uttarakhand", label: "Uttarakhand" },
   { key: "ca", label: "Current Affairs" },
   { key: "csat", label: "CSAT" },
@@ -56,6 +59,10 @@ const SECTIONAL_SUBJECTS = new Set(["polity", "history", "geography", "science &
 export function testTabOf(subject: string | null | undefined, testName?: string | null): TestTabKey {
   const s = (subject ?? "").trim().toLowerCase();
   if (s === "csat") return "csat";
+  // UKSSSC (schema-phase58): past papers, GS tests and Hindi tests get tabs of their own.
+  if (s === "pyq") return "pyq";
+  if (s === "gs") return "gs";
+  if (s === "general hindi") return "hindi";
   if (/\bsectional\b/i.test(testName ?? "")) return "sectional";
   if (s === "full mock" || s === "full length") return "full";
   if (s.startsWith("uttarakhand")) return "uttarakhand";

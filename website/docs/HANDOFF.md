@@ -60,6 +60,11 @@ the owner's local terminal. Keep this file current: add to "Done" and trim
 - Admin → Lessons (14 Dec): the "Add N notes-only lessons" button now shows only for the Crash Course (it had added 50
   empty "Video N" rows to General Hindi Classes), and courses that only show another course's lessons
   (SECTION_SUBSETS, e.g. General Hindi Classes, Uttarakhand Special Classes) say where to upload and hide folder upload.
+- /uksssc redesign (14 Dec): bilingual (T + language switch on the page), sticky in-page menu (Courses, 68 Tests, Free
+  videos, Exam pattern, FAQ), own buy cards for Complete / Test Series + Hindi Pack line. Test tabs: PYQ Papers, GS Tests,
+  Hindi Tests (subjects PYQ / GS / General Hindi). UKSSSC course pages show only their own demo videos and lesson
+  outlines (no Upper PCS calendar or orientation). Home: UKSSSC quick link + uksssc-complete pinned. Phase 63 (run):
+  "UKSSSC Hindi Sectional N" renamed "UKSSSC Hindi Test N".
 - Plan: https://claude.ai/artifact/R8bzLUieuMYfxsmqGkrLtE · PYQ analysis files: project files `uksssc/`.
 - Hindi classes 1-5 (slides + Hindi notes, built from UKSSSC Hindi PYQs; owner records them): project files
   `uksssc/hindi-classes/` (builder `source/build.py N`, data `source/cN.py`). Upload: Admin → Lessons → Upload many PDFs,

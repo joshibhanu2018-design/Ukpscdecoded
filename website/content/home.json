@@ -44,6 +44,16 @@
       "menu": "tri"
     },
     {
+      "title": "UKSSSC",
+      "label": "Group C: Patwari, VPDO, Inter, Uniformed: course + 68 tests",
+      "labelHi": "समूह ग: पटवारी, VPDO, इंटर, वर्दीधारी: कोर्स + 68 टेस्ट",
+      "icon": "users",
+      "href": "/uksssc",
+      "featured": true,
+      "buy": "uksssc-complete",
+      "menu": "uksssc"
+    },
+    {
       "title": "Upper PCS",
       "label": "Test series, revision and full mocks",
       "labelHi": "टेस्ट सीरीज़, रिवीजन और फुल मॉक",
