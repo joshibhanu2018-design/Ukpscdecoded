@@ -54,6 +54,9 @@ the owner's local terminal. Keep this file current: add to "Done" and trim
   metadata.included_with crash-course / complete-prelims-pack / premium + basic test series / prelims-mentorship /
   lower-pcs-crash-course / lower-pcs-test-series / lower-pcs-flt / lower-pcs-complete / three-exam-complete. Hindi
   videos are still uploaded once, to the UKSSSC lessons. Run SQL, then merge.
+- Phase 62 (`schema-phase62-general-hindi-pack.sql`, already run by Claude 14 Dec): Hindi no longer free with every
+  course. general-hindi-classes -> lower-pcs-complete, three-exam-complete; general-hindi-tests -> also
+  lower-pcs-test-series. New listed combo `general-hindi-pack` "General Hindi Pack" Rs 399 (individual tab) = both.
 - Plan: https://claude.ai/artifact/R8bzLUieuMYfxsmqGkrLtE · PYQ analysis files: project files `uksssc/`.
 - Hindi classes 1-5 (slides + Hindi notes, built from UKSSSC Hindi PYQs; owner records them): project files
   `uksssc/hindi-classes/` (builder `source/build.py N`, data `source/cN.py`). Upload: Admin → Lessons → Upload many PDFs,
