@@ -38,8 +38,8 @@ export default async function Home() {
     return href ? [{ ...b, href }] : [];
   });
 
-  // Lower PCS + RO/ARO first (the main exam now), then the rest still on sale.
-  const PINNED = ["lower-pcs-complete", "lower-pcs-crash-course", "lower-pcs-test-series", "three-exam-complete"];
+  // Lower PCS + RO/ARO first (the main exam now), UKSSSC next, then the rest still on sale.
+  const PINNED = ["lower-pcs-complete", "lower-pcs-crash-course", "lower-pcs-test-series", "uksssc-complete", "three-exam-complete"];
   const listed = allPackages.filter((p) => isListed(p));
   const featuredCourses = [
     ...PINNED.flatMap((slug) => listed.filter((p) => p.slug === slug)),
@@ -81,7 +81,7 @@ export default async function Home() {
 
       {/* Quick links — one per paid product, right under the carousel */}
       <nav aria-label="Products" className="border-b border-graphite-800 bg-graphite-950 px-4 py-6 sm:py-8">
-        <div className="container-custom mx-auto grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="container-custom mx-auto grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
           {quickLinks.map((link) => {
             const Icon = getIcon(link.icon);
             const featured = "featured" in link && link.featured;

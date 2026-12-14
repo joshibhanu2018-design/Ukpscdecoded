@@ -60,15 +60,18 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
   const testLists = await Promise.all([pkg, ...includedPackages].map((p) => getPackageTestList(p.id)));
   const seenTests = new Set<string>();
   const testList: TestListItem[] = testLists.flat().filter((t) => !seenTests.has(t.id) && Boolean(seenTests.add(t.id)));
+  // UKSSSC courses reuse the Uttarakhand / national crash course videos: their demo videos
+  // and release calendar belong to Upper PCS, so a UKSSSC page shows only its own (schema-phase58).
+  const ukssscPage = examTab(pkg) === "uksssc";
   const seenVideos = new Set<string>();
-  const videos = [pkg, ...includedPackages]
+  const videos = (ukssscPage ? [pkg] : [pkg, ...includedPackages])
     .flatMap(demoVideos)
     .filter((v) => !seenVideos.has(v.youtubeId) && Boolean(seenVideos.add(v.youtubeId)));
   // Video courses on this page: the Crash Course family shows its release calendar,
   // the newer sectioned courses (Lower PCS, TRI, CSAT, CA) their lesson outline.
   const videoCourses = [pkg, ...includedPackages].filter((p) => p.package_type === "video_course" && p.slug);
-  const planCourse = videoCourses.find((p) => followsCrashCoursePlan(p.slug));
-  const outlineCourses = videoCourses.filter((p) => !followsCrashCoursePlan(p.slug));
+  const planCourse = ukssscPage ? undefined : videoCourses.find((p) => followsCrashCoursePlan(p.slug));
+  const outlineCourses = ukssscPage ? videoCourses : videoCourses.filter((p) => !followsCrashCoursePlan(p.slug));
   // A bundle that already includes the full Lower PCS Crash Course doesn't repeat its CSAT / CA part.
   const outlineShown = outlineCourses.filter(
     (p) => !(outlineCourses.some((o) => o.slug === "lower-pcs-crash-course") && (p.slug === "lower-pcs-csat-classes" || p.slug === "ca-2026-videos")),
