@@ -4,6 +4,16 @@ Written at the end of the cloud Claude Code sessions, so work can continue in
 the owner's local terminal. Keep this file current: add to "Done" and trim
 "Open" as things land.
 
+## Lesson thumbnails + "Notes ready" card (14 Dec 2026, branch `claude/project-thread-luhizx`)
+- 78 branded 1280x720 thumbnails (Crash Course 1-50, CSAT 1-12, TRI 1-5, UKSSSC Hindi 1-5 +
+  orientation + PYQ, Lower PCS orientation / Land Revenue / Computer, UK Special 1) are on the
+  laptop in `test series questions\crash-course\bunny-thumbnails\` (with HOW-TO-UPLOAD.txt).
+  Bhanu uploads each in Bunny (video -> thumbnail -> upload). The site already reads the custom
+  Bunny thumbnail (BUNNY_STREAM_CDN_HOST + BUNNY_STREAM_API_KEY are set; 10-minute cache).
+- Lesson list: lessons with notes but no video now show a "Notes ready" tile (`NotesThumb`) in the
+  thumbnail slot; thumbnails are bigger (w-24 / sm:w-36). Course outline badge says
+  "Notes available · video soon" for those lessons.
+
 ## Vercel request cut + security audit (13 Dec 2026, branch `claude/project-thread-2a1wt9`)
 - Cause of 1.3M CDN requests/month: NOT an attack. ~96% of requests had no bot name; only ~4% were
   named bots (Meta crawlers ~46k). Every page view prefetched ~45 menu/footer links (public pages

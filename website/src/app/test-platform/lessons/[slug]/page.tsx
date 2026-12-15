@@ -8,6 +8,7 @@ import { formatDateLabel } from "@/lib/packages";
 import CrashCoursePlan from "@/components/CrashCoursePlan";
 import ProtectedPlayer from "@/components/ProtectedPlayer";
 import VideoThumb from "@/components/VideoThumb";
+import NotesThumb from "@/components/NotesThumb";
 import {
   bunnyEmbedUrl,
   getCourseLessons,
@@ -175,9 +176,11 @@ export default async function LessonsPage({
               const body = (
                 <>
                   <span className="w-6 flex-shrink-0 text-xs text-graphite-300">{num}</span>
-                  {hasVideo(l) && (
-                    <VideoThumb src={thumbs.get(l.id) ?? null} label={`Video ${num}`} className="w-20 sm:w-24" />
-                  )}
+                  {hasVideo(l) ? (
+                    <VideoThumb src={thumbs.get(l.id) ?? null} label={`Video ${num}`} className="w-24 sm:w-36" />
+                  ) : lessonHasFiles(l) ? (
+                    <NotesThumb label={`Video ${num}`} className="w-24 sm:w-36" />
+                  ) : null}
                   <span className="min-w-0 flex-1">
                     <span className={`block truncate text-sm ${isCurrent ? "font-semibold text-saffron-300" : "text-white"}`}>
                       {l.title}
@@ -190,7 +193,7 @@ export default async function LessonsPage({
                       <span className="text-xs text-success-300">Free sample</span>
                     ) : !hasVideo(l) ? (
                       <span className="text-xs text-saffron-300">
-                        {lessonHasFiles(l) ? "Notes ready · video coming soon" : "Coming soon"}
+                        {lessonHasFiles(l) ? "Notes available · video coming soon" : "Coming soon"}
                       </span>
                     ) : null}
                   </span>
