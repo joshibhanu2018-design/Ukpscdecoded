@@ -51,8 +51,8 @@ export default function AnswerKeyPage() {
         {published && (
           <p className="text-center text-sm text-graphite-300">
             <T
-              en="Series B only. 27 of our answers are provisional. See every question, our answer and the reason in the "
-              hi="केवल सीरीज़ B। हमारे 27 उत्तर अनंतिम हैं। हर प्रश्न, उत्तर और कारण देखें: "
+              en="Series B only. 29 of our answers are provisional. See every question, our answer and the reason in the "
+              hi="केवल सीरीज़ B। हमारे 29 उत्तर अनंतिम हैं। हर प्रश्न, उत्तर और कारण देखें: "
             />
             <Link href="/ukpsc-upper-pcs-2026-question-paper" className="text-saffron-300 underline">
               <T en="full question paper with answer key" hi="पूरा प्रश्न पत्र, उत्तर कुंजी सहित" />
