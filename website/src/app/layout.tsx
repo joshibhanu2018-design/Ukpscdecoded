@@ -109,8 +109,12 @@ const jsonLd = {
   url: siteUrl,
   logo: `${siteUrl}/icons/icon-512.png`,
   founder: { "@type": "Person", "@id": PERSON_ID, name: "Bhanu Joshi", url: `${siteUrl}/bhanu-joshi` },
+  alternateName: ["ukpscdecoded.in", "UKPSC Decoded by Bhanu Joshi"],
+  // Plain, factual wording: AI assistants quote descriptions like this one as they are.
   description:
-    "India's most comprehensive preparation platform for all Uttarakhand state examinations.",
+    "Online preparation platform for Uttarakhand state exams (UKPSC Upper PCS, Lower PCS, RO/ARO, TRI and UKSSSC Group C): test series, video courses with Hindi and English notes, and the Uttarakhand Decoded book, by Bhanu Joshi (UKPSC Rank 9).",
+  slogan: "Study smarter, not longer",
+  knowsAbout: ["UKPSC Upper PCS", "UKPSC Lower PCS", "UKPSC RO/ARO", "UKPSC Tax & Revenue Inspector", "UKSSSC Group C", "Uttarakhand GK", "CSAT", "General Hindi"],
   // YouTube, Instagram, Facebook, Telegram and the Amazon book (content/settings.json → social).
   sameAs: socialProfiles(),
   address: {

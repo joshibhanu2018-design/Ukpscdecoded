@@ -9,6 +9,43 @@ the owner's local terminal. Keep this file current: add to "Done" and trim
 - The paper is NOT in the repo (public repo, no question data). It lives in Supabase `app_settings` under key `paper:upper-pcs-2026` (read by `src/lib/pastPaper.ts`). The page shows 404 until that row exists. SQL to add/replace it: project files `paper-analysis-2026/website/load-upper-pcs-2026-paper.sql` (Supabase SQL Editor → paste → Run).
 - `content/answerKey.json`: Upper PCS score calculator now published with our Series B key. 7 answers (Q36, 38, 99, 106, 107, 110, 146) follow a second published key, as Bhanu chose 18 Dec.
 - When UKPSC publishes its official key: update set B in answerKey.json and the `a`/`w` fields in the app_settings JSON, set `keyStatus` to "official ...".
+## Home page reordered for buyers (18 Dec 2026, branch `claude/project-thread-gc1n55`)
+- New order: H1 + "Choose your exam" tiles (Lower PCS & RO/ARO, TRI, UKSSSC, Upper PCS 2027,
+  Solo Packs, books) → Lower PCS + RO/ARO banner → 3-fact trust strip (Rank 9, Hindi + English,
+  Razorpay) → "Main courses, one per exam" (4 cards: lower-pcs-complete, uksssc-complete,
+  three-exam-complete, complete-prelims-pack) → toppers → "Try it free" (free mock + Daily 5
+  side by side) → banner carousel → book → reviews → articles → final CTA.
+- Removed: the second hero (heading moved to the top; book buttons duplicated the tiles) and
+  the six generic "Why choose us" boxes (`features` in content/home.json is now unused).
+- Phones: book tiles and tile icons hidden in the chooser (the book section below sells it).
+- Heights: desktop 1366 px ~9,000 → ~6,800 px; phone ~10,150 → ~8,900 px.
+- The carousel slides in Admin → Banners still advertise Upper PCS 2026 products; new
+  Lower PCS / UKSSSC / TRI banner images would make it useful again.
+
+## Mobile design for buyers (18 Dec 2026, branch `claude/project-thread-gc1n55`)
+- Login page reached from a Buy Now button (`/student/login?next=/checkout/<slug>`) now shows
+  "You are buying: <course> <price>" with steps "1. Log in → 2. Pay & start" and a link back
+  to the course. On phones the login box sits near the top instead of mid-screen.
+- Home page on phones: about 17,700 px → 10,200 px tall. Phones show the first 4 "Our Courses"
+  cards (rest via View All Courses), hide the two big book buttons in the second hero (the
+  book tiles above already have Buy), hide the book table of contents and the gradient cover,
+  show "Why choose us" as a compact 2-column grid without descriptions, and show articles and
+  testimonials as swipe rows. Desktop layout unchanged. `.section-padding` is py-10 on phones.
+- Footer: two columns on phones, taller link rows for thumbs. 11px labels on course cards,
+  course hero, checkout, buy-book and UKSSSC pages are now 12px.
+- Data, not code: the home carousel's first two slides (Final Revision Test Series,
+  Rank Challenge) were still active after the 29 Nov exam; switch them off in Admin → Banners.
+## AI-answer visibility (18 Dec 2026, branch `claude/project-thread-79yo6y`)
+- New `/ukpsc-faq` page (`src/app/ukpsc-faq/page.tsx`): 18 short Hindi + English answers
+  (FAQPage JSON-LD) plus a live course/price table (ItemList JSON-LD). Prices come from the
+  packages table (revalidate 1 h); exam dates from `src/lib/examInfo.ts`, past exams drop out.
+- `public/llms.txt` rewritten (UKSSSC, TRI, Upper PCS 2027, FLT, validity; points to /ukpsc-faq).
+- Organization JSON-LD in `layout.tsx`: factual description, alternateName, slogan, knowsAbout.
+- Course JSON-LD shows SoldOut when a course's sale has ended. Sitemap lists /ukpsc-faq.
+- Owner's off-site steps (Bing URL submission, one bio everywhere, Quora/Reddit, monthly AI
+  check): project file `seo/ai-answers-checklist.md`.
+- SQL phase 64 (already run 18 Dec): package descriptions now say TRI 25 Apr 2027 and RO/ARO
+  30 May 2027 (tentative), matching examInfo.ts.
 
 ## Lower PCS answer key page + exam-week guide (18 Dec 2026, branch `claude/project-thread-wds13z`)
 - New page /ukpsc-lower-pcs-answer-key-2026 (ExamGuide layout + the answer key tool, FAQ data). Until the key is filled it collects WhatsApp numbers: Admin → Mock Registrations, source "answer-key", page "/ukpsc-lower-pcs-answer-key-2026".

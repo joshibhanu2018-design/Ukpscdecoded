@@ -118,7 +118,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
           "@type": "Offer",
           price: priceInfo.amount,
           priceCurrency: "INR",
-          availability: "https://schema.org/InStock",
+          availability: buyable ? "https://schema.org/InStock" : "https://schema.org/SoldOut",
           url: pageUrl,
           category: "Paid",
         },

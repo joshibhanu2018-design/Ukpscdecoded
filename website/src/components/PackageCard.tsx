@@ -272,7 +272,7 @@ export default function PackageCard({
               {status === "loading" && <Loader2 className="h-4 w-4 animate-spin" />}
               <T en="Buy Now" hi="अभी खरीदें" />
             </button>
-            <p className="mt-2 text-center text-[11px] leading-snug text-graphite-300">
+            <p className="mt-2 text-center text-xs leading-snug text-graphite-300">
               Account sharing leads to suspension without refund.{" "}
               <Link href="/terms" className="underline hover:text-graphite-300">
                 Terms

@@ -78,7 +78,7 @@ export default function CourseHero({
 
       <div className="container-custom relative mx-auto grid grid-cols-1 gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-center lg:gap-12">
         <div>
-          <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em]">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em]">
             <span className="rounded-full bg-white/15 px-3 py-1 ring-1 ring-inset ring-white/25">{KIND_LABEL[pkg.package_type] ?? "Course"}</span>
             {tab && <span className="rounded-full bg-white/15 px-3 py-1 ring-1 ring-inset ring-white/25">{EXAM_PAGES[tab].label}</span>}
             {label && <span className="rounded-full bg-[#F59307] px-3 py-1 text-[#1c1917]">{label}</span>}

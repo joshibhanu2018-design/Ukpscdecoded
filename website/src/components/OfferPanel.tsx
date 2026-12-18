@@ -134,7 +134,7 @@ export default function OfferPanel({ onCreated }: { onCreated: () => void }) {
               {busy === "send" ? <Loader2 className="h-4 w-4 animate-spin" /> : `2. Send to next ${batch}`}
             </button>
           </div>
-          <p className="mt-3 text-[11px] text-graphite-400">
+          <p className="mt-3 text-xs text-graphite-400">
             Resend&apos;s free plan allows 100 emails a day in total, and login codes use the same allowance. On the free plan send
             at most ~60 a day; on Resend Pro you can send 100 per click, several times.
           </p>
