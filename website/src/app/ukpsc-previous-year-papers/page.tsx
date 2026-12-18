@@ -38,7 +38,7 @@ function PaperTable() {
               </td>
               <td className="px-2 py-2">
                 <Link href={SERIES} className={p.free ? "font-semibold text-success-300" : "text-graphite-300"}>
-                  {p.free ? "Free" : "PYQ Series"}
+                  {p.free ? "Free" : "Theme-wise (₹599)"}
                 </Link>
               </td>
             </tr>
@@ -60,7 +60,7 @@ const PATH = "/ukpsc-previous-year-papers";
 export const metadata: Metadata = {
   title: "UKPSC Previous Year Papers: Free PYQ Tests with Official Keys",
   description:
-    "Every UKPSC paper from 2024 onwards free as an online test with the official key: Upper PCS, Lower PCS, RO/ARO, SEC RO, AG Office and High Court ARO. Official PDF links and topic-wise PYQ analysis.",
+    "Every Upper PCS and Lower PCS paper (2021-2025) free as an online test with the official key, plus 1,500+ RO/ARO, SEC RO, AG Office and High Court ARO PYQs theme-wise. Official PDF links and topic-wise PYQ analysis.",
   keywords: [
     "UKPSC previous year papers",
     "UKPSC previous year question paper PDF",
@@ -82,27 +82,28 @@ export const metadata: Metadata = {
 const sections: GuideSection[] = [
   {
     id: "free-tests",
-    h: "Free PYQ tests: every UKPSC paper from 2024 onwards",
-    hHi: "फ्री PYQ टेस्ट: 2024 से अब तक का हर UKPSC प्रश्नपत्र",
+    h: "Free PYQ tests: every Upper PCS and Lower PCS paper",
+    hHi: "फ्री PYQ टेस्ट: अपर और लोअर पीसीएस का हर प्रश्नपत्र",
     en: (
       <>
         <p>
-          Every official UKPSC objective paper from 2024 onwards, and Lower PCS 2021, is free as a timed online test with the official
-          answer key: Upper PCS GS and GAT, Lower PCS, RO/ARO (Accounts), State Election Commission RO, AG Office RO/ARO and High Court ARO.
-          Log in and start them from the <Link href={SERIES} className="text-saffron-300 underline">UKPSC PYQ Test Series</Link> page.
+          Every Upper PCS paper (2021, 2024, 2025: GS and GAT) and every Lower PCS paper (2021, 2024) is free as a timed online test
+          with the official answer key. Log in and start them from the <Link href={SERIES} className="text-saffron-300 underline">UKPSC PYQ Test Series</Link> page.
           The 2026 Upper PCS papers join when UKPSC publishes its key.
         </p>
         <p>
-          The older papers (Upper PCS 2021, RO/ARO 2023, RO/ARO Accounts 2021, AG Office 2021) and UKSSSC past questions, sorted theme-wise,
-          are in the paid series: ₹599, valid 1 year, online only.
+          All the other official papers (RO/ARO 2023 prelims and mains, RO/ARO Accounts 2021 and 2024, State Election Commission RO 2024,
+          AG Office RO/ARO 2021 and 2024, High Court ARO 2025), about 1,500 questions, are sorted into theme-wise tests (Uttarakhand GK,
+          History, Polity, Geography, Science, Computer, Economy, Current Affairs, Reasoning, Hindi) in the paid series, with UKSSSC
+          past questions too: ₹599, valid 1 year, online only.
         </p>
         <PaperTable />
       </>
     ),
     hi: (
       <p>
-        2024 से अब तक का हर आधिकारिक UKPSC वस्तुनिष्ठ प्रश्नपत्र, और लोअर पीसीएस 2021, आधिकारिक उत्तर कुंजी के साथ फ्री ऑनलाइन टेस्ट के रूप में उपलब्ध है।
-        लॉग इन करके UKPSC PYQ टेस्ट सीरीज़ पेज से शुरू करें। पुराने प्रश्नपत्र और UKSSSC के पिछले प्रश्न विषयवार पेड सीरीज़ में हैं: ₹599, 1 वर्ष, केवल ऑनलाइन।
+        अपर पीसीएस (2021, 2024, 2025) और लोअर पीसीएस (2021, 2024) का हर प्रश्नपत्र आधिकारिक उत्तर कुंजी के साथ फ्री ऑनलाइन टेस्ट के रूप में उपलब्ध है।
+        लॉग इन करके UKPSC PYQ टेस्ट सीरीज़ पेज से शुरू करें। बाकी सभी आधिकारिक प्रश्नपत्रों (RO/ARO, RO/ARO लेखा, राज्य निर्वाचन आयोग RO, महाधिवक्ता कार्यालय, उच्च न्यायालय ARO) के लगभग 1,500 प्रश्न और UKSSSC के पिछले प्रश्न विषयवार पेड सीरीज़ में हैं: ₹599, 1 वर्ष, केवल ऑनलाइन।
       </p>
     ),
   },
@@ -173,7 +174,7 @@ const faqs: Faq[] = [
   {
     q: "Where can I download UKPSC previous year question papers?",
     qHi: "UKPSC के पिछले वर्ष के प्रश्नपत्र कहाँ से डाउनलोड करें?",
-    a: "From the official UKPSC website, psc.uk.gov.in. This page links every objective paper and its official key from 2021 onwards, and the papers from 2024 onwards are also free online tests on our PYQ Test Series page.",
+    a: "From the official UKPSC website, psc.uk.gov.in. This page links every objective paper and its official key from 2021 onwards, and every Upper PCS and Lower PCS paper is also a free online test on our PYQ Test Series page.",
     aHi: "UKPSC की आधिकारिक वेबसाइट psc.uk.gov.in से, जहाँ आयोग हर परीक्षा के बाद उत्तर कुंजी जारी करता है। हमारा फ्री PYQ ट्रैकर प्रश्नों को विषयवार दिखाता है।",
   },
   {
@@ -202,8 +203,8 @@ export default function PreviousPapersPage() {
         href: SERIES,
         label: "Start the free PYQ tests",
         labelHi: "फ्री PYQ टेस्ट शुरू करें",
-        text: "12 official UKPSC papers as free timed tests with official keys. Older UKPSC and UKSSSC PYQs theme-wise for ₹599 (1 year).",
-        textHi: "12 आधिकारिक UKPSC प्रश्नपत्र फ्री टाइम्ड टेस्ट के रूप में। पुराने UKPSC और UKSSSC PYQ विषयवार ₹599 (1 वर्ष) में।",
+        text: "All 9 Upper PCS and Lower PCS papers as free timed tests with official keys. 1,500+ more UKPSC PYQs plus UKSSSC, theme-wise, for ₹599 (1 year).",
+        textHi: "अपर और लोअर पीसीएस के सभी 9 प्रश्नपत्र फ्री टाइम्ड टेस्ट के रूप में। 1,500+ और UKPSC PYQ तथा UKSSSC, विषयवार ₹599 (1 वर्ष) में।",
       }}
       related={[
         { href: "/ukpsc-lower-pcs-2026", label: "Lower PCS 2026 guide", labelHi: "लोअर पीसीएस 2026 गाइड" },

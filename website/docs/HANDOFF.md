@@ -4,6 +4,13 @@ Written at the end of the cloud Claude Code sessions, so work can continue in
 the owner's local terminal. Keep this file current: add to "Done" and trim
 "Open" as things land.
 
+## PYQ Test Series, revised split (18 Dec 2026 evening, branch `claude/project-thread-wds13z`)
+- Bhanu: ALL Upper PCS + Lower PCS papers free (9 tests: Upper 2021/2024/2025 GS + GAT, GAT re-exam 2025, Lower 2021/2024); every other UKPSC paper goes into the Rs 599 series THEME-WISE ("more questions in the PYQ test series").
+- `supabase/schema-phase66-pyq-free-upper-lower.sql`: renames the 23 non-free slots (no deletes) into 17 UKPSC theme tests (UK GK 1-3, History 1-2, Polity 1-2, Geography 1-2, Science 1-2, Computer, Economy & Environment, Current Affairs, Reasoning & Maths 1-2, General Hindi) + 6 UKSSSC theme slots, reorders, updates product text. Touches only empty tests.
+- `supabase/schema-phase67-pyq-theme-tests.sql`: fills the 17 UKPSC theme tests from the 1,543 questions of RO/ARO 2023 pre+mains, RO/ARO Accounts 2021+2024, SEC RO 2024 pre+mains, AG Office 2021+2024, HC ARO 2025 (by `questions.subject`, fixed md5 order, equal parts, 0.8 min/question).
+- Run order (Supabase SQL Editor): phase 66 → question files 01-09 (free papers) → 10-18 (theme questions, insert only) → phase 67 → merge. The question files are NOT in git (laptop `Downloads\ukpsc-pyq\sql-v2\`, project files `pyq/sql-v2/`).
+- Still open: the 6 UKSSSC theme slots (from UKSSSC-PYQ questions + the ExamPillar book, retyped), 119 figure questions as images, Upper PCS 2026 when the official key is out.
+
 ## PYQ tab + UKPSC PYQ Test Series (18 Dec 2026, branch `claude/project-thread-wds13z`)
 - Bhanu: every official UKPSC paper from 2024 onwards + Lower PCS 2021 FREE as online tests; older UKPSC + UKSSSC PYQs theme-wise in a paid series, Rs 599, 1 year (validity_days 365), online only.
 - `supabase/schema-phase65-pyq-test-series.sql`: package `pyq-test-series` (Solo Packs) + 32 empty tests (12 free `PYQ Free: ...`, 6 `PYQ Paper: ...`, 14 `PYQ Theme: ...`). Empty tests show "Coming soon".
