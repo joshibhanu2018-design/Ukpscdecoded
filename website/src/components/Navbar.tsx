@@ -49,7 +49,8 @@ function buildLinks(menus: NavMenus): NavLink[] {
 
 const moreLinks = [
   { href: "/courses", label: "All Courses", hi: "सभी कोर्स" },
-  { href: "/answer-key", label: "Prelims Answer Key", hi: "प्रीलिम्स उत्तर कुंजी" },
+  { href: "/ukpsc-lower-pcs-answer-key-2026", label: "Lower PCS Answer Key", hi: "लोअर पीसीएस उत्तर कुंजी" },
+  { href: "/answer-key", label: "Upper PCS Answer Key", hi: "अपर पीसीएस उत्तर कुंजी" },
   { href: "/articles", label: "Articles", hi: "लेख" },
   { href: "/current-affairs", label: "Daily Current Affairs & MCQ", hi: "डेली करेंट अफेयर्स और MCQ" },
   { href: "/pyq-tracker", label: "PYQ Tracker", hi: "PYQ ट्रैकर" },

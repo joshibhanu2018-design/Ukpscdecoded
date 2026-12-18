@@ -16,6 +16,12 @@ the owner's local terminal. Keep this file current: add to "Done" and trim
 - SQL phase 64 (already run 18 Dec): package descriptions now say TRI 25 Apr 2027 and RO/ARO
   30 May 2027 (tentative), matching examInfo.ts.
 
+## Lower PCS answer key page + exam-week guide (18 Dec 2026, branch `claude/project-thread-wds13z`)
+- New page /ukpsc-lower-pcs-answer-key-2026 (ExamGuide layout + the answer key tool, FAQ data). Until the key is filled it collects WhatsApp numbers: Admin → Mock Registrations, source "answer-key", page "/ukpsc-lower-pcs-answer-key-2026".
+- **Exam evening (27 Dec):** fill content/answerKeyLowerPcs.json (one A/B/C/D string per booklet set, X = ignore), check questions/sets/marks against the real paper, set "published": true, update `updated` on the page, merge.
+- AnswerKeyTool takes `page` and `leadKey` props (each exam keeps its own sign-up memory); ExamGuide takes a `top` block. Menu → More has Lower PCS and Upper PCS answer keys.
+- /ukpsc-lower-pcs-2026: exam-day section (admit card, booklet set) linking to the key page; shorter title/description; updated 18 Dec. Sitemap lists the key page.
+
 ## SEO audit fixes: share previews, course snippets (18 Dec 2026, branch `claude/project-thread-wds13z`)
 - Audit (live pages + code): Claude Doc "SEO audit: ukpscdecoded.in (18 Dec 2026)", https://claude.ai/artifact/3szGeYriUwmSofXDn8Szwh.
 - Root layout no longer fixes og:url/og:title/description: before, every page without its own `openGraph` (e.g. /lower-pcs, /uksssc, /courses/*) shared as the home page. Apps now fall back to the page's own title/description.

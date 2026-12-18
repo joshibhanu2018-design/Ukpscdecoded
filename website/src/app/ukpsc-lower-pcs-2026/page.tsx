@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { OG_IMAGE } from "@/lib/seo";
 import Link from "@/components/Link";
-import ExamGuide, { type Faq, type Fact, type GuideSection } from "@/components/ExamGuide";
+import ExamGuide, { Hi, type Faq, type Fact, type GuideSection } from "@/components/ExamGuide";
 
 /**
  * Free guide: UKPSC Lower PCS 2026 notification, eligibility, pattern, syllabus.
@@ -13,9 +13,9 @@ import ExamGuide, { type Faq, type Fact, type GuideSection } from "@/components/
 const PATH = "/ukpsc-lower-pcs-2026";
 
 export const metadata: Metadata = {
-  title: "UKPSC Lower PCS 2026: Notification, 54 Posts, Syllabus, Exam Pattern & Date",
+  title: "UKPSC Lower PCS 2026: Exam Date 27 Dec, Pattern, Syllabus & Answer Key",
   description:
-    "UKPSC Lower PCS 2026 in Hindi and English: 54 posts (Nayab Tehsildar, Excise, Supply, Marketing Inspector and more), last date 26 Nov, prelims 27 Dec 2026, 150-question pattern, syllabus, eligibility, fee and mains scheme.",
+    "UKPSC Lower PCS 2026 prelims on 27 Dec: 54 posts, 150-question pattern, syllabus, exam-day checklist, answer key and mains scheme. In Hindi and English.",
   keywords: [
     "UKPSC Lower PCS 2026",
     "UKPSC Lower PCS notification 2026",
@@ -59,6 +59,43 @@ const facts: Fact[] = [
 ];
 
 const sections: GuideSection[] = [
+  {
+    id: "exam-day",
+    h: "Exam day (27 Dec) and answer key",
+    hHi: "परीक्षा दिवस (27 दिसंबर) और उत्तर कुंजी",
+    en: (
+      <>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>Download your admit card from psc.uk.gov.in and check the date, reporting time and centre printed on it.</li>
+          <li>Carry exactly what the admit card asks for (usually the admit card itself and a photo ID) and follow its instructions.</li>
+          <li>Note your question booklet series (set) and keep the booklet: you need both to check your score.</li>
+        </ul>
+        <p className="mt-3">
+          Our answer key and score calculator come on exam evening at{" "}
+          <Link href="/ukpsc-lower-pcs-answer-key-2026" className="text-saffron-300 underline">
+            UKPSC Lower PCS Answer Key 2026
+          </Link>
+          .
+        </p>
+      </>
+    ),
+    hi: (
+      <Hi>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>psc.uk.gov.in से प्रवेश पत्र डाउनलोड करें और उस पर छपी तिथि, रिपोर्टिंग समय और केंद्र देख लें।</li>
+          <li>प्रवेश पत्र में जो लाने को कहा गया है वही लाएं (आमतौर पर प्रवेश पत्र और फोटो पहचान पत्र) और उसके निर्देश मानें।</li>
+          <li>अपनी प्रश्न पुस्तिका की सीरीज़ (सेट) नोट करें और पुस्तिका संभाल कर रखें: स्कोर जांचने के लिए दोनों चाहिए।</li>
+        </ul>
+        <p className="mt-3">
+          हमारी उत्तर कुंजी और स्कोर कैलकुलेटर परीक्षा की शाम{" "}
+          <Link href="/ukpsc-lower-pcs-answer-key-2026" className="underline">
+            लोअर पीसीएस उत्तर कुंजी 2026
+          </Link>{" "}
+          पेज पर आएंगे।
+        </p>
+      </Hi>
+    ),
+  },
   {
     id: "posts",
     h: "Lower PCS 2026 posts (54)",
@@ -308,10 +345,10 @@ export default function LowerPcsGuidePage() {
       kicker="Notification · Syllabus · Pattern · Exam date"
       title="UKPSC Lower PCS 2026: Notification, Syllabus and Exam Pattern"
       titleHi="UKPSC लोअर पीसीएस 2026: अधिसूचना, पाठ्यक्रम और परीक्षा पैटर्न"
-      intro="Everything about the Uttarakhand Lower PCS 2026 exam on one page: the 54 posts, eligibility, fee, last date, prelims date, exam pattern and syllabus, with a plan for the weeks left."
-      introHi="उत्तराखंड लोअर पीसीएस 2026 की पूरी जानकारी एक पेज पर: 54 पद, पात्रता, शुल्क, अंतिम तिथि, प्रारंभिक परीक्षा तिथि, परीक्षा पैटर्न और पाठ्यक्रम, साथ में बचे हुए हफ्तों की रणनीति।"
-      updated="23 Nov 2026"
-      updatedIso="2026-11-23"
+      intro="Everything about the Uttarakhand Lower PCS 2026 exam on one page: the prelims on 27 December, exam-day checklist, answer key, the 54 posts, exam pattern and syllabus, with a plan for the days left."
+      introHi="उत्तराखंड लोअर पीसीएस 2026 की पूरी जानकारी एक पेज पर: 27 दिसंबर की प्रारंभिक परीक्षा, परीक्षा दिवस चेकलिस्ट, उत्तर कुंजी, 54 पद, परीक्षा पैटर्न और पाठ्यक्रम, साथ में बचे हुए दिनों की रणनीति।"
+      updated="18 Dec 2026"
+      updatedIso="2026-12-18"
       facts={facts}
       factsNote="Dates and numbers as reported from UKPSC's advertisement of 6 Nov 2026 and its 2026-27 exam calendar. Check the official notice before you apply."
       sections={sections}
@@ -324,6 +361,7 @@ export default function LowerPcsGuidePage() {
         textHi: "दोनों परीक्षाओं के लिए एक कोर्स: PDF नोट्स के साथ 65+ वीडियो, 67 टेस्ट (10 फुल लेंथ), CSAT क्लास और 12 CSAT सेक्शनल टेस्ट, 30 जून 2027 तक मान्य।",
       }}
       related={[
+        { href: "/ukpsc-lower-pcs-answer-key-2026", label: "Lower PCS answer key 2026", labelHi: "लोअर पीसीएस उत्तर कुंजी 2026" },
         { href: "/ukpsc-ro-aro", label: "UKPSC RO/ARO exam guide", labelHi: "RO/ARO परीक्षा गाइड" },
         { href: "/ukpsc-tri", label: "UKPSC TRI exam guide", labelHi: "TRI परीक्षा गाइड" },
         { href: "/ukpsc-previous-year-papers", label: "Previous year papers", labelHi: "पिछले वर्ष के प्रश्नपत्र" },
