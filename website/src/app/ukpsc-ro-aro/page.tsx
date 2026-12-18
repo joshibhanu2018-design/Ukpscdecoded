@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 import Link from "@/components/Link";
 import ExamGuide, { type Faq, type Fact, type GuideSection } from "@/components/ExamGuide";
 
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
     "UKPSC आरओ एआरओ सिलेबस",
   ],
   alternates: { canonical: PATH },
-  openGraph: {
+  openGraph: { images: [OG_IMAGE],
     title: "UKPSC RO/ARO 2026-27: Pattern, Syllabus & Preparation",
     description: "Same prelims syllabus as Lower PCS: 150 questions, 2 hours. Guide in Hindi and English.",
     url: PATH,

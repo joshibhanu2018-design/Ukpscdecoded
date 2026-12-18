@@ -40,3 +40,21 @@ export function faqJsonLd(faqs: { q: string; a: string }[]) {
 export function ldJson(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
+
+/**
+ * The site-wide share picture (src/app/opengraph-image.tsx). A page that sets its own
+ * `openGraph` replaces the inherited one, picture included, so it must list this again.
+ */
+export const OG_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: "UKPSC Decoded" };
+
+/**
+ * A clean search-result description from free text (e.g. a product description written
+ * as several lines): first line only, spaces tidied, cut at a word near `max` characters.
+ */
+export function snippet(text: string, max = 155): string {
+  const first = text.split(/\r?\n/).map((l) => l.trim()).find(Boolean) ?? "";
+  const clean = first.replace(/\s+/g, " ");
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ") > 80 ? cut.lastIndexOf(" ") : cut.length).replace(/[\s,;:–—-]+$/, "")}…`;
+}

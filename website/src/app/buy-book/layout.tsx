@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Buy Uttarakhand Decoded — The Complete Guidebook",
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
     "Uttarakhand GK PDF",
     "UKPSC study material",
   ],
-  openGraph: {
+  openGraph: { images: [OG_IMAGE],
     title: "Uttarakhand Decoded — The Complete Guidebook | ₹499",
     description:
       "28 chapters. Paper V + Paper VI. 2026 Edition. The only book you need for all Uttarakhand state examinations. Free shipping across India.",

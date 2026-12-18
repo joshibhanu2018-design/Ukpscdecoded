@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "About UKPSC Decoded — Our Mission & Team",
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
     "UKPSC preparation platform",
     "Uttarakhand exam coaching",
   ],
-  openGraph: {
+  openGraph: { images: [OG_IMAGE],
     title: "About UKPSC Decoded — Our Mission & Journey",
     description:
       "From a YouTube channel to India's most comprehensive Uttarakhand exam platform. Our mission, impact, and how to connect with us.",

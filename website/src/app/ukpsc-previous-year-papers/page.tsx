@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 import Link from "@/components/Link";
 import ExamGuide, { type Faq, type GuideSection } from "@/components/ExamGuide";
 
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
     "UKPSC पिछले वर्ष के प्रश्न पत्र",
   ],
   alternates: { canonical: PATH },
-  openGraph: {
+  openGraph: { images: [OG_IMAGE],
     title: "UKPSC Previous Year Papers & PYQ Analysis",
     description: "Official papers and answer keys, plus free topic-wise PYQ analysis and mocks.",
     url: PATH,
