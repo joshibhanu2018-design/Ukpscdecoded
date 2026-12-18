@@ -1,8 +1,8 @@
 {
-  "_help": "Answer key page (/answer-key). On exam evening: paste each set's answers as one string of A/B/C/D, one letter per question in order (use X for a question to be ignored), then set published to true. Check questions, marksPerQuestion and negativePerWrong against the official paper first.",
+  "_help": "Answer key page (/answer-key). On exam evening: paste each set's answers as one string of A/B/C/D, one letter per question in order (use X for a question to be ignored), then set published to true. Check questions, marksPerQuestion and negativePerWrong against the official paper first. Upper PCS 2026: only Series B is filled (our key, 27 answers provisional; full paper at /ukpsc-upper-pcs-2026-question-paper).",
   "examName": "UKPSC Upper PCS Prelims 2026",
   "examDate": "2026-11-29",
-  "published": false,
+  "published": true,
   "papers": [
     {
       "id": "gs",
@@ -11,7 +11,12 @@
       "questions": 150,
       "marksPerQuestion": 1,
       "negativePerWrong": 0.25,
-      "sets": { "A": "", "B": "", "C": "", "D": "" }
+      "sets": {
+        "A": "",
+        "B": "DDDACACACCBCABDDDADCDDBCCDBDCCDCCBAAABBAACCCCAABAABCDDBBBCDACBBAADAAACCBBCAACBDABCCCBCDCABDBCBDBBDCABCAADABBCADAAABCBBBBCDACBADCDADAACDBBBCCCCBCACABDA",
+        "C": "",
+        "D": ""
+      }
     }
   ]
 }

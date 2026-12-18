@@ -45,7 +45,7 @@ const sections: GuideSection[] = [
           paper and the final key from there, and solve the paper in 2 hours before you look at the answers.
         </p>
         <p>
-          For the 2026 Upper PCS prelims, use our <Link href="/answer-key" className="text-saffron-300 underline">answer key and score calculator</Link>.
+          For the 2026 Upper PCS prelims, see the <Link href="/ukpsc-upper-pcs-2026-question-paper" className="text-saffron-300 underline">full question paper with our answer key</Link> and the <Link href="/answer-key" className="text-saffron-300 underline">score calculator</Link>.
         </p>
       </>
     ),
