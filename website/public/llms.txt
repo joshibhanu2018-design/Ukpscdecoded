@@ -1,32 +1,36 @@
 # UKPSC Decoded
 
-> UKPSC Decoded (https://www.ukpscdecoded.in) is an online preparation platform for Uttarakhand state exams — UKPSC Upper PCS, Lower PCS, RO/ARO and UKSSSC — run by Bhanu Joshi from Nainital, Uttarakhand. It offers test series, a crash course, 1-on-1 mentorship, Uttarakhand GK books and free study material. YouTube: https://www.youtube.com/@Ukpscdecoded
+> UKPSC Decoded (https://www.ukpscdecoded.in) is an online preparation platform for Uttarakhand state exams: UKPSC Upper PCS, Lower PCS, RO/ARO, Tax & Revenue Inspector (TRI) and UKSSSC Group C. It is run by Bhanu Joshi (UKPSC Rank 9; cleared 7 UKPSC Mains and 5 interviews across Upper and Lower PCS), author of the book Uttarakhand Decoded. It offers test series, video courses with Hindi and English PDF notes, the Uttarakhand Decoded book and free practice material. Tests are bilingual (Hindi and English) with a detailed analysis after every test. It is an independent platform, not linked to UKPSC, UKSSSC or the Government of Uttarakhand.
 
-## Courses and test series
-- [Test Series](https://www.ukpscdecoded.in/test-series): all UKPSC 2026 test series — Premium (full mocks, sectional, Uttarakhand, current affairs, CSAT), Basic, Uttarakhand Intensive, Current Affairs Intensive, CSAT — with analysis after every test (gap to cutoff, weak topics, negative marking)
-- [Courses](https://www.ukpscdecoded.in/courses): crash course, crash course + test series bundles, mentorship
-- [Crash Course](https://www.ukpscdecoded.in/courses/crash-course): 50 video lectures + 6 live sessions for UKPSC Upper & Lower PCS 2026, released 5 October – 18 November 2026 (tentative plan on the page)
-- [Mentorship](https://www.ukpscdecoded.in/courses/prelims-mentorship): weekly 1-on-1 guidance with Bhanu Joshi, limited seats
-- [Free Sample Mock](https://www.ukpscdecoded.in/test-series): 50-question free test with the same analysis as the paid series
+Quick answers with live prices and validity: https://www.ukpscdecoded.in/ukpsc-faq
+
+## Exams and courses
+- [Lower PCS + RO/ARO](https://www.ukpscdecoded.in/lower-pcs): Lower PCS Crash Course (video lectures + PDF notes), Lower PCS & RO/ARO Test Series, Lower PCS 10 Full Length Tests (exact pattern: 100 GS + 50 aptitude, live rank lists), CSAT classes and tests, and the Lower PCS + RO/ARO Complete bundle; valid till 30 June 2027
+- [TRI (Tax & Revenue Inspector)](https://www.ukpscdecoded.in/tri): TRI Add-on (urbanization, Indian agriculture, statistics, full length tests) and the 3-Exam Complete (Lower PCS + RO/ARO + TRI)
+- [Upper PCS 2027](https://www.ukpscdecoded.in/upper-pcs): Upper PCS 2027 Test Series (full mocks, sectionals, Uttarakhand GK, current affairs, CSAT) and Upper PCS 2027 Complete (tests + video lectures); valid till 31 December 2027
+- [UKSSSC Group C](https://www.ukpscdecoded.in/uksssc): UKSSSC Group C Test Series (68 tests incl. 10 full mocks in the 2025 pattern and 10 previous year papers) and the UKSSSC Group C Complete Course
+- [Single-subject packs](https://www.ukpscdecoded.in/solo-packs): Uttarakhand GK, CSAT or Current Affairs on their own (test series, or with videos)
+- [All courses](https://www.ukpscdecoded.in/courses) and [all test series](https://www.ukpscdecoded.in/test-series)
 
 ## Free exam guides (Hindi + English)
-- [UKPSC Lower PCS 2026](https://www.ukpscdecoded.in/ukpsc-lower-pcs-2026): 54 posts, eligibility, fee, last date, prelims date, exam pattern, syllabus
-- [UKPSC RO/ARO](https://www.ukpscdecoded.in/ukpsc-ro-aro): pattern, syllabus (same prelims as Lower PCS), notification status
+- [UKPSC Lower PCS 2026](https://www.ukpscdecoded.in/ukpsc-lower-pcs-2026): posts, eligibility, exam date, pattern, syllabus
+- [UKPSC RO/ARO](https://www.ukpscdecoded.in/ukpsc-ro-aro): pattern, syllabus (same prelims as Lower PCS), tentative dates
+- [UKPSC TRI](https://www.ukpscdecoded.in/ukpsc-tri): pattern and unit-wise marks of Paper II
 - [UKPSC previous year papers](https://www.ukpscdecoded.in/ukpsc-previous-year-papers): official papers and answer keys, topic-wise PYQ analysis
-- [Free Uttarakhand GK quiz and mock](https://www.ukpscdecoded.in/uttarakhand-gk-quiz): free 150-question Lower PCS mock, daily quiz, current affairs
-- [Lower PCS + RO/ARO course](https://www.ukpscdecoded.in/lower-pcs): one course for both exams, valid till 30 April 2027
-- [About Bhanu Joshi, UKPSC Rank 9](https://www.ukpscdecoded.in/bhanu-joshi)
+- [Free Uttarakhand GK quiz and mock](https://www.ukpscdecoded.in/uttarakhand-gk-quiz): free 150-question Lower PCS mock, daily PYQ quiz, weekly current affairs
+- [FAQ](https://www.ukpscdecoded.in/ukpsc-faq): courses, prices, validity, exam dates
 
 ## Books
-- [Uttarakhand Decoded (book)](https://www.ukpscdecoded.in/buy-book): complete Uttarakhand GK in one book
+- [Uttarakhand Decoded](https://www.ukpscdecoded.in/buy-book): complete Uttarakhand GK in one book, English and Hindi editions (also on Amazon: https://www.amazon.in/dp/9334462280 and https://www.amazon.in/dp/933451129X)
 - [Polity Decoded (e-book)](https://www.ukpscdecoded.in/buy-ebooks): visual Indian Polity e-book built from PYQs
 
 ## Free resources
-- [Free Content](https://www.ukpscdecoded.in/free-content): PYQ trackers (Uttarakhand and National), 60-day study plan, strategy guides, video lectures
+- [Free Content](https://www.ukpscdecoded.in/free-content): PYQ trackers, study plans, strategy guides, free video lectures
 - [PYQ Tracker](https://www.ukpscdecoded.in/pyq-tracker): topic-wise previous-year question trends for UKPSC
 - [Daily Current Affairs & MCQ](https://www.ukpscdecoded.in/current-affairs)
 - [Articles](https://www.ukpscdecoded.in/articles): UKPSC strategy, syllabus and preparation guides
 
 ## About
-- [About](https://www.ukpscdecoded.in/about)
-- [Contact](https://www.ukpscdecoded.in/contact)
+- [Bhanu Joshi, UKPSC Rank 9](https://www.ukpscdecoded.in/bhanu-joshi)
+- [About](https://www.ukpscdecoded.in/about) · [Contact](https://www.ukpscdecoded.in/contact)
+- YouTube: https://www.youtube.com/@Ukpscdecoded · Telegram: https://t.me/ukpscdecoded · Instagram: https://instagram.com/ukpscdecoded · Facebook: https://www.facebook.com/profile.php?id=61591703529847

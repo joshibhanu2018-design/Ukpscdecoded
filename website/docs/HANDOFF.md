@@ -4,6 +4,18 @@ Written at the end of the cloud Claude Code sessions, so work can continue in
 the owner's local terminal. Keep this file current: add to "Done" and trim
 "Open" as things land.
 
+## AI-answer visibility (18 Dec 2026, branch `claude/project-thread-79yo6y`)
+- New `/ukpsc-faq` page (`src/app/ukpsc-faq/page.tsx`): 18 short Hindi + English answers
+  (FAQPage JSON-LD) plus a live course/price table (ItemList JSON-LD). Prices come from the
+  packages table (revalidate 1 h); exam dates from `src/lib/examInfo.ts`, past exams drop out.
+- `public/llms.txt` rewritten (UKSSSC, TRI, Upper PCS 2027, FLT, validity; points to /ukpsc-faq).
+- Organization JSON-LD in `layout.tsx`: factual description, alternateName, slogan, knowsAbout.
+- Course JSON-LD shows SoldOut when a course's sale has ended. Sitemap lists /ukpsc-faq.
+- Owner's off-site steps (Bing URL submission, one bio everywhere, Quora/Reddit, monthly AI
+  check): project file `seo/ai-answers-checklist.md`.
+- Open: some package descriptions in the database still say "TRI 15 Jan 2027" and "RO/ARO
+  April 2027"; examInfo.ts has 25 Apr 2027 and 30 May 2027.
+
 ## Lesson thumbnails + "Notes ready" card (14 Dec 2026, branch `claude/project-thread-luhizx`)
 - 78 branded 1280x720 thumbnails (Crash Course 1-50, CSAT 1-12, TRI 1-5, UKSSSC Hindi 1-5 +
   orientation + PYQ, Lower PCS orientation / Land Revenue / Computer, UK Special 1) are on the
