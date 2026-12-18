@@ -4,6 +4,18 @@ Written at the end of the cloud Claude Code sessions, so work can continue in
 the owner's local terminal. Keep this file current: add to "Done" and trim
 "Open" as things land.
 
+## AI-answer visibility (18 Dec 2026, branch `claude/project-thread-79yo6y`)
+- New `/ukpsc-faq` page (`src/app/ukpsc-faq/page.tsx`): 18 short Hindi + English answers
+  (FAQPage JSON-LD) plus a live course/price table (ItemList JSON-LD). Prices come from the
+  packages table (revalidate 1 h); exam dates from `src/lib/examInfo.ts`, past exams drop out.
+- `public/llms.txt` rewritten (UKSSSC, TRI, Upper PCS 2027, FLT, validity; points to /ukpsc-faq).
+- Organization JSON-LD in `layout.tsx`: factual description, alternateName, slogan, knowsAbout.
+- Course JSON-LD shows SoldOut when a course's sale has ended. Sitemap lists /ukpsc-faq.
+- Owner's off-site steps (Bing URL submission, one bio everywhere, Quora/Reddit, monthly AI
+  check): project file `seo/ai-answers-checklist.md`.
+- SQL phase 64 (already run 18 Dec): package descriptions now say TRI 25 Apr 2027 and RO/ARO
+  30 May 2027 (tentative), matching examInfo.ts.
+
 ## Lower PCS answer key page + exam-week guide (18 Dec 2026, branch `claude/project-thread-wds13z`)
 - New page /ukpsc-lower-pcs-answer-key-2026 (ExamGuide layout + the answer key tool, FAQ data). Until the key is filled it collects WhatsApp numbers: Admin → Mock Registrations, source "answer-key", page "/ukpsc-lower-pcs-answer-key-2026".
 - **Exam evening (27 Dec):** fill content/answerKeyLowerPcs.json (one A/B/C/D string per booklet set, X = ignore), check questions/sets/marks against the real paper, set "published": true, update `updated` on the page, merge.
