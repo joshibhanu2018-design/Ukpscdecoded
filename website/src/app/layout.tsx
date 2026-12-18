@@ -82,17 +82,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: siteUrl,
+    // No fixed url/title/description here: pages inherit openGraph, so fixed values made
+    // every shared page (WhatsApp, Facebook) show the home page. Without them, apps use
+    // the page's own <title> and description; pages may still set their own openGraph.
     siteName: "UKPSC Decoded",
-    title: "UKPSC Decoded — Complete Uttarakhand Exam Preparation",
-    description:
-      "Free videos, daily MCQs, PYQ tracker, and India's only single-volume guidebook for all Uttarakhand state exams.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "UKPSC Decoded — Complete Uttarakhand Exam Preparation",
-    description:
-      "Free videos, daily MCQs, PYQ tracker, and India's only single-volume guidebook for all Uttarakhand state exams.",
     creator: "@ukpscdecoded",
   },
   verification: {

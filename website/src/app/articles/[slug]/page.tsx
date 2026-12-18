@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Link from "@/components/Link";
 import { getAllArticles, getArticleBySlug } from "@/lib/articles";
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
       publishedTime: article.date,
       authors: ["UKPSC Decoded"],
-      ...(article.featured_image ? { images: [{ url: article.featured_image }] } : {}),
+      images: article.featured_image ? [{ url: article.featured_image }] : [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",

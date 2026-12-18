@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 import Link from "@/components/Link";
 import ExamGuide, { type Faq, type Fact, type GuideSection } from "@/components/ExamGuide";
 
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
     "लोअर पीसीएस सिलेबस",
   ],
   alternates: { canonical: PATH },
-  openGraph: {
+  openGraph: { images: [OG_IMAGE],
     title: "UKPSC Lower PCS 2026: Notification, Syllabus, Pattern & Exam Date",
     description: "54 posts, prelims 27 Dec 2026 (proposed), 150 questions in 2 hours. Full guide in Hindi and English.",
     url: PATH,

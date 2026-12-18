@@ -30,6 +30,7 @@ import TestTabs from "@/components/TestTabs";
 import CrashCoursePlan from "@/components/CrashCoursePlan";
 import { getUserFromSession, SESSION_COOKIE_NAME } from "@/lib/auth-utils";
 import T from "@/components/T";
+import { snippet } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!pkg) return {};
   return {
     title: pkg.package_name,
-    description: pkg.description ?? `${pkg.package_name} — UKPSC Decoded`,
+    description: pkg.description ? snippet(pkg.description) : `${pkg.package_name} — UKPSC Decoded`,
     alternates: { canonical: `/courses/${pkg.slug}` },
   };
 }
@@ -109,7 +110,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
       {
         "@type": "Course",
         name: pkg.package_name,
-        description: pkg.description ?? pkg.package_name,
+        description: pkg.description ? snippet(pkg.description, 500) : pkg.package_name,
         url: pageUrl,
         inLanguage: "en-IN",
         provider: { "@id": "https://www.ukpscdecoded.in/#organization" },

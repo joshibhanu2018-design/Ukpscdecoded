@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "PYQ Tracker — UKPSC Previous Year Question Analysis + 60-Day Plan",
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
     "UKPSC Paper VI questions",
     "PYQ tracker UKPSC",
   ],
-  openGraph: {
+  openGraph: { images: [OG_IMAGE],
     title: "PYQ Tracker — UKPSC Previous Year Question Analysis | UKPSC Decoded",
     description:
       "Track topic-wise question distribution across 6 years of UKPSC papers. See which topics carry the most weight.",
