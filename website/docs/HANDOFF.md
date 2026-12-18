@@ -4,6 +4,11 @@ Written at the end of the cloud Claude Code sessions, so work can continue in
 the owner's local terminal. Keep this file current: add to "Done" and trim
 "Open" as things land.
 
+## Upper PCS 2026 question paper page + our Series B key (18 Dec 2026, branch `claude/project-thread-wds13z`)
+- New page `/ukpsc-upper-pcs-2026-question-paper`: all 150 GS Paper I (Series B) questions, our answer, explanation, "From our material" badges (at least 56 of 150; UK part 39 of 54) and "Provisional" flags (29 answers).
+- The paper is NOT in the repo (public repo, no question data). It lives in Supabase `app_settings` under key `paper:upper-pcs-2026` (read by `src/lib/pastPaper.ts`). The page shows 404 until that row exists. SQL to add/replace it: project files `paper-analysis-2026/website/load-upper-pcs-2026-paper.sql` (Supabase SQL Editor → paste → Run).
+- `content/answerKey.json`: Upper PCS score calculator now published with our Series B key. 7 answers (Q36, 38, 99, 106, 107, 110, 146) follow a second published key, as Bhanu chose 18 Dec.
+- When UKPSC publishes its official key: update set B in answerKey.json and the `a`/`w` fields in the app_settings JSON, set `keyStatus` to "official ...".
 ## Home page reordered for buyers (18 Dec 2026, branch `claude/project-thread-gc1n55`)
 - New order: H1 + "Choose your exam" tiles (Lower PCS & RO/ARO, TRI, UKSSSC, Upper PCS 2027,
   Solo Packs, books) → Lower PCS + RO/ARO banner → 3-fact trust strip (Rank 9, Hindi + English,

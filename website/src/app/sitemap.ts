@@ -56,6 +56,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       { path: "/ukpsc-ro-aro", priority: 0.9 },
       { path: "/ukpsc-tri", priority: 0.9 },
       { path: "/ukpsc-previous-year-papers", priority: 0.85 },
+      { path: "/ukpsc-upper-pcs-2026-question-paper", priority: 0.85 },
       { path: "/uttarakhand-gk-quiz", priority: 0.85 },
       { path: "/ukpsc-faq", priority: 0.8 },
       { path: "/bhanu-joshi", priority: 0.6 },
