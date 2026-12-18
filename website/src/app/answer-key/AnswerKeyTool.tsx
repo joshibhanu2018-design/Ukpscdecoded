@@ -25,7 +25,19 @@ const input =
  * Step 2 (only once the key is published): pick the booklet set, tap the
  * answers, and the score is worked out on the phone itself.
  */
-export default function AnswerKeyTool({ published, papers }: { published: boolean; papers: KeyPaper[] }) {
+export default function AnswerKeyTool({
+  published,
+  papers,
+  page = "/answer-key",
+  leadKey = LEAD_KEY,
+}: {
+  published: boolean;
+  papers: KeyPaper[];
+  /** Page saved with each sign-up (Admin → Mock Registrations), to tell the exams apart. */
+  page?: string;
+  /** localStorage key that remembers a sign-up; one per exam so an old sign-up doesn't hide the form. */
+  leadKey?: string;
+}) {
   const [lead, setLead] = useState(false);
   const [form, setForm] = useState({ full_name: "", phone: "", district: "" });
   const [busy, setBusy] = useState(false);
@@ -33,11 +45,11 @@ export default function AnswerKeyTool({ published, papers }: { published: boolea
 
   useEffect(() => {
     try {
-      if (localStorage.getItem(LEAD_KEY)) setLead(true);
+      if (localStorage.getItem(leadKey)) setLead(true);
     } catch {
       /* storage unavailable: the form is shown again */
     }
-  }, []);
+  }, [leadKey]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -47,7 +59,7 @@ export default function AnswerKeyTool({ published, papers }: { published: boolea
       const res = await fetch("/api/mock-registrations", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, source: "answer-key", page: "/answer-key" }),
+        body: JSON.stringify({ ...form, source: "answer-key", page }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -55,7 +67,7 @@ export default function AnswerKeyTool({ published, papers }: { published: boolea
         return;
       }
       try {
-        localStorage.setItem(LEAD_KEY, "1");
+        localStorage.setItem(leadKey, "1");
       } catch {
         /* ignore */
       }

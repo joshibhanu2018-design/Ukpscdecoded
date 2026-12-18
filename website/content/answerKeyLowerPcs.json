@@ -1,0 +1,17 @@
+{
+  "_help": "Lower PCS answer key page (/ukpsc-lower-pcs-answer-key-2026). On exam evening (27 Dec 2026): paste each booklet set's answers as one string of A/B/C/D, one letter per question in order (X for a question to be ignored), then set published to true. Check the number of questions, sets, marks and negative marking against the real paper first.",
+  "examName": "UKPSC Lower PCS Prelims 2026",
+  "examDate": "2026-12-27",
+  "published": false,
+  "papers": [
+    {
+      "id": "gs",
+      "name": "General Studies & General Aptitude (150 questions)",
+      "nameHi": "सामान्य अध्ययन व सामान्य बुद्धि (150 प्रश्न)",
+      "questions": 150,
+      "marksPerQuestion": 1,
+      "negativePerWrong": 0.25,
+      "sets": { "A": "", "B": "", "C": "", "D": "" }
+    }
+  ]
+}
