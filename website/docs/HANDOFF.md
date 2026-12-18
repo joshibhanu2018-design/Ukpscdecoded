@@ -4,6 +4,19 @@ Written at the end of the cloud Claude Code sessions, so work can continue in
 the owner's local terminal. Keep this file current: add to "Done" and trim
 "Open" as things land.
 
+## Home page reordered for buyers (18 Dec 2026, branch `claude/project-thread-gc1n55`)
+- New order: H1 + "Choose your exam" tiles (Lower PCS & RO/ARO, TRI, UKSSSC, Upper PCS 2027,
+  Solo Packs, books) → Lower PCS + RO/ARO banner → 3-fact trust strip (Rank 9, Hindi + English,
+  Razorpay) → "Main courses, one per exam" (4 cards: lower-pcs-complete, uksssc-complete,
+  three-exam-complete, complete-prelims-pack) → toppers → "Try it free" (free mock + Daily 5
+  side by side) → banner carousel → book → reviews → articles → final CTA.
+- Removed: the second hero (heading moved to the top; book buttons duplicated the tiles) and
+  the six generic "Why choose us" boxes (`features` in content/home.json is now unused).
+- Phones: book tiles and tile icons hidden in the chooser (the book section below sells it).
+- Heights: desktop 1366 px ~9,000 → ~6,800 px; phone ~10,150 → ~8,900 px.
+- The carousel slides in Admin → Banners still advertise Upper PCS 2026 products; new
+  Lower PCS / UKSSSC / TRI banner images would make it useful again.
+
 ## Mobile design for buyers (18 Dec 2026, branch `claude/project-thread-gc1n55`)
 - Login page reached from a Buy Now button (`/student/login?next=/checkout/<slug>`) now shows
   "You are buying: <course> <price>" with steps "1. Log in → 2. Pay & start" and a link back
