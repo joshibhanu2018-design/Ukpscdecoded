@@ -4,6 +4,14 @@ Written at the end of the cloud Claude Code sessions, so work can continue in
 the owner's local terminal. Keep this file current: add to "Done" and trim
 "Open" as things land.
 
+## SEO audit fixes: share previews, course snippets (18 Dec 2026, branch `claude/project-thread-wds13z`)
+- Audit (live pages + code): Claude Doc "SEO audit: ukpscdecoded.in (18 Dec 2026)", https://claude.ai/artifact/3szGeYriUwmSofXDn8Szwh.
+- Root layout no longer fixes og:url/og:title/description: before, every page without its own `openGraph` (e.g. /lower-pcs, /uksssc, /courses/*) shared as the home page. Apps now fall back to the page's own title/description.
+- Pages that set their own `openGraph` now list `OG_IMAGE` (src/lib/seo.ts): overriding openGraph drops the inherited share picture. Do the same on any new page with `openGraph`.
+- /courses/[slug] description = `snippet(pkg.description)` (first line, max ~155 chars) instead of the raw multi-line product text.
+- Sitemap adds /lower-pcs/full-length-tests.
+- Open (content, Bhanu to OK): Lower PCS answer key page live before 27 Dec, exam-week update of /ukpsc-lower-pcs-2026, shorter titles/descriptions, refresh or retire the July 2025 articles.
+
 ## Lesson thumbnails + "Notes ready" card (14 Dec 2026, branch `claude/project-thread-luhizx`)
 - 78 branded 1280x720 thumbnails (Crash Course 1-50, CSAT 1-12, TRI 1-5, UKSSSC Hindi 1-5 +
   orientation + PYQ, Lower PCS orientation / Land Revenue / Computer, UK Special 1) are on the

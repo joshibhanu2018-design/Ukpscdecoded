@@ -49,6 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Exam pages (Lower PCS & RO/ARO is the main one from Nov 2026).
     ...[
       { path: "/lower-pcs", priority: 0.95 },
+      { path: "/lower-pcs/full-length-tests", priority: 0.8 },
       // Free exam guides (static, Hindi + English) that bring search visitors to /lower-pcs.
       { path: "/ukpsc-lower-pcs-2026", priority: 0.95 },
       { path: "/ukpsc-ro-aro", priority: 0.9 },

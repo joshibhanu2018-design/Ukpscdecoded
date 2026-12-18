@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Free Video Lectures — UKPSC & Uttarakhand GK",
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
     "Uttarakhand history video",
     "UKPSC YouTube",
   ],
-  openGraph: {
+  openGraph: { images: [OG_IMAGE],
     title: "Free Video Lectures — UKPSC & Uttarakhand GK | UKPSC Decoded",
     description:
       "Chapter-wise free video lectures for all Uttarakhand state exams. Watch on YouTube or browse by category.",
