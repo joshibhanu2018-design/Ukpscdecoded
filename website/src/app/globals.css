@@ -165,7 +165,7 @@
     @apply border-2 border-graphite-800 text-graphite-800 hover:bg-graphite-800 hover:text-white font-semibold px-6 py-3 rounded-lg transition-all duration-200;
   }
   .section-padding {
-    @apply px-4 sm:px-6 lg:px-8 py-16 lg:py-24;
+    @apply px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-24;
   }
   .container-custom {
     @apply max-w-7xl mx-auto;

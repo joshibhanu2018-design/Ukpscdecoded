@@ -156,18 +156,17 @@ export default async function Home() {
       <FreeSampleTest />
 
       {/* Course Cards */}
-      <section className="bg-graphite-950 px-4 py-14 sm:py-16">
+      <section className="bg-graphite-950 px-4 py-10 sm:py-16">
         <div className="container-custom mx-auto">
           <div className="mb-8 text-center">
             <h2 className="font-display text-2xl font-bold text-white sm:text-3xl"><T en="Our Courses" hi="हमारे कोर्स" /></h2>
           </div>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {featuredCourses.map((pkg) => (
-              <CourseCard
-                key={pkg.id}
-                pkg={pkg}
-                badge={pkg.slug ? EXAM_BADGES[pkg.slug] : undefined}
-              />
+            {featuredCourses.map((pkg, i) => (
+              // Phones show the first 4 (the rest are one tap away in "View All Courses").
+              <div key={pkg.id} className={i >= 4 ? "hidden sm:contents" : "contents"}>
+                <CourseCard pkg={pkg} badge={pkg.slug ? EXAM_BADGES[pkg.slug] : undefined} />
+              </div>
             ))}
           </div>
           <div className="mt-8 text-center">
@@ -191,16 +190,16 @@ export default async function Home() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_80%,rgba(23,180,122,0.08),transparent_50%)]" />
         <div className="container-custom relative z-10">
           <div className="max-w-4xl mx-auto text-center">
-            <h1 className="heading-xl text-white mb-6">
+            <h1 className="heading-xl text-white mb-4 sm:mb-6">
               {hero.headingLine1}{" "}
               <span className="text-saffron-400">{hero.headingLine2}</span>
             </h1>
-            <p className="text-lg md:text-xl text-graphite-300 mb-10 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-lg md:text-xl text-graphite-300 mb-6 sm:mb-10 max-w-2xl mx-auto leading-relaxed">
               {hero.subtitle}
             </p>
             {/* Book Editions — English & Hindi Side-by-Side */}
             {hero.bookEditions && hero.bookEditions.length > 0 && (
-              <div className="w-full max-w-4xl mx-auto mb-12 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="w-full max-w-4xl mx-auto mb-12 hidden sm:grid sm:grid-cols-2 gap-4">
                 {hero.bookEditions.map((edition, idx) => (
                   <Link
                     key={idx}
@@ -270,7 +269,7 @@ export default async function Home() {
       {/* Daily Quiz Widget — Test Yourself (moved above features) */}
       <section className="section-padding bg-gradient-to-br from-graphite-900 via-graphite-800 to-graphite-950">
         <div className="container-custom">
-          <div className="text-center mb-10">
+          <div className="text-center mb-6 sm:mb-10">
             <h2 className="heading-lg text-white mb-3">
               {quiz.heading.split("—")[0]}
               <span className="text-saffron-400">
@@ -286,30 +285,30 @@ export default async function Home() {
       {/* Features Section */}
       <section className="section-padding bg-ivory-50">
         <div className="container-custom">
-          <div className="text-center mb-14">
+          <div className="text-center mb-8 sm:mb-14">
             <h2 className="heading-lg text-graphite-900 mb-4">
               {features.headingLine1}{" "}
               <span className="text-jade-600">{features.headingLine2}</span>
             </h2>
-            <p className="text-graphite-600 text-lg max-w-2xl mx-auto">
+            <p className="text-graphite-600 text-base sm:text-lg max-w-2xl mx-auto">
               {features.subtitle}
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
             {features.items.map((feature) => {
               const Icon = getIcon(feature.icon);
               return (
                 <div
                   key={feature.title}
-                  className="card p-8 bg-white border border-graphite-100 hover:border-saffron-200 group"
+                  className="card p-4 sm:p-8 bg-white border border-graphite-100 hover:border-saffron-200 group"
                 >
-                  <div className="w-14 h-14 rounded-xl bg-saffron-50 flex items-center justify-center mb-5 group-hover:bg-saffron-100 transition-colors">
-                    <Icon className="w-7 h-7 text-saffron-600" />
+                  <div className="w-10 h-10 sm:w-14 sm:h-14 rounded-xl bg-saffron-50 flex items-center justify-center mb-3 sm:mb-5 group-hover:bg-saffron-100 transition-colors">
+                    <Icon className="w-5 h-5 sm:w-7 sm:h-7 text-saffron-600" />
                   </div>
-                  <h3 className="text-xl font-display font-semibold text-graphite-900 mb-3">
+                  <h3 className="text-sm sm:text-xl font-display font-semibold text-graphite-900 sm:mb-3">
                     {feature.title}
                   </h3>
-                  <p className="text-graphite-600 leading-relaxed">
+                  <p className="hidden sm:block text-graphite-600 leading-relaxed">
                     {feature.description}
                   </p>
                 </div>
@@ -322,7 +321,7 @@ export default async function Home() {
       {/* Book Preview Section */}
       <section className="section-padding bg-white">
         <div className="container-custom">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 items-center">
             {/* Left - Book Details */}
             <div>
               <span className="inline-block bg-jade-50 text-jade-700 text-sm font-semibold px-4 py-1.5 rounded-full mb-6">
@@ -332,10 +331,10 @@ export default async function Home() {
                 {bookPreview.headingLine1}{" "}
                 <span className="text-saffron-500">{bookPreview.headingLine2}</span>
               </h2>
-              <p className="text-graphite-600 text-lg mb-8 leading-relaxed">
+              <p className="text-graphite-600 text-base sm:text-lg mb-6 sm:mb-8 leading-relaxed">
                 {bookPreview.description}
               </p>
-              <div className="mb-8">
+              <div className="mb-8 hidden sm:block">
                 <h4 className="font-display font-semibold text-graphite-800 mb-4">
                   {bookPreview.tocHeading}
                 </h4>
@@ -363,7 +362,7 @@ export default async function Home() {
             </div>
 
             {/* Right - Book Cover */}
-            <div className="flex justify-center lg:justify-end">
+            <div className="hidden sm:flex justify-center lg:justify-end">
               <div className="relative w-72 h-96 md:w-80 md:h-[28rem] rounded-2xl overflow-hidden shadow-2xl">
                 <div className="absolute inset-0 bg-gradient-to-br from-saffron-500 via-saffron-600 to-graphite-900" />
                 <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center">
@@ -389,21 +388,21 @@ export default async function Home() {
       {/* Latest Articles Section */}
       <section className="section-padding bg-white border-t border-graphite-100">
         <div className="container-custom">
-          <div className="text-center mb-14">
+          <div className="text-center mb-8 sm:mb-14">
             <h2 className="heading-lg text-graphite-900 mb-4">
               Latest{" "}
               <span className="text-saffron-500">Articles</span>
             </h2>
-            <p className="text-graphite-600 text-lg max-w-2xl mx-auto">
+            <p className="text-graphite-600 text-base sm:text-lg max-w-2xl mx-auto">
               Free, in-depth preparation guides written from real exam experience — strategy, answer writing, book lists, and more.
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto -mx-4 px-4 pb-2 md:mx-0 md:px-0 md:pb-0 md:grid md:overflow-visible md:gap-8 md:grid-cols-2 lg:grid-cols-3">
             {getAllArticles().slice(0, 3).map((article) => (
               <Link
                 key={article.slug}
                 href={`/articles/${article.slug}`}
-                className="card bg-white p-6 border border-graphite-100 hover:border-saffron-200 hover:shadow-lg transition-all group"
+                className="card w-[85%] flex-shrink-0 snap-start md:w-auto bg-white p-5 sm:p-6 border border-graphite-100 hover:border-saffron-200 hover:shadow-lg transition-all group"
               >
                 <span className="inline-block text-xs font-semibold px-3 py-1 rounded-full mb-4 bg-saffron-100 text-saffron-700">
                   {article.category}
@@ -431,20 +430,20 @@ export default async function Home() {
       {/* Testimonials Section */}
       <section className="section-padding bg-graphite-50">
         <div className="container-custom">
-          <div className="text-center mb-14">
+          <div className="text-center mb-8 sm:mb-14">
             <h2 className="heading-lg text-graphite-900 mb-4">
               {testimonials.headingLine1}{" "}
               <span className="text-jade-600">{testimonials.headingLine2}</span>
             </h2>
-            <p className="text-graphite-600 text-lg max-w-2xl mx-auto">
+            <p className="text-graphite-600 text-base sm:text-lg max-w-2xl mx-auto">
               {testimonials.subtitle}
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto -mx-4 px-4 pb-2 md:mx-0 md:px-0 md:pb-0 md:grid md:overflow-visible md:gap-8 md:grid-cols-3">
             {testimonials.items.map((testimonial) => (
               <div
                 key={testimonial.name}
-                className="card p-8 bg-white border border-graphite-100"
+                className="card w-[85%] flex-shrink-0 snap-start md:w-auto p-5 sm:p-8 bg-white border border-graphite-100"
               >
                 <div className="flex gap-1 mb-4">
                   {Array.from({ length: testimonial.rating }).map((_, i) => (
@@ -454,7 +453,7 @@ export default async function Home() {
                     />
                   ))}
                 </div>
-                <p className="text-graphite-700 leading-relaxed mb-6 italic">
+                <p className="text-graphite-700 leading-relaxed mb-4 sm:mb-6 italic">
                   &ldquo;{testimonial.text}&rdquo;
                 </p>
                 <div className="border-t border-graphite-100 pt-4">
@@ -474,7 +473,7 @@ export default async function Home() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.05),transparent_70%)]" />
         <div className="container-custom relative z-10 text-center">
           <h2 className="heading-lg text-white mb-6">{finalCta.heading}</h2>
-          <p className="text-jade-100 text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+          <p className="text-jade-100 text-base sm:text-lg max-w-2xl mx-auto mb-6 sm:mb-10 leading-relaxed">
             {finalCta.subtitle}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

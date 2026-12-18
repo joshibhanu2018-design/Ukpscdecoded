@@ -74,13 +74,13 @@ export default function CourseCard({
             <img src={pkg.image_url} alt="" loading="lazy" decoding="async" className="mb-4 aspect-[16/9] w-full rounded-xl object-cover" />
           )}
           <span
-            className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide"
+            className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold uppercase tracking-wide"
             style={{ color: kind.color, background: `${kind.color}14` }}
           >
             <KindIcon className="h-3.5 w-3.5" /> <T en={kind.en} hi={kind.hi} />
           </span>
           {label && (
-            <span className="ml-2 inline-flex items-center rounded-full border border-graphite-700 px-2.5 py-1 text-[11px] font-semibold text-graphite-300">
+            <span className="ml-2 inline-flex items-center rounded-full border border-graphite-700 px-2.5 py-1 text-xs font-semibold text-graphite-300">
               {label}
             </span>
           )}

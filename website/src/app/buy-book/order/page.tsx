@@ -676,7 +676,7 @@ export default function BuyBookOrderPage() {
                   />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-saffron-400">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-saffron-400">
                     {en ? 'English Edition · 2026' : 'हिंदी संस्करण · 2026'}
                   </p>
                   <h1 className="mt-1 font-display text-xl font-bold text-white sm:text-2xl">{en ? 'Uttarakhand Decoded' : 'उत्तराखंड डिकोडेड'}</h1>

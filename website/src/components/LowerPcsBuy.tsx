@@ -40,7 +40,7 @@ export function LowerPcsMobileBar({ packageId, slug, price, was }: { packageId: 
     <div className="web-only fixed bottom-0 left-0 right-0 z-40 border-t border-graphite-800 bg-graphite-900/95 p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] backdrop-blur lg:hidden">
       <div className="flex items-center justify-between gap-3">
         <div className="leading-tight">
-          <p className="text-[11px] text-graphite-300">
+          <p className="text-xs text-graphite-300">
             <T en="Complete course" hi="पूरा कोर्स" />
           </p>
           <p className="text-lg font-bold text-white">

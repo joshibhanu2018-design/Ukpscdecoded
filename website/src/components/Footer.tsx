@@ -63,9 +63,9 @@ export default function Footer() {
   return (
     <footer className="theme-dark border-t border-graphite-800 bg-graphite-950 text-graphite-300">
       <div className="container-custom mx-auto section-padding pb-8">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-5">
           {/* Brand + connect */}
-          <div>
+          <div className="col-span-2 sm:col-span-1">
             <div className="mb-4 flex items-center gap-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/logo-badge-160.webp" alt="" width={40} height={40} className="h-10 w-10" />
@@ -112,10 +112,11 @@ export default function Footer() {
           {columns.map((col) => (
             <div key={col.heading}>
               <h4 className="mb-4 font-display font-semibold text-white">{col.heading}</h4>
-              <ul className="space-y-2.5 text-sm">
+              <ul className="space-y-0.5 text-sm sm:space-y-2.5">
                 {col.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="transition-colors hover:text-saffron-400">
+                    {/* Phones: taller rows so a thumb hits the right link. */}
+                    <Link href={link.href} className="inline-block py-2 transition-colors hover:text-saffron-400 sm:py-0">
                       {link.label}
                     </Link>
                   </li>

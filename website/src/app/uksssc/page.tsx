@@ -117,7 +117,7 @@ function BuyCard({
       }`}
     >
       {featured && (
-        <span className="mb-3 self-start rounded-full bg-saffron-400 px-2.5 py-0.5 text-[11px] font-bold text-graphite-950">
+        <span className="mb-3 self-start rounded-full bg-saffron-400 px-2.5 py-0.5 text-xs font-bold text-graphite-950">
           <T en="Most complete" hi="सबसे पूरा" />
         </span>
       )}

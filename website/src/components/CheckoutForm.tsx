@@ -301,7 +301,7 @@ export default function CheckoutForm({
         </p>
       </div>
 
-      <p className="text-center text-[11px] leading-snug text-graphite-300">
+      <p className="text-center text-xs leading-snug text-graphite-300">
         <T en="Account sharing leads to suspension without refund." hi="अकाउंट शेयर करने पर बिना रिफंड के अकाउंट बंद हो जाएगा।" />{" "}
         <Link href="/terms" className="underline hover:text-graphite-300">
           Terms
