@@ -4,6 +4,12 @@ Written at the end of the cloud Claude Code sessions, so work can continue in
 the owner's local terminal. Keep this file current: add to "Done" and trim
 "Open" as things land.
 
+## PYQ tab + UKPSC PYQ Test Series (18 Dec 2026, branch `claude/project-thread-wds13z`)
+- Bhanu: every official UKPSC paper from 2024 onwards + Lower PCS 2021 FREE as online tests; older UKPSC + UKSSSC PYQs theme-wise in a paid series, Rs 599, 1 year (validity_days 365), online only.
+- `supabase/schema-phase65-pyq-test-series.sql`: package `pyq-test-series` (Solo Packs) + 32 empty tests (12 free `PYQ Free: ...`, 6 `PYQ Paper: ...`, 14 `PYQ Theme: ...`). Empty tests show "Coming soon".
+- New "PYQ" top menu; `/ukpsc-previous-year-papers` now lists every official paper + key link (`src/lib/pyqPapers.ts`) and points to the free tests.
+- Question data: built on the laptop from the official PDFs in `Downloads\ukpsc-pyq` (JSON in `ukpsc-pyq\json\`), loaded with separate SQL that fills only empty tests. Upper PCS 2026 joins the free set when UKPSC publishes its key.
+
 ## Upper PCS 2026 question paper page + our Series B key (18 Dec 2026, branch `claude/project-thread-wds13z`)
 - New page `/ukpsc-upper-pcs-2026-question-paper`: all 150 GS Paper I (Series B) questions, our answer, explanation, "From our material" badges (at least 56 of 150; UK part 39 of 54) and "Provisional" flags (29 answers).
 - The paper is NOT in the repo (public repo, no question data). It lives in Supabase `app_settings` under key `paper:upper-pcs-2026` (read by `src/lib/pastPaper.ts`). The page shows 404 until that row exists. SQL to add/replace it: project files `paper-analysis-2026/website/load-upper-pcs-2026-paper.sql` (Supabase SQL Editor → paste → Run).

@@ -35,6 +35,17 @@ function buildLinks(menus: NavMenus): NavLink[] {
     exam("/upper-pcs", "Upper PCS", "अपर PCS", "All Upper PCS courses", "सभी अपर PCS कोर्स", menus.upper),
     exam("/solo-packs", "Solo Packs", "सोलो पैक", "All solo packs", "सभी सोलो पैक", menus.individual),
     {
+      href: "/ukpsc-previous-year-papers",
+      label: "PYQ",
+      hi: "PYQ",
+      children: [
+        { href: "/ukpsc-previous-year-papers", label: "Previous year papers (free tests)", hi: "पिछले वर्ष के प्रश्नपत्र (फ्री टेस्ट)" },
+        { href: "/courses/pyq-test-series", label: "UKPSC PYQ Test Series", hi: "UKPSC PYQ टेस्ट सीरीज़" },
+        { href: "/ukpsc-upper-pcs-2026-question-paper", label: "Upper PCS 2026 paper + our key", hi: "अपर पीसीएस 2026 प्रश्नपत्र + हमारी कुंजी" },
+        { href: "/pyq-tracker", label: "PYQ Tracker (topic-wise)", hi: "PYQ ट्रैकर (विषयवार)" },
+      ],
+    },
+    {
       href: "/buy-book",
       label: "Books",
       hi: "किताबें",

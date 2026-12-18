@@ -2,6 +2,52 @@ import type { Metadata } from "next";
 import { OG_IMAGE } from "@/lib/seo";
 import Link from "@/components/Link";
 import ExamGuide, { type Faq, type GuideSection } from "@/components/ExamGuide";
+import { PYQ_PAPERS } from "@/lib/pyqPapers";
+
+const SERIES = "/courses/pyq-test-series";
+
+function PaperTable() {
+  return (
+    <div className="not-prose -mx-1 overflow-x-auto">
+      <table className="w-full min-w-[520px] border-collapse text-left text-sm">
+        <thead>
+          <tr className="border-b border-graphite-700 text-xs uppercase tracking-wide text-graphite-400">
+            <th className="px-2 py-2">Exam</th>
+            <th className="px-2 py-2">Year</th>
+            <th className="px-2 py-2">Paper</th>
+            <th className="px-2 py-2">Official PDF</th>
+            <th className="px-2 py-2">Online test</th>
+          </tr>
+        </thead>
+        <tbody>
+          {PYQ_PAPERS.map((p) => (
+            <tr key={p.paperUrl} className="border-b border-graphite-800 align-top">
+              <td className="px-2 py-2 text-graphite-100">{p.exam}</td>
+              <td className="px-2 py-2 text-graphite-300">{p.year}</td>
+              <td className="px-2 py-2 text-graphite-300">{p.paper} · {p.questions} Q</td>
+              <td className="px-2 py-2">
+                <a href={p.paperUrl} target="_blank" rel="noopener noreferrer" className="text-saffron-300 underline">Paper</a>
+                {p.keyUrl ? (
+                  <>
+                    {" · "}
+                    <a href={p.keyUrl} target="_blank" rel="noopener noreferrer" className="text-saffron-300 underline">{p.keyLabel ?? "Key"}</a>
+                  </>
+                ) : (
+                  <span className="text-graphite-400"> · {p.keyLabel}</span>
+                )}
+              </td>
+              <td className="px-2 py-2">
+                <Link href={SERIES} className={p.free ? "font-semibold text-success-300" : "text-graphite-300"}>
+                  {p.free ? "Free" : "PYQ Series"}
+                </Link>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 /**
  * Free hub: UKPSC previous year papers. Links to the official UKPSC site for
@@ -12,9 +58,9 @@ import ExamGuide, { type Faq, type GuideSection } from "@/components/ExamGuide";
 const PATH = "/ukpsc-previous-year-papers";
 
 export const metadata: Metadata = {
-  title: "UKPSC Previous Year Papers: Lower PCS, RO/ARO & Upper PCS PYQ with Analysis",
+  title: "UKPSC Previous Year Papers: Free PYQ Tests with Official Keys",
   description:
-    "Where to get UKPSC previous year question papers and answer keys, plus free topic-wise PYQ analysis (Uttarakhand and National), a free 150-question Lower PCS mock and the 2026 prelims answer key. Hindi and English.",
+    "Every UKPSC paper from 2024 onwards free as an online test with the official key: Upper PCS, Lower PCS, RO/ARO, SEC RO, AG Office and High Court ARO. Official PDF links and topic-wise PYQ analysis.",
   keywords: [
     "UKPSC previous year papers",
     "UKPSC previous year question paper PDF",
@@ -34,6 +80,32 @@ export const metadata: Metadata = {
 };
 
 const sections: GuideSection[] = [
+  {
+    id: "free-tests",
+    h: "Free PYQ tests: every UKPSC paper from 2024 onwards",
+    hHi: "फ्री PYQ टेस्ट: 2024 से अब तक का हर UKPSC प्रश्नपत्र",
+    en: (
+      <>
+        <p>
+          Every official UKPSC objective paper from 2024 onwards, and Lower PCS 2021, is free as a timed online test with the official
+          answer key: Upper PCS GS and GAT, Lower PCS, RO/ARO (Accounts), State Election Commission RO, AG Office RO/ARO and High Court ARO.
+          Log in and start them from the <Link href={SERIES} className="text-saffron-300 underline">UKPSC PYQ Test Series</Link> page.
+          The 2026 Upper PCS papers join when UKPSC publishes its key.
+        </p>
+        <p>
+          The older papers (Upper PCS 2021, RO/ARO 2023, RO/ARO Accounts 2021, AG Office 2021) and UKSSSC past questions, sorted theme-wise,
+          are in the paid series: ₹599, valid 1 year, online only.
+        </p>
+        <PaperTable />
+      </>
+    ),
+    hi: (
+      <p>
+        2024 से अब तक का हर आधिकारिक UKPSC वस्तुनिष्ठ प्रश्नपत्र, और लोअर पीसीएस 2021, आधिकारिक उत्तर कुंजी के साथ फ्री ऑनलाइन टेस्ट के रूप में उपलब्ध है।
+        लॉग इन करके UKPSC PYQ टेस्ट सीरीज़ पेज से शुरू करें। पुराने प्रश्नपत्र और UKSSSC के पिछले प्रश्न विषयवार पेड सीरीज़ में हैं: ₹599, 1 वर्ष, केवल ऑनलाइन।
+      </p>
+    ),
+  },
   {
     id: "official",
     h: "Official question papers and answer keys",
@@ -101,7 +173,7 @@ const faqs: Faq[] = [
   {
     q: "Where can I download UKPSC previous year question papers?",
     qHi: "UKPSC के पिछले वर्ष के प्रश्नपत्र कहाँ से डाउनलोड करें?",
-    a: "From the official UKPSC website, psc.uk.gov.in, where the commission publishes answer keys after each exam. Our free PYQ Tracker groups the questions by topic.",
+    a: "From the official UKPSC website, psc.uk.gov.in. This page links every objective paper and its official key from 2021 onwards, and the papers from 2024 onwards are also free online tests on our PYQ Test Series page.",
     aHi: "UKPSC की आधिकारिक वेबसाइट psc.uk.gov.in से, जहाँ आयोग हर परीक्षा के बाद उत्तर कुंजी जारी करता है। हमारा फ्री PYQ ट्रैकर प्रश्नों को विषयवार दिखाता है।",
   },
   {
@@ -122,16 +194,16 @@ export default function PreviousPapersPage() {
       titleHi="UKPSC पिछले वर्ष के प्रश्नपत्र और PYQ विश्लेषण"
       intro="Where to get the official UKPSC papers and answer keys, how to use them, and free topic-wise analysis of past questions for Lower PCS, RO/ARO and Upper PCS."
       introHi="UKPSC के आधिकारिक प्रश्नपत्र और उत्तर कुंजी कहाँ मिलेंगी, उनका सही उपयोग कैसे करें, और लोअर पीसीएस, RO/ARO व अपर पीसीएस के पिछले प्रश्नों का फ्री विषयवार विश्लेषण।"
-      updated="23 Nov 2026"
-      updatedIso="2026-11-23"
+      updated="18 Dec 2026"
+      updatedIso="2026-12-18"
       sections={sections}
       faqs={faqs}
       cta={{
-        href: "/lower-pcs",
-        label: "Lower PCS + RO/ARO course",
-        labelHi: "कोर्स देखें",
-        text: "Want every topic covered with PYQ-based notes and 67 tests? See the Lower PCS + RO/ARO course by Bhanu Joshi, UKPSC Rank 9.",
-        textHi: "PYQ आधारित नोट्स और 67 टेस्ट के साथ पूरी तैयारी चाहिए? भानु जोशी (UKPSC रैंक 9) का लोअर पीसीएस + RO/ARO कोर्स देखें।",
+        href: SERIES,
+        label: "Start the free PYQ tests",
+        labelHi: "फ्री PYQ टेस्ट शुरू करें",
+        text: "12 official UKPSC papers as free timed tests with official keys. Older UKPSC and UKSSSC PYQs theme-wise for ₹599 (1 year).",
+        textHi: "12 आधिकारिक UKPSC प्रश्नपत्र फ्री टाइम्ड टेस्ट के रूप में। पुराने UKPSC और UKSSSC PYQ विषयवार ₹599 (1 वर्ष) में।",
       }}
       related={[
         { href: "/ukpsc-lower-pcs-2026", label: "Lower PCS 2026 guide", labelHi: "लोअर पीसीएस 2026 गाइड" },
