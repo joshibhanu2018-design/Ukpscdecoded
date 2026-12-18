@@ -4,6 +4,20 @@ Written at the end of the cloud Claude Code sessions, so work can continue in
 the owner's local terminal. Keep this file current: add to "Done" and trim
 "Open" as things land.
 
+## Mobile design for buyers (18 Dec 2026, branch `claude/project-thread-gc1n55`)
+- Login page reached from a Buy Now button (`/student/login?next=/checkout/<slug>`) now shows
+  "You are buying: <course> <price>" with steps "1. Log in → 2. Pay & start" and a link back
+  to the course. On phones the login box sits near the top instead of mid-screen.
+- Home page on phones: about 17,700 px → 10,200 px tall. Phones show the first 4 "Our Courses"
+  cards (rest via View All Courses), hide the two big book buttons in the second hero (the
+  book tiles above already have Buy), hide the book table of contents and the gradient cover,
+  show "Why choose us" as a compact 2-column grid without descriptions, and show articles and
+  testimonials as swipe rows. Desktop layout unchanged. `.section-padding` is py-10 on phones.
+- Footer: two columns on phones, taller link rows for thumbs. 11px labels on course cards,
+  course hero, checkout, buy-book and UKSSSC pages are now 12px.
+- Data, not code: the home carousel's first two slides (Final Revision Test Series,
+  Rank Challenge) were still active after the 29 Nov exam; switch them off in Admin → Banners.
+
 ## Lesson thumbnails + "Notes ready" card (14 Dec 2026, branch `claude/project-thread-luhizx`)
 - 78 branded 1280x720 thumbnails (Crash Course 1-50, CSAT 1-12, TRI 1-5, UKSSSC Hindi 1-5 +
   orientation + PYQ, Lower PCS orientation / Land Revenue / Computer, UK Special 1) are on the

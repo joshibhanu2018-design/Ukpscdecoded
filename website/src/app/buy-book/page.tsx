@@ -103,7 +103,7 @@ export default function BuyBookPage() {
                 <Icon className="hidden h-5 w-5 flex-shrink-0 sm:block" />
                 <span>
                   <span className="block text-sm font-bold sm:text-base">{t.label}</span>
-                  <span className={`block text-[11px] sm:text-xs ${active ? 'text-graphite-800' : 'text-graphite-400'}`}>{t.sub}</span>
+                  <span className={`block text-xs sm:text-xs ${active ? 'text-graphite-800' : 'text-graphite-400'}`}>{t.sub}</span>
                 </span>
               </button>
             );
