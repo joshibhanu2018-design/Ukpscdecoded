@@ -3,7 +3,7 @@ import Link from "@/components/Link";
 import { ArrowRight, BadgeCheck } from "lucide-react";
 import settings from "@content/settings.json";
 import about from "@content/about.json";
-import { ORG_ID, PERSON_ID, SITE_URL, breadcrumbJsonLd, ldJson, socialProfiles } from "@/lib/seo";
+import { ORG_ID, PERSON_ID, SITE_URL, breadcrumbJsonLd, ldJson, socialProfiles, OG_IMAGE } from "@/lib/seo";
 
 /**
  * Author page. Google ranks exam advice higher when a real, named expert is
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   description:
     "Bhanu Joshi (UKPSC Rank 9) cleared 7 UKPSC Mains and 5 interviews across Upper and Lower PCS, wrote the book Uttarakhand Decoded and teaches Lower PCS, RO/ARO and Upper PCS on ukpscdecoded.in.",
   alternates: { canonical: PATH },
-  openGraph: { title: "Bhanu Joshi, UKPSC Rank 9", url: PATH, type: "profile" },
+  openGraph: { images: [OG_IMAGE], title: "Bhanu Joshi, UKPSC Rank 9", url: PATH, type: "profile" },
 };
 
 const story = [

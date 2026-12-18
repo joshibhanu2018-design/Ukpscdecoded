@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Weekly Current Affairs & Daily PYQ Quiz",
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
     "Uttarakhand weekly digest",
     "UKPSC preparation MCQ",
   ],
-  openGraph: {
+  openGraph: { images: [OG_IMAGE],
     title: "Weekly Current Affairs & Daily PYQ Quiz | UKPSC Decoded",
     description:
       "40 headline news points with UKPSC/UPSC Mains-oriented analysis. Daily 5 PYQ quiz live from Google Sheets.",

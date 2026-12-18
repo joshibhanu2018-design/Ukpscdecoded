@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 import Link from "@/components/Link";
 import ExamGuide, { type Faq, type Fact, type GuideSection } from "@/components/ExamGuide";
 import { TRI_PAPER2_UNITS } from "@/lib/examInfo";
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
     "UKPSC टीआरआई सिलेबस",
   ],
   alternates: { canonical: PATH },
-  openGraph: {
+  openGraph: { images: [OG_IMAGE],
     title: "UKPSC TRI 2026-27: Pattern, Syllabus & Preparation",
     description: "Tax & Revenue Inspector: 300 marks, one-stage objective exam, 25 April 2027 (tentative). Guide in Hindi and English.",
     url: PATH,

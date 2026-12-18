@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 import Link from "@/components/Link";
 import ExamGuide, { type Faq, type GuideSection } from "@/components/ExamGuide";
 import settings from "@content/settings.json";
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
     "उत्तराखंड करंट अफेयर्स",
   ],
   alternates: { canonical: PATH },
-  openGraph: {
+  openGraph: { images: [OG_IMAGE],
     title: "Free Uttarakhand GK Quiz, Mock Test & Current Affairs",
     description: "Daily quiz, weekly current affairs and a free 150-question Lower PCS mock.",
     url: PATH,
