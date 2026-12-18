@@ -33,6 +33,8 @@ type Props = {
   sources?: LinkItem[];
   related?: LinkItem[];
   cta?: { href: string; label: string; labelHi: string; text: string; textHi: string };
+  /** Interactive block shown right under the header (e.g. the answer key tool). */
+  top?: ReactNode;
 };
 
 export function Hi({ children }: { children: ReactNode }) {
@@ -95,6 +97,8 @@ export default function ExamGuide(p: Props) {
             </Link>
           </p>
         </header>
+
+        {p.top && <div className="mt-8">{p.top}</div>}
 
         {p.facts && p.facts.length > 0 && (
           <section className="mt-8 overflow-hidden rounded-2xl border border-graphite-800 bg-graphite-900/60" aria-label="Quick facts">
