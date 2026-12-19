@@ -241,6 +241,19 @@ export default async function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        {/* Website tracking: AiSensy's code, pasted as AiSensy gives it (Settings → Website code),
+            just before </head> on every page. The same code shows AiSensy's WhatsApp chat widget
+            when "Add WhatsApp chat widget" is on in AiSensy. AiSensy only accepts www.ukpscdecoded.in. */}
+        <script
+          id="aisensy-website-tracking"
+          dangerouslySetInnerHTML={{
+            __html: `window.AisensyConfig = { baseUrl: 'https://backend.aisensy.com' };
+!function(a,i,s,e){a.Aisensy=a.Aisensy||{q:[],init:function(){this.q.push(['init'].concat([].slice.call(arguments)))},track:function(){this.q.push(['track'].concat([].slice.call(arguments)))}};
+var d=i.createElement(s);d.async=1;d.src=e;var f=i.getElementsByTagName(s)[0];f.parentNode.insertBefore(d,f);
+}(window,document,'script','https://d1fviw7lxswn81.cloudfront.net/system/aisensy.min.js');
+Aisensy.init('SIG-ohrNxvTmis');`,
+          }}
+        />
       </head>
       <body>
         {offer && <OfferBar code={offer.code} percentOff={offer.percent_off} expiresAt={offer.expires_at} />}
