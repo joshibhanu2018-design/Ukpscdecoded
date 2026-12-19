@@ -4,6 +4,14 @@ Written at the end of the cloud Claude Code sessions, so work can continue in
 the owner's local terminal. Keep this file current: add to "Done" and trim
 "Open" as things land.
 
+## AiSensy website code (19 Dec 2026, branch `claude/aisensy-website-code`)
+- AiSensy's "Website code" (tracking + its WhatsApp chat widget) is in `src/app/layout.tsx`,
+  just before `</head>`, so it is on every page. Pasted exactly as AiSensy gives it
+  (id `SIG-ohrNxvTmis`). AiSensy says it works only on www.ukpscdecoded.in, so Vercel preview
+  links may not show the widget.
+- Our own green "Chat with us" button (`WhatsAppButton.tsx`, wa.me link to the same AiSensy
+  number) is unchanged; if both show, decide which one to keep.
+
 ## PYQ tab + UKPSC PYQ Test Series (18 Dec 2026, branch `claude/project-thread-wds13z`)
 - Bhanu: every official UKPSC paper from 2024 onwards + Lower PCS 2021 FREE as online tests; older UKPSC + UKSSSC PYQs theme-wise in a paid series, Rs 599, 1 year (validity_days 365), online only.
 - `supabase/schema-phase65-pyq-test-series.sql`: package `pyq-test-series` (Solo Packs) + 32 empty tests (12 free `PYQ Free: ...`, 6 `PYQ Paper: ...`, 14 `PYQ Theme: ...`). Empty tests show "Coming soon".
